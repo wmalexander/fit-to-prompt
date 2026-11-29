@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin-takeover bugs in a WordPress theme and Popup Builder | Fit to Patch No. 26, November 29, 2026</title>
+  <meta name="description" content="A WordPress theme bug lets a Subscriber become an administrator, and Popup Builder has five new flaws. Also: PHP end of life nears, a trojanized Windows tool pair, and an AI-found College Board hole.">
+  <meta property="og:title" content="Fit to Patch No. 26: Admin-takeover bugs in a WordPress theme and Popup Builder">
+  <meta property="og:description" content="A WordPress theme bug lets a Subscriber become an administrator, and Popup Builder has five new flaws. Also: PHP end of life nears, a trojanized Windows tool pair, and an AI-found College Board hole.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-11-29.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Sunday, November 29, 2026</span>
+        <span>No. 26</span>
+        <span class="pressure elevated">Patch pressure: Elevated</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>A WordPress theme called Themify Base lets a logged-in Subscriber change site settings and make themselves an administrator.</li>
+            <li>Popup Builder through 4.4.6 has five new flaws, including one that lets anyone read draft and private popups.</li>
+            <li>About half of WordPress sites will be on PHP that gets no official fixes after January 1, so check your PHP version.</li>
+            <li>College Board says attackers used AI tools to find a hole in its sign-up page, and two Windows utilities shipped a remote access trojan.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag high">Still open</span><span class="tag">GeoServer</span></div>
+              <h3><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">GeoServer exploited bugs: CISA's federal deadline is tomorrow</a></h3>
+              <p>Friday's issue covered two exploited GeoServer bugs that can be chained into code execution with no login. CISA's due date for federal agencies is November 30. Update GeoServer to 2.27.7, 2.28.6 or 3.0.2, or turn off anonymous WFS access until you can. This issue prints no CVE numbers for them because NVD has not listed them yet.</p>
+              <div class="sources">Sources: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a> · <a href="https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47">GeoServer advisory</a></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag mono">CVE-2026-112233</span><span class="tag mono">CVE-2026-112232</span><span class="tag mono">CVE-2026-112231</span><span class="tag wp">WordPress</span><span class="tag">Popup Builder</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112233">Popup Builder has five new flaws, one readable by anyone</a></h3>
+              <p>NVD published five flaws in the Popup Builder plugin on November 28, all affecting versions through 4.4.6. The one that needs no login lets any visitor load a popup by its ID and read draft or private popups. Others let a Contributor or a popup manager plant JavaScript that runs in an administrator's browser. NVD has not scored any of them yet, so no severity is stated here. The same NVD batch has two more, an Administrator-only server-side request forgery and a leak of private post content to visitors; the three above are the ones most likely to matter.</p>
+              <p class="do"><strong>Do</strong>Update Popup Builder to the newest release on WordPress.org. If it still says 4.4.6 or older, deactivate it or remove popup-management access from every role you do not fully trust.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112233">NVD, draft popup exposure</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112232">NVD, shortcode script</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112231">NVD, styling script</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag mono">CVE-2026-123654</span><span class="tag wp">WordPress</span><span class="tag">Themify Base</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123654">Themify Base theme lets a Subscriber become an administrator</a></h3>
+              <p>Versions through 1.2.4 do not check who is allowed to save or read the theme's options. The only guard is a generic security token that other plugins often print on public pages. A Subscriber can then change site options such as the default user role and open registration, and end up an administrator. NVD has not scored it yet.</p>
+              <p class="do"><strong>Do</strong>Update Themify Base past 1.2.4. Until then, check Settings, General for an unexpected default role, and look for new administrator accounts.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123654">NVD</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag med">CVSS 6.1 (v3.1)</span><span class="tag mono">CVE-2026-126988</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126988">Contact Form 7 database plugin has script injection through form entries</a></h3>
+              <p>The "Database for Contact Form 7, WPforms, Elementor forms" plugin, versions through 1.5.6, lets an unauthenticated visitor store script in a form entry. It runs when an administrator opens the entries screen. NVD lists the analysis as deferred.</p>
+              <p class="do"><strong>Do</strong>Update the plugin past 1.5.6 when a fix is out. Until then, avoid opening its entries screen for unfamiliar submissions.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126988">NVD</a></div>
+            </article>
+            <div class="brief wide">
+              <div class="tags"><span class="tag med">PHP</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://adamgreenough.net/blog/wordpress-php-versions/">Over half of WordPress sites will be on unsupported PHP by January</a></h3>
+              <p>A November 28 analysis by Adam Greenough, using WordPress.org statistics, finds about 31% of sites already run PHP the project no longer fixes and 53% would be past official support on January 1, mostly because PHP 8.2 ends on December 31. PHP 7.4 is still on 14% of sites. Fixes for old versions often come only from a host or a paid service, so check with yours. These figures are the author's reading of public data.</p>
+              <p class="do"><strong>Do</strong>Open Tools, Site Health, Info, Server in WordPress to see your PHP version, and plan a move to 8.3 or newer before January.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <div class="brief wide">
+              <div class="tags"><span class="tag low">Quiet</span><span class="tag">Node.js</span></div>
+              <h3>Nothing new today for Node.js, React or Apache</h3>
+              <p>No new Node.js, React, Next.js or Apache advisories came in over the last day. The most recent Node.js security post is from November 11.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <div class="brief wide">
+              <div class="tags"><span class="tag high">Supply chain</span><span class="tag">Windows</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/">Q-Dir and DesktopOK installers were swapped for a remote access trojan</a></h3>
+              <p>AhnLab says installers on the SoftwareOK site, including its update path, carried signed, tampered files that install a Python remote access tool. Affected releases are Q-Dir 12.83.0.0 to 12.85.0.0 and DesktopOK 12.82.0.0 and 12.85.0.0, and not every build was bad. Compare your installer's SHA-256 with the one on the official page, and treat a recent install as a possible compromise, because uninstalling does not remove the tool. How the installers were replaced is not known.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/">BleepingComputer</a></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <div class="brief wide">
+              <div class="tags"><span class="tag high">AI-assisted</span><span class="tag">Sign-up page</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/">College Board says attackers used AI tools to find a hole in its sign-up page</a></h3>
+              <p>College Board told BleepingComputer that attackers used AI-powered tools to find a flaw in the sign-up page for professional accounts. They then triggered password resets and saw names and email addresses. It has paused new registrations and its financial aid profile service, and says its assessment is preliminary. The AI claim comes from the organization itself. For any app with a sign-up or reset flow, test those paths for abuse, since automated tools now probe them quickly.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/">BleepingComputer</a></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Update GeoServer to 2.27.7, 2.28.6 or 3.0.2, or turn off anonymous WFS access, before CISA's November 30 date.</li>
+            <li>Update Themify Base past 1.2.4 and check Settings, General for an unexpected default role and for new administrators.</li>
+            <li>Update Popup Builder past 4.4.6, or deactivate it and trim who can manage popups.</li>
+            <li>Check your PHP version in Site Health and plan a move to 8.3 or newer before January.</li>
+            <li>If anyone installed Q-Dir or DesktopOK recently, compare the installer hash and check for a scheduled task you did not create.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126988">CVE-2026-126988</a><span class="meta">Database for Contact Form 7, WPforms, Elementor forms through 1.5.6 · 6.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112233">CVE-2026-112233</a><span class="meta">Popup Builder through 4.4.6 · not yet scored</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112232">CVE-2026-112232</a><span class="meta">Popup Builder through 4.4.6 · not yet scored</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112231">CVE-2026-112231</a><span class="meta">Popup Builder through 4.4.6 · not yet scored</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123654">CVE-2026-123654</a><span class="meta">Themify Base theme through 1.2.4 · not yet scored</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Nov 29, 2026 04:31 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-11-28"
+        lastUpdated: "2026-11-29"
     },
     issues: [
+        {
+            date: "2026-11-29",
+            issueNumber: 26,
+            title: "Admin-takeover bugs in a WordPress theme and Popup Builder",
+            summary: "Themify Base lets a Subscriber become an administrator, and Popup Builder has five new flaws. Also PHP end of life nears for half of WordPress sites, a trojanized Windows tool pair, and an AI-found College Board hole.",
+            url: "https://fittoprompt.com/security/issues/2026-11-29.html",
+            pressure: "elevated",
+            itemCount: 8
+        },
         {
             date: "2026-11-28",
             issueNumber: 25,
