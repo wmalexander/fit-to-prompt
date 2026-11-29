@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-11-28",
-        lastPuzzleType: "scramble",
-        puzzleHistory: ["cryptogram", "scramble"]
+        lastUpdated: "2026-11-29",
+        lastPuzzleType: "crossword",
+        puzzleHistory: ["cryptogram", "scramble", "crossword"]
     },
     issues: [
+        {
+            date: "2026-11-29",
+            volume: 1,
+            issueNumber: 159,
+            title: "Inside Anthropic's Culture Clash: Effective Altruists, IPO Hopefuls, and an Acrimonious Split With the AI Safety Movement That Helped Create It",
+            description: "Daily AI news roundup - November 29, 2026. Anthropic's culture clash after its IPO, why China's AI bench is hard to beat, Jensen Huang's trip to Congress, Iran's use of Starlink, and more.",
+            url: "https://fittoprompt.com/issues/2026-11-29.html",
+            storyCount: 19,
+            puzzleType: "crossword"
+        },
         {
             date: "2026-11-28",
             volume: 1,
