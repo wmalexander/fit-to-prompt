@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-11-29",
-        lastPuzzleType: "crossword",
-        puzzleHistory: ["cryptogram", "scramble", "crossword"]
+        lastUpdated: "2026-11-30",
+        lastPuzzleType: "acronym",
+        puzzleHistory: ["cryptogram", "scramble", "crossword", "acronym"]
     },
     issues: [
+        {
+            date: "2026-11-30",
+            volume: 1,
+            issueNumber: 160,
+            title: "Jensen Huang Is Scheduled to Testify Before Congress This Week",
+            description: "Daily AI news roundup - November 30, 2026. Jensen Huang heads to Capitol Hill, Leopold Aschenbrenner's advice to study the classics, a dwarf planet candidate found with Claude, prosecutors map Nvidia's smuggling route, and more.",
+            url: "https://fittoprompt.com/issues/2026-11-30.html",
+            storyCount: 11,
+            puzzleType: "acronym"
+        },
         {
             date: "2026-11-29",
             volume: 1,
