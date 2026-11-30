@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoServer deadline hits today, and Erlang TLS clients can be fooled | Fit to Patch No. 27, November 30, 2026</title>
+  <meta name="description" content="CISA's deadline for the exploited GeoServer bugs is today, and Erlang/OTP TLS clients can be tricked into trusting fake servers. Also a backdoored PHP obfuscator and a wfx-loot update.">
+  <meta property="og:title" content="Fit to Patch No. 27: GeoServer deadline hits today, and Erlang TLS clients can be fooled">
+  <meta property="og:description" content="CISA's deadline for the exploited GeoServer bugs is today, and Erlang/OTP TLS clients can be tricked into trusting fake servers. Also a backdoored PHP obfuscator and a wfx-loot update.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-11-30.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Monday, November 30, 2026</span>
+        <span>No. 27</span>
+        <span class="pressure elevated">Patch pressure: Elevated</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>CISA's deadline to fix the exploited GeoServer bugs is today, so update to 2.27.7, 2.28.6 or 3.0.2.</li>
+            <li>Erlang/OTP programs that act as TLS clients can be tricked into trusting a fake server until you update.</li>
+            <li>A free online PHP obfuscator adds a hidden file-upload backdoor to the code it returns.</li>
+            <li>The wfx-loot GitHub Actions stealer is still not confirmed over, so rotate secrets your CI jobs could reach.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag high">Due today</span><span class="tag">GeoServer</span></div>
+              <h3><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">GeoServer exploited bugs: CISA's federal deadline is today</a></h3>
+              <p>CISA added two exploited GeoServer bugs to its Known Exploited Vulnerabilities catalog on November 27, and agencies must act on them by today, November 30. This issue prints no CVE numbers for them because the National Vulnerability Database does not list them yet. Friday's and Saturday's issues covered the chain that can lead to code execution with no login.</p>
+              <p class="do"><strong>Do</strong>Update GeoServer to 2.27.7, 2.28.6 or 3.0.2, or turn off anonymous WFS access until you can.</p>
+              <div class="sources">Sources: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.1 (v4.0)</span><span class="tag mono">CVE-2026-124286</span><span class="tag">Erlang/OTP</span></div>
+              <h3><a href="https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html">Erlang/OTP TLS clients can be fooled into trusting a fake server</a></h3>
+              <p>An Erlang/OTP program acting as a TLS client can finish a TLS 1.2 handshake with a server that sends no certificate, so someone in the middle of the connection can pose as the real server and read or change the traffic. TLS 1.3 connections are not affected. No in-the-wild exploitation has been reported for this one.</p>
+              <p class="do"><strong>Do</strong>Update to OTP 29.0.3, 28.5.0.9 or 27.3.4.14 (ssl 11.7.3, 11.6.0.8 or 11.2.12.10), or limit your clients to TLS 1.3.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124286">NVD</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag high">Backdoor</span><span class="tag">PHP</span></div>
+              <h3><a href="https://isc.sans.edu/diary/33556">A free online PHP obfuscator adds a backdoor to your code</a></h3>
+              <p>SANS found that a web tool that hides PHP code adds extra lines to what it hands back. They send the page's full address to a remote server and let anyone upload a file called mrz.php through a URL parameter. The server it reports to looks like a hacked company website.</p>
+              <p class="do"><strong>Do</strong>Search any PHP you ran through an online obfuscator for "mrz" and for the host siyahi[.]top, and stop pasting code into such tools.</p>
+              <div class="sources">Sources: <a href="https://isc.sans.edu/diary/33556">SANS Internet Storm Center</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 10.0 (v4.0)</span><span class="tag mono">CVE-2026-138223</span><span class="tag">PHP</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138223">Databasement template injection scores a 10.0</a></h3>
+              <p>Databasement up to 1.7.12 lets an attacker feed special characters into a notification helper that the template engine then treats as code. The attack can be started remotely. NVD has deferred its own analysis, so the score comes from the submitter.</p>
+              <p class="do"><strong>Do</strong>Upgrade Databasement to 1.7.13.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138223">NVD</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag med">CVSS 6.1 (v4.0)</span><span class="tag mono">CVE-2026-131924</span><span class="tag">LiteSpeed</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131924">LiteSpeed: a hosting tenant can run code as a more powerful account</a></h3>
+              <p>On shared hosting, LiteSpeed Web Server before 6.3.7 build 10 picks the wrong PHP handler after a tenant's .htaccess file is removed or renamed. The tenant's code then runs as the server-level handler account instead of their own.</p>
+              <p class="do"><strong>Do</strong>Update LiteSpeed Web Server to 6.3.7 build 10 or newer if you host other people's sites.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131924">NVD</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 8.1 (v3.1)</span><span class="tag mono">CVE-2026-138600</span><span class="tag">Composer</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138600">A Composer add-on lets any user mint an API key for any account</a></h3>
+              <p>The pteroca-com/pterodactyl-addon package before 0.1.4 allows a non-admin user to create an API key for someone else's account, which hands over that account's access.</p>
+              <p class="do"><strong>Do</strong>Run composer update to get pteroca-com/pterodactyl-addon 0.1.4 or newer.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138600">NVD</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.4 (v4.0)</span><span class="tag mono">CVE-2026-138445</span><span class="tag">Umami</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138445">Umami analytics: SQL injection through the reports API</a></h3>
+              <p>In Umami through 3.5.0, someone holding a share link or a login can slip SQL into a filter field on the reports endpoints and read or change data beyond the website they were given. I found no fixed release as of this morning, and 3.5.0 is the newest version in the project's repository.</p>
+              <p class="do"><strong>Do</strong>If you self-host Umami, stop handing out share links, limit who has logins, and watch the releases page for a fix.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138445">NVD</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.1 (v4.0)</span><span class="tag mono">CVE-2026-138378</span><span class="tag">React Native</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138378">react-native-pure-jwt on Android accepts forged login tokens</a></h3>
+              <p>Before version 3.1.1, the Android code in this React Native library does not pin the signing algorithm. A token whose header says "none" and has an empty signature is accepted as verified, so anyone can forge an identity or role.</p>
+              <p class="do"><strong>Do</strong>Upgrade react-native-pure-jwt to 3.1.1 and treat any token the old version accepted as untrusted.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138378">NVD</a></div>
+            </article>
+            <div class="brief wide">
+              <div class="tags"><span class="tag low">Quiet</span><span class="tag">Node.js</span></div>
+              <h3>Nothing new today for Node.js, React or Apache</h3>
+              <p>No new Node.js, React, Next.js or Apache advisories came in over the last day, and the Node.js security feed had nothing new.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">Supply chain</span><span class="tag">GitHub Actions</span></div>
+              <h3><a href="https://www.stepsecurity.io/blog/wfx-loot-campaign-update-30-november-2026">wfx-loot update: scale is unclear and the campaign may not be over</a></h3>
+              <p>StepSecurity says about 4,800 accounts were compromised, probe pull requests reached 61,000 or more repositories, and the payload ran in at least 1,806. It has not confirmed the campaign ended, found no public statement from GitHub, and notes that sources disagree on whether the payload can pass checks on protected branches. Two packages named as carrying it are the Packagist package digitalelvis/neuronai-studio 3.14.3 and the Go module github.com/onuragtas/docker-env v1.0.278 and v1.0.280. These figures come from a security vendor's own analysis.</p>
+              <p class="do"><strong>Do</strong>Rotate every secret a CI job could reach, search for the pull request title "docs: dependency audit notes" and the file docs/wfx-audit.md, and check AWS, Azure and GCP for new access keys or trust policies.</p>
+              <div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/wfx-loot-campaign-update-30-november-2026">StepSecurity</a></div>
+            </article>
+            <article class="card wide">
+              <div class="tags"><span class="tag high">Breach</span><span class="tag">DNS</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/">easyDNS breach exposed customer AWS keys and mailbox password hashes</a></h3>
+              <p>Attackers got in through an internal monitoring system on November 25, copied customer database tables and read AWS keys that customers had stored for the easyRoute53 feature. About 550 customers were told on November 26, and about 100,000 active users on Friday. Hashes for 28,941 easyMail mailboxes were exposed, and they were SHA-256 without a salt, which makes them easier to crack.</p>
+              <p class="do"><strong>Do</strong>If you use easyDNS, rotate any AWS keys stored there, reset easyMail and SMTP passwords, and review CloudTrail for use you do not recognize.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/">BleepingComputer</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <div class="brief wide">
+              <div class="tags"><span class="tag high">AI-assisted</span><span class="tag">Android</span></div>
+              <h3><a href="https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html">Android banking malware sends victims' texts to an AI model to pick the richest targets</a></h3>
+              <p>CloudSEK found a commercial toolkit called Godfather Tech that imitates 182 banks and 38 crypto and payment platforms. It forwards a victim's SMS messages to a large language model to estimate their wealth and decide who to focus on, and it reads SMS to intercept one-time passcodes. Sites that rely on texted codes are the ones this kind of malware is built to get around, so offer app-based or passkey sign-in where you can.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Update GeoServer to 2.27.7, 2.28.6 or 3.0.2, or turn off anonymous WFS access, today.</li>
+            <li>Update Erlang/OTP to 29.0.3, 28.5.0.9 or 27.3.4.14, or limit TLS clients to 1.3.</li>
+            <li>Rotate secrets your GitHub Actions jobs can reach and search for the pull request title "docs: dependency audit notes".</li>
+            <li>Search PHP you ran through an online obfuscator for "mrz" and stop using those tools.</li>
+            <li>If you self-host Umami, stop sharing report links and limit logins until a fix ships.</li>
+            <li>Update LiteSpeed to 6.3.7 build 10 and Databasement to 1.7.13 if you run them.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138223">CVE-2026-138223</a><span class="meta">Databasement through 1.7.12 · 10.0 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138445">CVE-2026-138445</a><span class="meta">Umami through 3.5.0 · 9.4 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124286">CVE-2026-124286</a><span class="meta">Erlang/OTP ssl, fixed in OTP 29.0.3, 28.5.0.9, 27.3.4.14 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138378">CVE-2026-138378</a><span class="meta">react-native-pure-jwt before 3.1.1 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138600">CVE-2026-138600</a><span class="meta">pteroca-com/pterodactyl-addon before 0.1.4 · 8.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131924">CVE-2026-131924</a><span class="meta">LiteSpeed Web Server before 6.3.7 build 10 · 6.1 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Nov 30, 2026 04:34 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

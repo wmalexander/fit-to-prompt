@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-11-29"
+        lastUpdated: "2026-11-30"
     },
     issues: [
+        {
+            date: "2026-11-30",
+            issueNumber: 27,
+            title: "GeoServer deadline hits today, and Erlang TLS clients can be fooled",
+            summary: "CISA's deadline for the exploited GeoServer bugs is today, and Erlang/OTP TLS clients can be tricked into trusting fake servers. Also a backdoored PHP obfuscator, a wfx-loot update, an Umami SQL injection and an easyDNS breach.",
+            url: "https://fittoprompt.com/security/issues/2026-11-30.html",
+            pressure: "elevated",
+            itemCount: 12
+        },
         {
             date: "2026-11-29",
             issueNumber: 26,
