@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - December 1, 2026</title>
+  <meta name="description" content="Daily AI news roundup - December 1, 2026. OpenAI proposes limits on superintelligence, Claude Code 2.1.333 adds REVIEW.md support and per-agent stop, Malaysia asks the US for Nvidia buyer lists, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 161">
+  <meta property="og:description" content="Daily AI news roundup - December 1, 2026. OpenAI proposes limits on superintelligence, Claude Code 2.1.333 adds REVIEW.md support and per-agent stop, Malaysia asks the US for Nvidia buyer lists, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Tuesday, December 1, 2026</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 161</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">AI &middot; Safety &middot; Policy</div>
+<a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" class="story-link">
+<img src="https://images.ctfassets.net/kftzwdyauwt9/5n2KVQ4CyOWOTzT21PYhHW/dc7a8045acfed908f9ba8079288a3494/people-must-remain-in-control-of-the-future-seo.png?w=1600&amp;h=900&amp;fit=fill" alt="" class="w-full aspect-video object-cover mb-3">
+<h2 class="headline-lead mb-3">OpenAI: People Must Remain in Control of the Future</h2>
+</a>
+<p class="byline mb-3">OpenAI &middot; Nov 30</p>
+<div class="newspaper-body">
+<p>In a post signed by Sam Altman, Greg Brockman, and OpenAI, the company proposes two principles for shared standards on superintelligence. First, there should be evolving limits on how smart superintelligence becomes relative to people. Second, progress past each capability threshold should require showing that sufficient safeguards are in place. The company says it currently thinks perplexity, which it calls its closest approximation of model IQ, used alongside other evaluations, is the most promising basis for those thresholds, and that the first threshold should focus on monitorability. It also says it paused training and evaluation of its most capable models in September for safety and security work, &ldquo;at a real competitive cost,&rdquo; and will publish its perplexity progress over time.</p>
+</div>
+</div>
+<div>
+<div class="kicker">Developer Tools &middot; Claude Code</div>
+<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" class="story-link">
+<h3 class="headline-feature mb-2">Claude Code 2.1.333 Adds REVIEW.md Support and Per-Agent Stop</h3>
+</a>
+<p class="byline mb-2">GitHub &middot; Nov 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Local <code>/code-review</code> runs now follow the root REVIEW.md on a repository&rsquo;s default branch, and Claude can stop one running agent of a workflow while the others continue. The gateway now returns a <code>spend_limit_reached</code> error code on the 429 for a user who hits a spend limit. Most of the remaining notes cover new hooks and calls for mods, plus a Built-in tab in <code>/plugin</code> that shows which built-in plugins an organization&rsquo;s settings lock on or off.</p>
+</div>
+</div>
+</section>
+
+    <hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2026-12-01-cartoon.png" alt="Two executives in a boardroom stand before a whiteboard reading Limits on Superintelligence: TBD, one holding a thin leash tied to a huge, grinning, glowing robot head" class="w-full object-contain mb-2" style="max-height:380px;">
+<p class="byline mt-1">&ldquo;We&rsquo;ll keep it on a leash. We just haven&rsquo;t decided how long the leash is.&rdquo;</p>
+</div>
+<div class="story-item" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">Word Search</div>
+<div class="ws-wrap">
+<style>
+.ws-wrap{max-width:300px;font-family:'Inter',-apple-system,sans-serif;color:#1a1a1a}
+.ws-hint{font-size:0.72rem;color:#374151;margin-bottom:0.6rem}
+.ws-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:1px;user-select:none;-webkit-user-select:none}
+.ws-cell{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:600;background:#fff;border:1px solid #e5e7eb;cursor:pointer;padding:0}
+.ws-cell:hover{background:#f3f4f6}
+.ws-cell.sel{background:#fde68a}
+.ws-cell.found{background:#8B0000;color:#fff;border-color:#8B0000}
+.ws-words{display:flex;flex-wrap:wrap;gap:0.3rem 0.8rem;margin-top:0.6rem;font-size:0.72rem;font-weight:600;color:#374151}
+.ws-words span.done{text-decoration:line-through;color:#9ca3af}
+.ws-msg{font-size:0.75rem;color:#374151;margin-top:0.5rem;min-height:1em;font-weight:600}
+</style>
+<p class="ws-hint">Seven words from today&rsquo;s stories. Click the first and last letter of a word.</p>
+<div class="ws-grid" id="ws-grid"></div>
+<div class="ws-words" id="ws-words"></div>
+<div class="ws-msg" id="ws-msg" aria-live="polite"></div>
+<script>
+(function(){
+var G=["HYNHGITZUA", "FRIMAGENTY", "EDUALCIVZD", "XQSPLUGINL", "ULEDOMSGWX", "SUULQDAFAQ", "LIMITSFTYS", "DTVKQDEPDV", "XYOXZQTTZT", "PIHCTOYIQU"],W=["CLAUDE", "AGENT", "LIMITS", "SAFETY", "MODEL", "CHIP", "PLUGIN"],N=10,start=null,found={};
+var gridEl=document.getElementById("ws-grid"),wordsEl=document.getElementById("ws-words"),msg=document.getElementById("ws-msg");
+var cells=[];
+for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  var b=document.createElement("button");b.type="button";b.className="ws-cell";b.textContent=G[r][c];b.setAttribute("data-r",r);b.setAttribute("data-c",c);
+  gridEl.appendChild(b);cells.push(b);
+}
+W.forEach(function(w){var s=document.createElement("span");s.id="ws-w-"+w;s.textContent=w;wordsEl.appendChild(s);});
+function cell(r,c){return cells[r*N+c];}
+function clearSel(){cells.forEach(function(x){x.classList.remove("sel");});}
+gridEl.addEventListener("click",function(e){
+  var t=e.target.closest(".ws-cell");if(!t)return;
+  var r=parseInt(t.getAttribute("data-r"),10),c=parseInt(t.getAttribute("data-c"),10);
+  if(!start){start=[r,c];clearSel();t.classList.add("sel");msg.textContent="";return;}
+  var dr=r-start[0],dc=c-start[1],len=Math.max(Math.abs(dr),Math.abs(dc))+1;
+  if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc))){clearSel();start=[r,c];t.classList.add("sel");return;}
+  var sr=Math.sign(dr),sc=Math.sign(dc),letters="",path=[];
+  for(var i=0;i<len;i++){var rr=start[0]+sr*i,cc=start[1]+sc*i;letters+=G[rr][cc];path.push([rr,cc]);}
+  var rev=letters.split("").reverse().join(""),hit=null;
+  W.forEach(function(w){if(!found[w]&&(w===letters||w===rev))hit=w;});
+  clearSel();start=null;
+  if(!hit){msg.textContent="Not a word on the list.";return;}
+  found[hit]=true;
+  path.forEach(function(p){cell(p[0],p[1]).classList.add("found");});
+  document.getElementById("ws-w-"+hit).className="done";
+  var n=Object.keys(found).length;
+  msg.textContent=n+" of "+W.length+" found."+(n===W.length?" Nicely done.":"");
+});
+})();
+</script>
+</div>
+</div>
+<div class="story-wide" data-k="wire">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire</div>
+<div class="wire-grid w4">
+<div><div class="wire-item">
+<a href="https://www.bloomberg.com/news/articles/2026-12-01/malaysia-asks-us-for-nvidia-chip-buyer-list-to-aid-enforcement">Malaysia Asks US for Nvidia Chip Buyer List to Enforce Curbs</a>
+<div class="wire-source">Bloomberg &middot; Dec 1</div>
+</div>
+</div>
+<div><div class="wire-item">
+<a href="https://www.bloomberg.com/news/articles/2026-12-01/with-trainium4-chips-amazon-hopes-to-compete-with-nvidia">With Trainium4 Chips, Amazon Hopes to Compete With Nvidia</a>
+<div class="wire-source">Bloomberg &middot; Dec 1</div>
+</div>
+</div>
+</div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2026 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+<p class="digest-hook">OpenAI says it paused training and evaluation of its most capable models in September, &ldquo;at a real competitive cost,&rdquo; and now wants every frontier lab to accept limits on how smart superintelligence gets relative to people. Meanwhile, the latest Claude Code release adds a way to stop a single running agent without killing the rest of its workflow. Both stories are about the same question: who gets to say stop, and how.</p>
+
+<h3 class="digest-section-head">Today&rsquo;s Headlines</h3>
+
+<p><em>A note on sources: Bloomberg blocked automated access when this issue was built, so its two items are covered by headline only. Three other candidates could not be verified in time and are left out.</em></p>
+
+<h4 class="digest-theme">Control and Oversight</h4>
+<ul class="digest-bullets">
+<li><strong>OpenAI proposes limits on superintelligence.</strong> The post, signed by Sam Altman, Greg Brockman, and OpenAI, says the core belief is that AI should maximize human empowerment and keep people in control of the future. It frames development through three lenses, commercial, national, and human, and argues for a competitive ecosystem &ldquo;in which many companies can succeed, rather than a race in which one company should emerge as the sole winner.&rdquo; Its two proposed principles are evolving limits on how smart superintelligence becomes relative to people, and a requirement to show sufficient safeguards before progress past each capability threshold. Its closing line is the sharpest: &ldquo;We would rather never build superintelligence than build it in a way that surrenders humanity&rsquo;s control over its own future.&rdquo;</li>
+<li><strong>The yardstick is perplexity.</strong> OpenAI says it currently believes perplexity, &ldquo;our closest approximation of model IQ,&rdquo; used alongside other evaluations, is the most promising basis for capability thresholds. It says the criteria for passing the first threshold should focus on monitorability, because models have become harder to monitor as they grow more capable, and that it will publish its perplexity progress over time despite the competitive sensitivity.</li>
+<li><strong>Claude Code 2.1.333.</strong> The release notes list REVIEW.md support in <code>/code-review</code>, so local reviews follow the root REVIEW.md on a repository&rsquo;s default branch. Claude can now stop one running agent of a workflow while the others continue. The gateway adds a <code>spend_limit_reached</code> error code to the 429 for a user who hits a spend limit, and the <code>/plugin</code> command gains a Built-in tab showing which built-in plugins an organization&rsquo;s settings lock on or off. Most of the rest of the notes add hooks and calls for mods.</li>
+</ul>
+
+<h4 class="digest-theme">Chips (Headlines Only)</h4>
+<ul class="digest-bullets">
+<li><strong>Malaysia and Nvidia buyers.</strong> Bloomberg&rsquo;s headline says Malaysia asked the US for an Nvidia chip buyer list to enforce curbs. Only the headline was available.</li>
+<li><strong>Amazon and Trainium4.</strong> Bloomberg&rsquo;s headline says Amazon hopes its Trainium4 chips will let it compete with Nvidia. Only the headline was available.</li>
+</ul>
+
+<h3 class="digest-section-head">The Throughline</h3>
+
+<p>OpenAI&rsquo;s post and the Claude Code release sit at opposite ends of the same problem. The post works at the level of civilization: who sets limits, on what measure, and how labs can trust each other. The release works at the level of a single developer&rsquo;s terminal: stopping one agent, capping spend, locking a plugin on or off from an organization&rsquo;s settings, and a reviewer file that tells the model how to review code. Both treat control as something that has to be designed in as capability grows, not bolted on after.</p>
+
+<p>The post is candid about why shared standards matter. It says labs increasingly make consequential safety decisions without knowing whether others follow comparable standards, and cites its own September pause as costly. That is an argument that unilateral caution is unstable. The detail most worth scrutinizing is the choice of perplexity as the measuring stick. The post presents it as the best available approximation of model IQ and pairs it with monitorability for the first threshold, but a standard is only as good as the measure everyone agrees to publish. That is my reading, not the post&rsquo;s own caveat.</p>
+
+<div class="digest-bigger-picture">
+<h4 class="digest-theme" style="margin-top:0;">The Bigger Picture</h4>
+<p>Today&rsquo;s two readable stories suggest the argument about AI has shifted from whether to build to how to keep a hand on the controls. OpenAI&rsquo;s sentence that it would rather never build superintelligence than build it without human control is a strong public commitment, and it asks every frontier lab to make the same one. Whether competitors adopt it is the open question, and a proposal is not a standard.</p>
+<p>The unglamorous half of that story is happening in release notes. Spend-limit errors, per-agent stop, and organization-level plugin locks are small controls, but they are the kind that make autonomous tools safe enough to hand to a company. My bet is that adoption of agents will track how good these brakes are as much as how good the models are.</p>
+</div>
+
+<h3 class="digest-section-head">What to Watch</h3>
+<ul class="digest-bullets">
+<li><strong>Whether other labs respond to OpenAI&rsquo;s proposal.</strong> The post says shared standards are the point. Watch for any lab that says it will publish a comparable measure, or says it disagrees with perplexity as the basis.</li>
+<li><strong>How OpenAI follows through on publishing perplexity progress.</strong> It committed to doing so over time. The first published figures will show what the measure looks like in practice.</li>
+<li><strong>The Bloomberg chip stories.</strong> Both are headline only here. Read the full articles before drawing conclusions about Malaysia&rsquo;s request or Amazon&rsquo;s Trainium4 plans.</li>
+</ul>
+      </div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+</body>
+</html>

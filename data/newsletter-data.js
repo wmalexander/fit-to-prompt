@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-11-30",
-        lastPuzzleType: "acronym",
-        puzzleHistory: ["cryptogram", "scramble", "crossword", "acronym"]
+        lastUpdated: "2026-12-01",
+        lastPuzzleType: "wordsearch",
+        puzzleHistory: ["cryptogram", "scramble", "crossword", "acronym", "wordsearch"]
     },
     issues: [
+        {
+            date: "2026-12-01",
+            volume: 1,
+            issueNumber: 161,
+            title: "OpenAI: People Must Remain in Control of the Future",
+            description: "Daily AI news roundup - December 1, 2026. OpenAI proposes limits on superintelligence, Claude Code 2.1.333 adds REVIEW.md support and per-agent stop, Malaysia asks the US for Nvidia buyer lists, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-01.html",
+            storyCount: 4,
+            puzzleType: "wordsearch"
+        },
         {
             date: "2026-11-30",
             volume: 1,
