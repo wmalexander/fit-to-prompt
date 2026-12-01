@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WP Rocket bug is being exploited to run PHP on WordPress sites | Fit to Patch No. 28, December 1, 2026</title>
+  <meta name="description" content="Attackers are running code on WordPress sites through a flaw in WP Rocket before 3.24.2. CISA also flagged Rejetto HFS and TYPO3, and the React2Shell bug is behind a campaign that stole secrets from 400 organizations.">
+  <meta property="og:title" content="Fit to Patch No. 28: WP Rocket bug is being exploited to run PHP on WordPress sites">
+  <meta property="og:description" content="Attackers are running code on WordPress sites through a flaw in WP Rocket before 3.24.2. CISA also flagged Rejetto HFS and TYPO3, and the React2Shell bug is behind a campaign that stole secrets from 400 organizations.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-01.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Tuesday, December 1, 2026</span>
+        <span>No. 28</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Attackers are running code on WordPress sites through WP Rocket before 3.24.2, so update it today and check for stray PHP files.</li>
+            <li>The React2Shell bug powered the React2Keys campaign that stole secrets from 400 organizations, so rotate keys on any exposed Next.js server.</li>
+            <li>CISA added Rejetto HFS and TYPO3 to its exploited list, and fixes are available for both.</li>
+            <li>React Router, Engine.IO, cross-spawn and Cacti all have fixes you can apply today.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-125812</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html">WP Rocket lets anyone write and run PHP on sites that use two common options</a></h3>
+              <p>WP Rocket, a paid caching plugin the vendor says runs on more than 5 million sites, has a flaw in a public endpoint that checks page measurements. A visitor with no account can send a crafted report that makes the site download a file from the attacker's server and save it as PHP. Versions before 3.24.2 are affected when either &ldquo;LazyLoad for CSS background images&rdquo; or &ldquo;Host Fonts Locally&rdquo; is turned on. Both are off by default but common on tuned sites.</p>
+              <p>Patchstack saw the first attempts on November 25 and automated attacks the next day, and Wordfence reports blocking 135 attacks in one day. The flaw is not in CISA's exploited list yet, so this &ldquo;exploited&rdquo; label comes from Patchstack and Wordfence.</p>
+              <p>The update does not remove files that were already planted. Look for PHP files named <code>wp-media-*.php</code> in <code>wp-content/wp-rocket-config/</code>, <code>wp-content/uploads/</code> and <code>wp-content/</code>.</p>
+              <p class="do"><strong>Do</strong>Update WP Rocket to 3.24.2 or later. If you cannot yet, turn off LazyLoad for CSS background images and Host Fonts Locally, then check those folders and your logs for unexpected requests.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html">The Hacker News</a> · <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/">BleepingComputer</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125812">NVD CVE-2026-125812</a></div>
+            </article>
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 10.0</span><span class="tag mono">CVE-2025-55182</span><span class="tag">React</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/">React2Keys: attackers used React2Shell to steal secrets from 400 organizations</a></h3>
+              <p>CloudSEK says a ten-day campaign, November 9 to 19, used the React2Shell bug in React Server Components against unpatched Next.js servers. It took more than 50,000 credentials from at least 19,000 hosts. The attacker watched new TLS certificates to find fresh targets within minutes, then collected cloud keys, AI service keys, database logins, GitHub tokens and Claude Code OAuth tokens.</p>
+              <p>Fixing the server does not undo the theft. Stolen keys and any SSH key the attacker planted keep working until you revoke them. React2Shell has been on CISA's exploited list since December 2025.</p>
+              <p class="do"><strong>Do</strong>Make sure react-server-dom-* and Next.js are on the patched releases from the December 2025 advisory, then rotate cloud, AI and database keys on any server that was exposed, and check for unfamiliar SSH keys.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/">BleepingComputer</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-55182">NVD CVE-2025-55182</a></div>
+            </article>
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-61500</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html">Rejetto HFS session cookies can be forged, and CISA says it is exploited</a></h3>
+              <p>HFS 3.0.0 through 3.2.0 builds its login cookie key from a weak random number generator and leaks values that let an attacker work the key out. An unauthenticated attacker can then forge an admin cookie and run code. GreyNoise reports one attacker used a hacked HFS server as a relay to go after Check Point management servers.</p>
+              <p class="do"><strong>Do</strong>Update Rejetto HFS past 3.2.0 (3.4.2 is the current release). CISA's deadline for federal agencies is December 3.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500">NVD CVE-2026-61500</a></div>
+            </article>
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag med">CVSS 6.3</span><span class="tag mono">CVE-2026-125160</span><span class="tag">TYPO3</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html">TYPO3 form uploads can leak their folder path, and it is being exploited</a></h3>
+              <p>A failed file upload in a TYPO3 form can show an error that reveals the hidden upload folder. An attacker can use it to find the public address of a file they uploaded, which can lead to cross-site scripting if the form accepts HTML files. TYPO3 says it is known to be actively exploited, and CISA added it on November 30.</p>
+              <p class="do"><strong>Do</strong>Update to 13.4.40 or 14.3.12 (ELTS: 10.4.63, 11.5.57, 12.4.52), and make sure the upload folder is served with a restrictive Content-Security-Policy. nginx needs this set by hand.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125160">NVD CVE-2026-125160</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card ">
+              <div class="tags"><span class="tag high">CVSS 7.5</span><span class="tag mono">CVE-2026-94597</span><span class="tag">PHP CMS</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-2cvj-x8hg-6wcq">NukeViet image upload can be turned into code execution on some Apache setups</a></h3>
+              <p>An attacker who can reach an image upload can store an image with PHP code appended and a double file extension. It runs as PHP on Apache with mod_php and short tags on; PHP-FPM and nginx setups are not affected in the way described. The same project fixed several other bugs this week, including cross-site scripting in the contact module.</p>
+              <p class="do"><strong>Do</strong>Update NukeViet to 4.5.12 or 4.6.02 and confirm your uploads folder does not run PHP.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-2cvj-x8hg-6wcq">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94597">NVD CVE-2026-94597</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-124997</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124997">WP Remote Users Sync can reset an administrator's password</a></h3>
+              <p>In versions up to and including 2.3.0, a low-privilege password-reset event is applied to any higher-privileged account with the same login name, so a Subscriber can take over an administrator. NVD has not finished analyzing it, and I did not find a fixed version. Action: deactivate the plugin if you can, and watch the vendor page for a release after 2.3.0.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">CVSS 7.5</span><span class="tag">React Router</span><span class="tag mono">CVE-2026-139996</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-2rq8-3rm6-2w8f">React Router fixes a server crash bug and a prototype pollution bug</a></h3>
+              <p>Two high-severity advisories hit React Router 7 and 8 in Framework mode. One lets an unauthenticated visitor use up server resources through crafted requests when server rendering with lazy route discovery is on (GHSA-2rq8-3rm6-2w8f). The other allows prototype pollution when the data decoder handles attacker-influenced input (GHSA-qhgm-jj2j-75wj, CVE-2026-139996, 7.4 on CVSS 3.1). The first has no CVE number in NVD yet, so it is cited by its GitHub advisory only.</p>
+              <p class="do"><strong>Do</strong>Update react-router to 7.18.5 (7.x) or 8.5.1 (8.x).</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-2rq8-3rm6-2w8f">GHSA-2rq8-3rm6-2w8f</a> · <a href="https://github.com/advisories/GHSA-qhgm-jj2j-75wj">GHSA-qhgm-jj2j-75wj</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139996">NVD CVE-2026-139996</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 7.5</span><span class="tag mono">CVE-2026-137200</span><span class="tag">Node.js</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-v775-f652-7rv6">Socket.IO's Engine.IO can be crashed by one bad upgrade request</a></h3>
+              <p>An unauthenticated client can send an upgrade request to a path Engine.IO does not own and drop the connection, which raises an uncaught error and stops the Node.js process. Fix: update engine.io to 6.6.12.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-v775-f652-7rv6">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137200">NVD CVE-2026-137200</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.2</span><span class="tag mono">CVE-2026-137199</span><span class="tag">npm</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-ghv9-86vm-4v8m">cross-spawn mishandles arguments to batch files on Windows</a></h3>
+              <p>On Windows, a crafted argument can break out of its quotes and run commands when your app passes untrusted input to npm.cmd, a global package shim or another batch file. Linux and macOS are not affected. Fix: cross-spawn 7.1.0 or 6.0.7.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-ghv9-86vm-4v8m">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137199">NVD CVE-2026-137199</a></div>
+            </div>
+            <div class="brief wide">
+              <div class="tags"><span class="tag low">Standing</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability">Nothing new today for Node.js itself or Apache</a></h3>
+              <p>The Node.js vulnerability feed shows its latest security release on November 11, and no new Node.js or Apache httpd, Tomcat or Struts advisory appeared in today's sources.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag high">CVSS 8.8</span><span class="tag">No CVE yet</span></div>
+              <h3><a href="https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/">Cacti 4HTTP2SHELL turns a guest login into a shell, and attacks have started</a></h3>
+              <p>A SQL injection in Cacti 1.2.31 lets a normal user, or an anonymous guest if the guest account is on, take over the admin and run commands. Public exploit code came out November 26 and attacks began November 27, with nearly 1,800 attempts seen. Fix: apply the patches released for 1.2.x, which will ship in 1.2.32, and disable the guest account. Source: <a href="https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/">SecurityWeek</a>.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.1</span><span class="tag">No CVE yet</span></div>
+              <h3><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html">RabbitMQ management login can hand out admin tokens without credentials</a></h3>
+              <p>Brokers that use the management plugin's OAuth2 login with a client secret set let anyone who can reach the management port request a signed token. How much power the token has depends on your identity provider. No attacks reported. Fix: RabbitMQ 4.4.1 or 4.3.8 (advisory GHSA-cfvg-5q96-8mhm). Source: <a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html">The Hacker News</a>.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 9.0</span><span class="tag">No CVE</span></div>
+              <h3><a href="https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html">RubyGems.org fixed a flaw that could have run code on the registry</a></h3>
+              <p>Any account with a push-capable API key could slip a crafted regular expression into gem metadata. The maintainers chained it with a Ruby bug and reached code execution in testing. They found no evidence of exploitation, but logs were limited. Gem users need to do nothing. Source: <a href="https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html">The Hacker News</a>.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 7.0</span><span class="tag mono">CVE-2026-137190</span><span class="tag">npm</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-p79r-mf8q-r78h">Vite+ can run shell commands from a cloned repository's .npmrc</a></h3>
+              <p>In the vp command line tool, running <code>vp env use</code> with <code>--no-install</code> inside a cloned repo can run attacker-supplied shell syntax if the repo's .npmrc points to a hostile registry. Fix: update Vite+ to 1.5.1 or later. Source: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137190">NVD CVE-2026-137190</a>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag high">Supply chain</span></div>
+              <h3><a href="https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos">TrojanPony: poisoned coding-agent skills and plug-ins spread across 400+ repos</a></h3>
+              <p>Dark Reading reports attackers are poisoning coding-agent skills and plug-ins, and MopsStealer infections are still spreading across more than 400 repositories. The page blocked automated access, so this brief rests on the outlet's summary. Review agent skills and plug-ins like any dependency before installing them.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 8.8</span><span class="tag mono">CVE-2026-129995</span><span class="tag">MCP</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-qwwm-vrm9-4mw8">mcp-ssh-manager backup tools can run commands on your servers</a></h3>
+              <p>Crafted arguments to the backup tools run arbitrary commands as the SSH user on managed servers, and the schedule tool can make it persist through cron. Fix: update mcp-ssh-manager to 3.8.5 or later. A second command injection in its database helpers was reported the same day. Source: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129995">NVD CVE-2026-129995</a>.</p>
+            </div>
+            <div class="brief wide">
+              <div class="tags"><span class="tag low">Worth reading</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html">Anthropic's unreleased models found a quantum attack on ML-KEM math, but it is not practical</a></h3>
+              <p>Anthropic says a quantum algorithm found by its unreleased Claude models solves some module-lattice problems faster than known methods as key sizes grow. A group of 21 independent cryptographers found no practical threat at real key sizes, and both sides say the move to post-quantum cryptography should continue. This is a company announcement about its own research. Nothing to patch. Source: <a href="https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html">The Hacker News</a>.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+                        <li>Update WP Rocket to 3.24.2 or later, then look for <code>wp-media-*.php</code> files in wp-content, uploads and wp-rocket-config.</li>
+            <li>Rotate cloud, AI and database keys on any Next.js server that ran an unpatched React Server Components build, and check for unknown SSH keys.</li>
+            <li>Update Rejetto HFS past 3.2.0 and TYPO3 to 13.4.40 or 14.3.12 if you run them.</li>
+            <li>Update react-router to 7.18.5 or 8.5.1, engine.io to 6.6.12 and cross-spawn to 7.1.0 or 6.0.7.</li>
+            <li>Turn off the Cacti guest account and apply the 1.2.x patches, and update RabbitMQ to 4.4.1 or 4.3.8 if the management OAuth2 login is on.</li>
+            <li>Update NukeViet to 4.5.12 or 4.6.02 and mcp-ssh-manager to 3.8.5 if you use them.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+                        <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500">CVE-2026-61500</a> <span class="kev-yes">KEV 11-30</span><span class="meta">Rejetto HFS 3.0.0 through 3.2.0 · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125160">CVE-2026-125160</a> <span class="kev-yes">KEV 11-30</span><span class="meta">TYPO3 CMS, fixed in 13.4.40 and 14.3.12 · 6.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-55182">CVE-2025-55182</a> <span class="kev-yes">KEV 12-05-2025</span><span class="meta">React Server Components 19.0.0 to 19.2.0 · 10.0 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125812">CVE-2026-125812</a> <span class="meta">WP Rocket before 3.24.2 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124997">CVE-2026-124997</a> <span class="meta">WP Remote Users Sync through 2.3.0 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137199">CVE-2026-137199</a> <span class="meta">cross-spawn before 7.1.0 and 6.0.7 · 9.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129995">CVE-2026-129995</a> <span class="meta">mcp-ssh-manager before 3.8.5 · 8.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94597">CVE-2026-94597</a> <span class="meta">NukeViet before 4.5.12 and 4.6.02 · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137200">CVE-2026-137200</a> <span class="meta">engine.io before 6.6.12 · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139996">CVE-2026-139996</a> <span class="meta">react-router before 7.18.5 and 8.5.1 · 7.4 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137190">CVE-2026-137190</a> <span class="meta">Vite+ 0.3.3 until 1.5.1 · 7.0 v3.1</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 1, 2026 04:45 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

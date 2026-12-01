@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-11-30"
+        lastUpdated: "2026-12-01"
     },
     issues: [
+        {
+            date: "2026-12-01",
+            issueNumber: 28,
+            title: "WP Rocket bug is being exploited to run PHP on WordPress sites",
+            summary: "Attackers are running code on WordPress sites through a flaw in WP Rocket before 3.24.2. CISA also flagged Rejetto HFS and TYPO3, and the React2Shell bug is behind a campaign that stole secrets from 400 organizations.",
+            url: "https://fittoprompt.com/security/issues/2026-12-01.html",
+            pressure: "high",
+            itemCount: 16
+        },
         {
             date: "2026-11-30",
             issueNumber: 27,
