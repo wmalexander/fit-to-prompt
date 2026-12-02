@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-01",
-        lastPuzzleType: "wordsearch",
-        puzzleHistory: ["cryptogram", "scramble", "crossword", "acronym", "wordsearch"]
+        lastUpdated: "2026-12-02",
+        lastPuzzleType: "cryptogram",
+        puzzleHistory: ["cryptogram"]
     },
     issues: [
+        {
+            date: "2026-12-02",
+            volume: 1,
+            issueNumber: 162,
+            title: "Jensen Huang Says Nvidia AI Chips Were Diverted to China",
+            description: "Daily AI news roundup - December 2, 2026. Jensen Huang says Nvidia AI chips were diverted to China, OpenAI\u2019s nonprofit becomes the largest U.S. charity, Amazon\u2019s Ergo leads open-weights models, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-02.html",
+            storyCount: 20,
+            puzzleType: "cryptogram"
+        },
         {
             date: "2026-12-01",
             volume: 1,

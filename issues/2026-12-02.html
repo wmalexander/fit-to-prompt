@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - December 2, 2026</title>
+  <meta name="description" content="Daily AI news roundup - December 2, 2026. Jensen Huang says Nvidia AI chips were diverted to China, OpenAI’s nonprofit becomes the largest U.S. charity, Amazon’s Ergo leads open-weights models, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 162">
+  <meta property="og:description" content="Daily AI news roundup - December 2, 2026. Jensen Huang says Nvidia AI chips were diverted to China, OpenAI’s nonprofit becomes the largest U.S. charity, Amazon’s Ergo leads open-weights models, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Wednesday, December 2, 2026</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 162</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">AI &middot; Chips &middot; Policy</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-02/jensen-huang-admits-nvidia-ai-chips-were-diverted-to-china" class="story-link">
+<h2 class="headline-lead mb-3">Jensen Huang Says Nvidia AI Chips Were Diverted to China</h2>
+</a>
+<p class="byline mb-3">Bloomberg &middot; Dec 2</p>
+<div class="newspaper-body">
+<p>Nvidia CEO Jensen Huang said under oath that the company&rsquo;s highly prized AI chips were diverted into China. The statement reverses years of denials that there were any breaches of the US trade curbs that prohibit the practice.</p>
+</div>
+</div>
+<div>
+<div class="kicker">AI &middot; Philanthropy</div>
+<a href="https://www.nytimes.com/2026/12/01/technology/openai-foundation-largest-charity.html" class="story-link">
+<h3 class="headline-feature mb-2">OpenAI&rsquo;s Nonprofit Becomes Largest U.S. Charity, With $167 Billion</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 2</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A tax filing revealed the most recent value of the OpenAI Foundation&rsquo;s assets, including its stake in the AI lab.</p>
+</div>
+</div>
+</section>
+
+    <hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2026-12-02-cartoon.png" alt="A crowd of tired shoppers with bags waits outside a store entrance on Black Friday while a small robot holding a basket and a credit card stands off to the side" class="w-full object-contain mb-2" style="max-height:380px;">
+<p class="byline mt-1">&ldquo;They said the agents would do my Black Friday shopping. I guess they&rsquo;re just here to watch.&rdquo;</p>
+</div>
+<div class="story-item" data-k="agents">
+<div class="kicker">AI &middot; Agents &middot; Retail</div>
+<a href="https://www.nytimes.com/2026/12/01/technology/ai-agents-black-friday.html" class="story-link">
+<h3 class="headline-feature mb-2">Who Used A.I. Agents to Shop Over Black Friday? Hardly Anyone.</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 2</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">AI agents bought about $20 million of items for their human owners over the busiest shopping week of the year, according to new data.</p>
+</div>
+<div class="story-item" data-k="sg">
+<div class="kicker">Video &middot; Healthcare</div>
+<a href="https://fittoprompt.com/study-guides/why-mustafa-suleyman-thinks-healthcare-is-next-for-ai-study.html" class="story-link" data-study-guide style="display:block;position:relative;">
+<img src="https://img.youtube.com/vi/87tHKfFoLoA/maxresdefault.jpg" alt="" class="w-full aspect-video object-cover mb-3">
+<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-70%);width:56px;height:56px;background:rgba(0,0,0,0.7);border-radius:50%;display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff;margin-left:3px;"></div></div>
+<h3 class="headline-feature mb-2">Why Mustafa Suleyman Thinks Healthcare Is Next for AI</h3>
+</a>
+<p class="byline mb-2">Matthew Berman &middot; YouTube &middot; Dec 2</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">In a 35-second clip, the speaker predicts that clinical advice will become frontier quality at near-zero marginal cost, and mentions a deal with the Mayo Clinic to jointly build a foundation model for health.</p>
+</div>
+<div class="story-item" data-k="ergo">
+<div class="kicker">AI Models &middot; Open Weights</div>
+<a href="https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/" class="story-link">
+<img src="https://latent.space/og/card/post/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/6518cdd9e86822d3836695b898e1352e0feadb4f3a51039868270a0c2a1bd684.png" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Amazon Ergo 1.1T-A55B: New US Open Weights Leader, Beating Thinky?</h3>
+</a>
+<p class="byline mb-2">Latent Space &middot; Dec 1</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Latent Space&rsquo;s AINews issue names Amazon&rsquo;s Ergo 1.1T-A55B the new US open-weights leader and asks whether Amazon is now an open frontier lab.</p>
+</div>
+<div class="story-item" data-k="power">
+<div class="kicker">AI &middot; Policy &middot; Energy</div>
+<a href="https://fortune.com/2026/12/01/congress-approves-baaja-milestone-legislation-super-charge-data-centers-renewables-fossil-fuels/" class="story-link">
+<img src="https://fortune.com/img-assets/wp-content/uploads/2026/12/GettyImages-2297379281-e1796169493738.jpg?resize=1200,600" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Congress Approves Milestone Legislation to Supercharge Data Center Growth, Renewable Energy, and Fossil Fuels</h3>
+</a>
+<p class="byline mb-2">Fortune &middot; Dec 2</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The AI boom received a major boost from Congress with red tape-cutting for power and infrastructure projects.</p>
+</div>
+<div class="story-span-2" data-k="warn">
+<div class="kicker">AI &middot; Chips &middot; Investigation</div>
+<a href="https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html" class="story-link">
+<h3 class="headline-feature mb-2">Nvidia Ignored Warning Signs as Chinese Chip Smuggling Fears Rose</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 2</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The chip maker favored business as usual over U.S. policies designed to limit China, according to an examination by The New York Times.</p>
+</div>
+<div class="story-item" data-k="doj">
+<div class="kicker">AI &middot; Chips &middot; Law</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-02/doj-sent-subpoenas-to-nvidia-for-help-in-chip-smuggling-probes" class="story-link">
+<h3 class="headline-standard mb-2">DOJ Sent Nvidia Subpoenas for Help in Chip Smuggling Probes</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 2</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">US authorities are ramping up scrutiny of potential smuggling of advanced computer chips to China, including sending subpoenas to Nvidia in recent weeks for help with ongoing criminal investigations, according to people familiar with the matter.</p>
+</div>
+<div class="story-item" data-k="alice">
+<div class="kicker">AI &middot; Chips &middot; China</div>
+<a href="https://www.nytimes.com/2026/12/01/business/nvidia-china-ai-chips.html" class="story-link">
+<h3 class="headline-standard mb-2">Restricted Nvidia Chips Found at Firms in China Linked to Alice Huang</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 2</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Corporate filings show that nearly 400 servers equipped with some of Nvidia&rsquo;s most powerful A.I. chips ended up at companies tied to Alice Huang and her family.</p>
+</div>
+<div class="story-item" data-k="hearing">
+<div class="kicker">AI &middot; Policy &middot; Congress</div>
+<a href="https://www.nytimes.com/2026/12/01/us/politics/congress-jensen-huang-hearings.html" class="story-link">
+<h3 class="headline-standard mb-2">Nvidia&rsquo;s Jensen Huang Tells Congress He Doesn&rsquo;t Think He Revealed Secrets During Affair</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 2</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Members of Congress emerged from a lengthy interview with the Nvidia chief saying he failed to answer key questions and was willfully blind about his conduct.</p>
+</div>
+<div class="story-item" data-k="fud">
+<div class="kicker">AI &middot; Security &middot; Opinion</div>
+<a href="https://shubs.io/can-we-stop-with-the-vulnerability-fear-uncertainty-and-doubt-please/" class="story-link">
+<h3 class="headline-standard mb-2">Can We Stop With the Vulnerability Fear, Uncertainty and Doubt, Please</h3>
+</a>
+<p class="byline mb-2">shubs &middot; Dec 2</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The author says AI is fantastic at finding obscure, complex vulnerabilities, but turning each one into a media spectacle shows a lack of constraint, sometimes traded for vanity.</p>
+</div>
+<div class="story-span-2" data-k="buffett">
+<div class="kicker">Business &middot; Obituary</div>
+<a href="https://fortune.com/2026/12/01/warren-buffett-dead-obituary/" class="story-link">
+<img src="https://fortune.com/img-assets/wp-content/uploads/2024/12/Buffett-horizontal-h_06043455.jpg?resize=1200,600" alt="" class="w-full aspect-video object-cover mb-3" style="max-height:240px;">
+<h3 class="headline-feature mb-2">The Oracle of Omaha, Warren Buffett, Passes Away at 96</h3>
+</a>
+<p class="byline mb-2">Fortune &middot; Dec 2</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">While he was one of the world&rsquo;s richest people, Buffett famously led a low-key life. Most of his fortune will go to charity.</p>
+</div>
+<div class="story-item" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">Cryptogram</div>
+<div class="cg-wrap">
+<style>
+.cg-wrap{max-width:300px;font-family:'Inter',-apple-system,sans-serif;color:#1a1a1a}
+.cg-words{display:flex;flex-wrap:wrap;gap:0.7rem 1rem}
+.cg-w{display:flex;gap:2px}
+.cg-l{display:flex;flex-direction:column;align-items:center;width:21px}
+.cg-l span{font-size:0.6rem;color:#9ca3af;font-weight:600;height:0.9rem}
+.cg-l input{width:21px;height:26px;text-align:center;border:0;border-bottom:2px solid #1a1a1a;background:transparent;font-size:0.9rem;font-weight:700;padding:0;text-transform:uppercase;font-family:inherit;color:#1a1a1a;outline:none;border-radius:0}
+.cg-l input.given{color:#8B0000}
+.cg-l input.bad{background:#fecaca}
+.cg-l input.ok{background:#dcfce7}
+.cg-btn{margin-top:0.9rem;background:#1a1a1a;color:#f8f8f8;border:0;padding:0.4rem 1.1rem;font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;cursor:pointer}
+.cg-btn:hover{background:#8B0000}
+.cg-msg{font-size:0.75rem;font-weight:600;color:#374151;margin-top:0.5rem;min-height:1em}
+</style>
+<p style="font-size:0.72rem;color:#374151;margin:0 0 0.8rem">Each letter stands for another. Decode the phrase from today&rsquo;s Fortune coverage. A few letters are given in red.</p>
+<div class="cg-words" id="cg-words"></div>
+<button class="cg-btn" id="cg-check" type="button">Check</button>
+<div class="cg-msg" id="cg-msg" aria-live="polite"></div>
+<p style="font-size:0.7rem;color:#6b7280;margin:0.4rem 0 0">&mdash; Warren Buffett, as quoted by Fortune</p>
+<script>
+(function(){
+var cipher="WFFBCBHWXMIU USTWX WCQBIXZ QY CQITP",plain="ACCUMULATING GREAT AMOUNTS OF MONEY",reveal="CQX",wrap=document.getElementById("cg-words"),map={};
+for(var i=0;i<cipher.length;i++)if(cipher[i]!==" ")map[cipher[i]]=plain[i];
+cipher.split(" ").forEach(function(w){
+ var d=document.createElement("div");d.className="cg-w";
+ w.split("").forEach(function(c){
+  var l=document.createElement("div");l.className="cg-l";
+  var s=document.createElement("span");s.textContent=c;
+  var inp=document.createElement("input");inp.maxLength=1;inp.dataset.c=c;inp.setAttribute("aria-label","Letter "+c);
+  if(reveal.indexOf(c)>-1){inp.value=map[c];inp.readOnly=true;inp.className="given";}
+  inp.addEventListener("input",function(){
+   var v=inp.value.toUpperCase().replace(/[^A-Z]/g,"");inp.value=v;
+   document.querySelectorAll('#cg-words input[data-c="'+c+'"]').forEach(function(o){if(!o.readOnly){o.value=v;o.classList.remove("bad","ok");}});
+  });
+  l.appendChild(s);l.appendChild(inp);d.appendChild(l);
+ });
+ wrap.appendChild(d);
+});
+document.getElementById("cg-check").addEventListener("click",function(){
+ var all=true;
+ document.querySelectorAll("#cg-words input").forEach(function(o){
+  o.classList.remove("bad","ok");
+  if(o.readOnly)return;
+  if(!o.value){all=false;return;}
+  if(o.value===map[o.dataset.c])o.classList.add("ok");else{o.classList.add("bad");all=false;}
+ });
+ document.getElementById("cg-msg").textContent=all?"Solved. Well done.":"Keep going. Red squares are wrong, empty squares are still open.";
+});
+})();
+</script>
+</div>
+</div>
+<div class="story-wide" data-k="wire">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire &middot; Remembering Warren Buffett</div>
+<div class="wire-grid w4">
+<div><div class="wire-item">
+<a href="https://fortune.com/2026/12/01/warren-buffett-death-ceo-reactions-bill-gates-tim-cook-satya-nadella/">&lsquo;Grateful for All Warren Taught Us&rsquo;: Bill Gates, Tim Cook and Other Leaders Remember Warren Buffett</a>
+<div class="wire-source">Fortune &middot; Dec 2</div>
+</div>
+</div>
+<div><div class="wire-item">
+<a href="https://fortune.com/2026/12/01/warren-buffett-children-inheritance-160-billion-foundations-susie-howard-peter/">Warren Buffett Changed the Giving Plan for His $160 Billion Fortune Twice Before He Died. What Will His Three Children Get?</a>
+<div class="wire-source">Fortune &middot; Dec 2</div>
+</div>
+</div>
+<div><div class="wire-item">
+<a href="https://fortune.com/article/warren-buffett-era-is-ending-here-are-five-investing-lessons-from-the-goat/">How to Invest Like Warren Buffett. Here Are 5 Lessons From the GOAT</a>
+<div class="wire-source">Fortune &middot; Dec 2</div>
+</div>
+</div>
+<div><div class="wire-item">
+<a href="https://fortune.com/article/who-is-berkshire-hathaway-chairman-howard-buffett-warren-buffett-son/">Warren Buffett&rsquo;s Son Worked on a Farm Instead of Going to College. He&rsquo;s Now the Chairman of $1 Trillion Berkshire Hathaway</a>
+<div class="wire-source">Fortune &middot; Dec 2</div>
+</div>
+</div>
+<div><div class="wire-item">
+<a href="https://fortune.com/2026/12/01/warren-buffett-diet-burgers-cokes-mcdonalds-dairy-queen-chili-dogs-ice-cream/">In an Era of Biohacking, Warren Buffett Lived to 96 on McDonald&rsquo;s Breakfasts, 5 Cokes a Day, and Dairy Queen Chili Dogs</a>
+<div class="wire-source">Fortune &middot; Dec 2</div>
+</div>
+</div>
+<div><div class="wire-item">
+<a href="https://fortune.com/article/warren-buffett-accumulating-great-amounts-of-money-doesnt-achieve-greatness/">Warren Buffett Said &lsquo;Accumulating Great Amounts of Money&rsquo; Doesn&rsquo;t Achieve Greatness. He Lived in a $31,500 Nebraska Home and Clipped Coupons</a>
+<div class="wire-source">Fortune &middot; Dec 2</div>
+</div>
+</div>
+<div><div class="wire-item">
+<a href="https://fortune.com/article/what-did-warren-buffett-do-when-he-was-retired-berkshire-hathaway/">Retired Warren Buffett Spent His Evenings Glued to YouTube, Watching Glenn Close Clips, 1950s Commercials, and Uzbekistani Talent Shows</a>
+<div class="wire-source">Fortune &middot; Dec 2</div>
+</div>
+</div>
+<div><div class="wire-item">
+<a href="https://fortune.com/article/warren-buffett-son-peter-didnt-know-his-dad-a-billionaire-until-his-20s/">Warren Buffett&rsquo;s Son Peter Didn&rsquo;t Know His Dad Was a Billionaire Until His 20s. He Found Out From a Rich List</a>
+<div class="wire-source">Fortune &middot; Dec 2</div>
+</div>
+</div>
+</div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2026 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- STUDY GUIDE MODAL -->
+  <div id="sg-modal" class="sg-modal-overlay" aria-hidden="true">
+    <div class="sg-modal-container">
+      <div class="sg-modal-header">
+        <a id="sg-modal-external" href="#" target="_blank" rel="noopener" class="sg-modal-open-external">Open in new tab ↗</a>
+        <button id="sg-modal-close" class="sg-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <iframe id="sg-modal-iframe" class="sg-modal-iframe" src="about:blank" title="Study Guide"></iframe>
+    </div>
+  </div>
+  <style>
+    .sg-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .sg-modal-overlay.active {
+      display: flex;
+    }
+    .sg-modal-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+    .sg-modal-header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .sg-modal-open-external {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #6b7280;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .sg-modal-open-external:hover {
+      color: #8B0000;
+    }
+    .sg-modal-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .sg-modal-close:hover {
+      color: #1a1a1a;
+    }
+    .sg-modal-iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+    @media print {
+      .sg-modal-overlay { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var overlay = document.getElementById('sg-modal');
+    var iframe = document.getElementById('sg-modal-iframe');
+    var externalLink = document.getElementById('sg-modal-external');
+    var closeBtn = document.getElementById('sg-modal-close');
+    function openModal(url) {
+      iframe.src = url;
+      externalLink.href = url;
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      iframe.src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('click', function(e) {
+      var link = e.target.closest('a[data-study-guide]');
+      if (link) {
+        e.preventDefault();
+        openModal(link.href);
+      }
+    });
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal();
+    });
+  })();
+  </script>
+
+
+
+    <!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+<p class="digest-hook">Jensen Huang has told Congress, under oath, that Nvidia&rsquo;s AI chips were diverted into China, reversing years of denials that the trade curbs were ever breached. In the same 24 hours, The New York Times reported that nearly 400 servers packed with Nvidia&rsquo;s most powerful chips ended up at companies tied to one family, and Congress passed what Fortune calls one of the most significant reforms of environmental permitting rules in decades, a bill that is really about getting data centers plugged in. Chips, power, and who is allowed to have either are the real story of this issue.</p>
+
+<h3 class="digest-section-head">Today&rsquo;s Headlines</h3>
+
+<p><em>A note on sources: The New York Times and Bloomberg blocked automated access when this issue was built, so those stories are covered from their headlines and summary lines only. Latent Space, shubs.io, and Fortune were read in full.</em></p>
+
+<h4 class="digest-theme">Nvidia, China, and Congress</h4>
+<ul class="digest-bullets">
+<li><strong>Huang admits diversion.</strong> Bloomberg reports that Huang said under oath that Nvidia&rsquo;s chips were diverted into China, reversing years of denials that there were any breaches of the US curbs.</li>
+<li><strong>DOJ wants Nvidia&rsquo;s help.</strong> Bloomberg, citing people familiar with the matter, says federal authorities sent Nvidia subpoenas in recent weeks for help with ongoing criminal investigations into smuggling of advanced chips.</li>
+<li><strong>Nearly 400 servers.</strong> The Times says corporate filings show close to 400 servers equipped with some of Nvidia&rsquo;s most powerful chips ended up at companies tied to Alice Huang and her family.</li>
+<li><strong>&ldquo;Business as usual.&rdquo;</strong> A separate Times examination concludes Nvidia favored business as usual over US policies meant to limit China as smuggling fears rose.</li>
+<li><strong>Lawmakers are unsatisfied.</strong> After a lengthy interview, members of Congress said Huang failed to answer key questions and was willfully blind about his conduct. The Times headline adds that he told them he does not think he revealed secrets during an affair.</li>
+</ul>
+
+<h4 class="digest-theme">Compute, Power, and Open Models</h4>
+<ul class="digest-bullets">
+<li><strong>Congress clears the power bill.</strong> Fortune says the House passed the Bipartisan American Affordability and Jobs Act 249 to 176, after the Senate acted on Nov. 19, and President Trump has pledged to sign it. It speeds permitting for power lines, pipelines, and solar farms, narrows environmental reviews, makes permits harder to revoke, and limits litigation outside federal courts. 46 House Democrats voted yes, and most environmental groups opposed it.</li>
+<li><strong>A data center bill in disguise.</strong> Fortune notes the text is not mainly about AI, but power is the biggest roadblock to getting AI infrastructure online. It creates a Data Center Community Assistance Program for local governments and is designed to make developers pay for their own power.</li>
+<li><strong>Amazon Ergo.</strong> Released on day four of re:Invent, Ergo has 1.1 trillion parameters, uses 55 billion per token, and takes up to 1 million tokens of context. Artificial Analysis scored it 38 on its Intelligence Index, the highest of any US open-weights model in its comparison and just behind Kimi K3.1 Pro, the overall leader. AWS advertises more than 400 output tokens per second on its Trainium3 chips at $1 per million input tokens and $3 per million output tokens.</li>
+<li><strong>The OpenAI Foundation.</strong> The Times reports a tax filing values the nonprofit&rsquo;s assets, including its stake in the AI lab, at $167 billion, making it the largest charity in the United States.</li>
+</ul>
+
+<h4 class="digest-theme">Agents, Alarms, and Promises</h4>
+<ul class="digest-bullets">
+<li><strong>Agents did not shop.</strong> According to the Times, AI agents bought about $20 million of items for their owners over Black Friday week.</li>
+<li><strong>A plea for restraint.</strong> A researcher at Searchlight Cyber argues that frontier models can find obscure vulnerabilities, but that turning each into a media event is fatiguing defenders. He names Log4Shell, React2Shell, and WP2Shell as the kind of bug worth dropping everything for, because each was readily exploitable with minimal preconditions.</li>
+<li><strong>Healthcare as the next product-market fit.</strong> In a 35-second clip, the speaker says clinical advice can become frontier quality at zero marginal cost, and that a deal was just done with the Mayo Clinic to build a foundation model for health.</li>
+</ul>
+
+<h4 class="digest-theme">Remembering Warren Buffett</h4>
+<ul class="digest-bullets">
+<li><strong>Not an AI story, but the day&rsquo;s biggest.</strong> Fortune reports Buffett died Tuesday at 96 with an estimated $160 billion fortune. He controlled more than 60 companies through Berkshire Hathaway, never used email, played the ukulele, and stayed in the Omaha house he bought in 1958. His plan for the money changed twice in two years, and it is now headed to four family foundations by the end of 2034. Eight more Fortune pieces on his life and investing lessons are in the Wire.</li>
+</ul>
+
+<h3 class="digest-section-head">The Throughline</h3>
+
+<p>Read the Nvidia stories together and a pattern appears: the physical chip is the one part of AI that governments can actually count. Code copies for free, but a server with a serial number can be tracked, subpoenaed, and found in a corporate filing. That is why the Times could trace nearly 400 servers to one family&rsquo;s companies, and why prosecutors want Nvidia&rsquo;s help. The uncomfortable part is the gap between the two accounts. Huang says chips were diverted, which is an admission about the world, while lawmakers say he was willfully blind, which is an accusation about him. Those can both be true, and the next fight will be over what Nvidia knew and when.</p>
+
+<p>The same scarcity explains the power bill. Fortune&rsquo;s point that BAAJA is &ldquo;very much a data center bill&rdquo; even though the text barely mentions AI is the tell: the constraint on AI has moved from algorithms to electricity and permits. Notice the politics. A bill that most environmental groups opposed and 46 Democrats supported passed during a lame-duck session, after a midterm in which public anger at data centers and AI was growing. Fortune says any variation was considered less likely to pass next year. Congress moved fast because the window was closing, not because the argument was settled.</p>
+
+<p>Amazon&rsquo;s Ergo shows the third piece. It is an open-weights model that tops the US field on one benchmark and is sold on Amazon&rsquo;s own Trainium3 silicon, at speeds AWS advertises as above 400 tokens per second. But the fine print is worth reading. Ergo matches GPT-6.1 Terra at medium reasoning while using about 139,000 output tokens per task against about 11,000, roughly twelve times as many. That trade only makes sense if tokens are cheap and fast, which is where the custom silicon comes in. The license requires a separate agreement for model-as-a-service operators above $20 million in gross revenue. &ldquo;Open&rdquo; here comes with a revenue gate and a hardware preference.</p>
+
+<p>Then there is the gap between promise and use. Agents bought about $20 million of goods over the busiest shopping week, and the healthcare clip promises expertise at zero marginal cost. Neither claim is wrong, but both are early. The vulnerability essay is the useful counterweight: it asks the industry to reserve its loudest alarms for things that are exploitable at scale, and the same discipline applies to promises.</p>
+
+<div class="digest-bigger-picture">
+<h4 class="digest-theme" style="margin-top:0;">The Bigger Picture</h4>
+<p>Step back and today&rsquo;s news describes AI becoming infrastructure politics. The questions are no longer only about model quality. They are about export enforcement, permitting law, who owns the silicon, and who gets to hold $167 billion of the upside. When a CEO&rsquo;s testimony, a tax filing, and a House vote all land in the same day, the industry has left the research phase and entered the phase where governments and courts shape what gets built and where.</p>
+<p>The risk is that each of these threads is handled in isolation. Export controls are enforced after the fact, through subpoenas and shipments traced to shell buyers. Power is unlocked by a bill most environmental groups oppose. Open models arrive with licenses that quietly limit who can sell them. My bet is that the next year is less about a single breakthrough and more about whether these rules can keep pace with a supply chain that moves faster than a legislative calendar. Agents buying $20 million of goods in a week is a reminder that adoption can lag the headlines, but the infrastructure is being poured regardless.</p>
+</div>
+
+<h3 class="digest-section-head">What to Watch</h3>
+<ul class="digest-bullets">
+<li><strong>What Nvidia knew and when.</strong> The admission plus the DOJ subpoenas set up a question of knowledge. Watch whether prosecutors or Congress produce documents that show warnings were received, which is what the Times examination alleges.</li>
+<li><strong>The presidential signature on BAAJA.</strong> The bill heads to President Trump, who has pledged to sign it. Then watch how quickly permitting timelines change and whether the Data Center Community Assistance Program shows up in real local deals.</li>
+<li><strong>Independent tests of Ergo.</strong> The headline score is one index. Look for results that account for its high token use per task, and for whether the Trainium3 speeds hold outside AWS&rsquo;s own numbers.</li>
+</ul>
+
+<h3 class="digest-section-head">Go Deeper</h3>
+<ul class="digest-bullets">
+<li><a href="https://fittoprompt.com/study-guides/why-mustafa-suleyman-thinks-healthcare-is-next-for-ai-study.html" data-study-guide>Why Mustafa Suleyman Thinks Healthcare Is Next for AI</a>. A short, careful study guide to a 35-second clip, with a timestamped outline, the exact claims made (zero marginal cost, a Mayo Clinic foundation model), and a list of what the clip leaves unanswered, such as who pays and how quality would be tested.</li>
+</ul>
+      </div>
+      </div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+
+</body>
+</html>
