@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-01"
+        lastUpdated: "2026-12-02"
     },
     issues: [
+        {
+            date: "2026-12-02",
+            issueNumber: 29,
+            title: "Joomla patches a code-execution bug, and a Gemini CLI action runs attacker commands",
+            summary: "Joomla needs 5.4.12 or 6.2.2, and Google's Gemini CLI GitHub Action could be tricked by crafted issues. A WordPress uploader plugin has no fix yet, and Next.js announced eight high-severity fixes for December 15.",
+            url: "https://fittoprompt.com/security/issues/2026-12-02.html",
+            pressure: "elevated",
+            itemCount: 16
+        },
         {
             date: "2026-12-01",
             issueNumber: 28,

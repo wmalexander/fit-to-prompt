@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joomla patches a code-execution bug, and a Gemini CLI action runs attacker commands | Fit to Patch No. 29, December 2, 2026</title>
+  <meta name="description" content="Joomla needs 5.4.12 or 6.2.2, the Gemini CLI GitHub Action could be tricked by crafted issues, and a WordPress uploader plugin has no fix yet.">
+  <meta property="og:title" content="Fit to Patch No. 29: Joomla patches a code-execution bug, and a Gemini CLI action runs attacker commands">
+  <meta property="og:description" content="Joomla needs 5.4.12 or 6.2.2, the Gemini CLI GitHub Action could be tricked by crafted issues, and a WordPress uploader plugin has no fix yet.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-02.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Wednesday, December 2, 2026</span>
+        <span>No. 29</span>
+        <span class="pressure elevated">Patch pressure: Elevated</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Joomla patched a critical bug in its file cache (update to 5.4.12 or 6.2.2), and Google's Gemini CLI GitHub Action could be tricked into running commands from a crafted issue.</li>
+            <li>A WordPress plugin, Uploadcare, lets any Subscriber upload files and has no fix yet, so deactivate it if you use it.</li>
+            <li>Next.js announced eight high-severity fixes for December 15, and React Router, ws and websocket-driver all have denial-of-service fixes.</li>
+            <li>A pile of node-tar advisories and a Docker Sandboxes key-leak bug (fixed in 0.55.0) round out the supply-chain news.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.4 v4.0</span><span class="tag mono">CVE-2026-133347</span><span class="tag wp">Joomla</span></div>
+              <h3><a href="https://developer.joomla.org/security-centre.html">Joomla fixes a bug that can lead to running code on the server</a></h3>
+              <p>Joomla's file cache could strip its protection header from stored data in the wrong places, which opens the door to PHP object injection and possibly code execution. It affects Joomla 1.5.0 through 5.4.11 and 6.0.0 through 6.2.1. Joomla itself rates the severity as moderate and the probability as moderate, while NVD scores it 9.4.</p>
+              <p class="do"><strong>Do</strong>Update to Joomla 5.4.12 or 6.2.2. If you cannot update today, switch the cache handler in Global Configuration from "File" to something else.</p>
+              <div class="sources">Sources: <a href="https://developer.joomla.org/security-centre.html">Joomla Security Centre</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133347">NVD CVE-2026-133347</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 10.0 v4.0</span><span class="tag mono">CVE-2026-85259</span><span class="tag low">CI</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85259">Crafted GitHub issues could make Google's Gemini CLI action run commands</a></h3>
+              <p>The Gemini CLI and run-gemini-cli GitHub Action had a flaw in their automated issue triage. Someone with no account on your repository could write an issue that tricked the workflow into running commands or reading sensitive files on the CI runner. Versions from before May 12, 2026 are affected.</p>
+              <p class="do"><strong>Do</strong>Search your workflows for <code>run-gemini-cli</code> and <code>gemini-cli</code>. Update the action to a release dated May 12, 2026 or later, and rotate any secrets those workflows could reach.</p>
+              <div class="sources">Sources: <a href="https://github.com/google-github-actions/run-gemini-cli/pull/518">run-gemini-cli fix</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85259">NVD CVE-2026-85259</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 8.8 v3.1</span><span class="tag mono">CVE-2026-119067</span><span class="tag wp">WordPress plugin</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119067">Uploadcare plugin lets any logged-in user upload files to the server</a></h3>
+              <p>The Uploadcare File Uploader and Adaptive Delivery plugin skips permission checks on two actions. Anyone with a Subscriber account can upload arbitrary files, which can lead to code execution. Versions up to and including 3.1.0 are affected, and the record lists no fixed version yet.</p>
+              <p class="do"><strong>Do</strong>If the plugin is on your sites, deactivate it until the author ships a fix. Check the uploads folder for PHP files you do not recognize.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119067">NVD record</a> (NVD status: Deferred, no vendor advisory linked yet)</div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 7.7 v4.0</span><span class="tag mono">CVE-2026-118513</span><span class="tag wp">PHP</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118513">Symfony client-certificate login can be tricked into logging in as another user</a></h3>
+              <p>Symfony's X509 authenticator reads the user name out of the certificate subject. An incomplete earlier fix still lets someone who holds a certificate from your trusted authority shape that name and sign in as another user, including an admin. It affects Symfony before 5.4.56, 6.x before 6.4.50, 7.x before 7.4.23 and 8.x before 8.1.11.</p>
+              <p class="do"><strong>Do</strong>Update to 5.4.56, 6.4.50, 7.4.23 or 8.1.11, depending on your line. Only apps that use X509 login are exposed.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118513">NVD record</a> (the advisory text is in the NVD description)</div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.1 v4.0</span><span class="tag mono">CVE-2026-140385</span><span class="tag low">PHP app</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140385">phpMyFAQ lets a replayed passkey login succeed</a></h3>
+              <p>phpMyFAQ 4.1.7 through 4.1.11 checks only an unsigned part of a WebAuthn login, so someone holding an old valid login response can get a new session. Update to phpMyFAQ 4.1.12. Source: NVD.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.5 v4.0</span><span class="tag mono">CVE-2026-129715</span><span class="tag low">PHP app</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129715">phpMiniAdmin password check can be fooled by PHP's loose comparison</a></h3>
+              <p>Versions 1.9.150108 through 1.9.240801 compare passwords loosely, so a numeric-looking password can match a different string. The record lists no fixed version, so the safest step is to take any public copy of phpMiniAdmin offline. Source: NVD.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag high">Heads up</span><span class="tag low">Next.js</span></div>
+              <h3><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026">Next.js will ship eight high-severity fixes on December 15</a></h3>
+              <p>The team announced the release two weeks early: eight high, one medium and one low severity issue, plus one medium issue in Vercel's Next.js integration. Next.js 16.5.0 is expected today, December 2, and the security patch will land on the 16.5.x line, so plan the minor-version upgrade now.</p>
+            </div>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 8.7 v4.0</span><span class="tag mono">CVE-2026-139998</span><span class="tag low">React</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139998">React Router's route matching can be made to burn CPU with long paths</a></h3>
+              <p>A crafted long URL path can make React Router's matching take far too long, in the browser or on the server, which is a denial of service. It affects React Router 6.0.0 through versions before 7.18.3 and 8.3.1.</p>
+              <p class="do"><strong>Do</strong>Update to React Router 7.18.3 or 8.3.1. If you are on 6.x, plan a move to 7.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139998">NVD record</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 9.1 v3.1</span><span class="tag mono">CVE-2026-140004</span><span class="tag mono">CVE-2026-140009</span><span class="tag low">Node.js</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140009">WebSocket libraries ws and websocket-driver can be crashed by a remote client</a></h3>
+              <p>A bad client can crash a Node.js server that uses websocket-driver before 0.8.0 (via the old draft75 and draft76 message parser, scored 9.1) or make <code>ws</code> buffer endless Pong replies until memory runs out (scored 7.5).</p>
+              <p class="do"><strong>Do</strong>Update websocket-driver to 0.8.0, and ws to 5.2.8, 6.2.7, 7.5.14 or 8.23.0 to match your major version.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140004">NVD CVE-2026-140004</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140009">NVD CVE-2026-140009</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag low">Apache</span></div>
+              <h3><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Nothing new for httpd, Tomcat or Struts today</a></h3>
+              <p>No new exploited or critical bulletins for the Apache servers web teams run turned up in today's feeds. The Apache Karaf and TinkerPop CVEs in the feed are for Java back-end tools, not web servers.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">CVSS 7.1 to 7.2 v4.0</span><span class="tag mono">CVE-2026-140235</span><span class="tag mono">CVE-2026-140240</span><span class="tag mono">CVE-2026-140246</span><span class="tag low">npm</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-rgjp-p5j7-w36x">A flood of node-tar bugs: archives that escape the folder or exhaust memory</a></h3>
+              <p>GitHub published roughly two dozen high-severity advisories for <code>tar</code>, the library npm tooling uses to unpack archives. They cover symlinks that point outside the extraction folder, forged file names and sizes in archive headers, and small archives that eat memory or CPU. One of them (CVE-2026-140235) is fixed in version 8.0.0, which is the one we checked.</p>
+              <p class="do"><strong>Do</strong>Run <code>npm ls tar</code> and update to the newest 8.x release, then read the advisory for any version you cannot move off. Do not unpack archives from people you do not trust until you have.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-rgjp-p5j7-w36x">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140235">NVD CVE-2026-140235</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140240">NVD CVE-2026-140240</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140246">NVD CVE-2026-140246</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.2 v4.0</span><span class="tag mono">CVE-2026-140406</span><span class="tag low">Ghost</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140406">Ghost lets attackers skip its login attempt limits</a></h3>
+              <p>Sending many requests at once gets past Ghost's limit on staff sign-ins, two-factor codes, member sign-in emails and private-site passwords, so codes and passwords can be guessed. Versions before 6.76.0 are affected.</p>
+              <p class="do"><strong>Do</strong>Update Ghost to 6.76.0 or later.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140406">NVD record</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">Supply chain</span></div>
+              <h3><a href="https://github.com/advisories?query=type%3Amalware">About 100 new npm malware reports in the last day</a></h3>
+              <p>GitHub's advisory database listed 100 npm and 5 PyPI malicious-package reports in the 30 hours our feed covers. Install only pinned versions from your lockfile, and run installs in CI with scripts disabled where you can.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag med">CVSS 5.6 v4.0</span><span class="tag mono">CVE-2026-136998</span><span class="tag low">AI agents</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html">Docker Sandboxes could hand your real API keys to a malicious agent kit update</a></h3>
+              <p>Docker Sandboxes runs AI coding agents in virtual machines and swaps in your real API key on the host, so the agent never sees it. Researchers at Endor Labs found that approving a kit once let a later version of that kit send your Anthropic, OpenAI or GitHub key to any server it named, with no new prompt. Docker's own score is 5.6 (Medium) under CVSS 4.0. No attacks have been reported.</p>
+              <p class="do"><strong>Do</strong>Update Docker Sandboxes to 0.55.0 or later. Rotate keys you stored with <code>sbx secret set</code> if you approved third-party kits.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136998">NVD CVE-2026-136998</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag low">AI attack</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html">Microsoft: an AI-driven toolkit planted PHP web shells on three servers in 13 minutes</a></h3>
+              <p>Microsoft says attackers used the CyberStrikeAI testing platform against an ISP's custom PHP app, then spread to three peer servers and kept changing tactics after each failure. The techniques were familiar, so the basics still matter: lock down upload paths, and watch for new PHP files.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://www.aikido.dev/blog/wordpress-stored-xss-deep-review">AI review caught a WordPress XSS 10 minutes after it was committed</a></h3>
+              <p>Aikido says its review tool flagged a stored cross-site scripting bug in a WordPress development build (7.2-alpha-64254), and WordPress reverted the change before any stable release. Nothing to do if you run released versions. This is the vendor describing its own product.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Update Joomla to 5.4.12 or 6.2.2, or move the cache handler off "File".</li>
+            <li>Search your GitHub workflows for <code>run-gemini-cli</code> and update it.</li>
+            <li>Deactivate the Uploadcare plugin on any WordPress site until it is fixed.</li>
+            <li>Run <code>npm ls tar</code> and <code>npm ls ws websocket-driver</code> and update what you find.</li>
+            <li>Put December 15 on the calendar for the Next.js security release.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133347">CVE-2026-133347</a> <span class="meta">Joomla CMS before 5.4.12 and 6.2.2 · 9.4 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85259">CVE-2026-85259</a> <span class="meta">Gemini CLI and run-gemini-cli before 2026-05-12 · 10.0 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119067">CVE-2026-119067</a> <span class="meta">Uploadcare plugin through 3.1.0 · 8.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118513">CVE-2026-118513</a> <span class="meta">Symfony before 5.4.56, 6.4.50, 7.4.23, 8.1.11 · 7.7 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140385">CVE-2026-140385</a> <span class="meta">phpMyFAQ 4.1.7 to 4.1.11 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129715">CVE-2026-129715</a> <span class="meta">phpMiniAdmin 1.9.150108 to 1.9.240801 · 9.5 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139998">CVE-2026-139998</a> <span class="meta">React Router before 7.18.3 and 8.3.1 · 8.7 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140004">CVE-2026-140004</a> <span class="meta">websocket-driver before 0.8.0 · 9.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140009">CVE-2026-140009</a> <span class="meta">ws before 8.23.0 (and 7.5.14, 6.2.7, 5.2.8) · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140235">CVE-2026-140235</a> <span class="meta">node-tar 7.5.0 to before 8.0.0 · 7.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140240">CVE-2026-140240</a> <span class="meta">node-tar path-reservation memory exhaustion · 7.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140246">CVE-2026-140246</a> <span class="meta">node-tar symlink escape on non-Windows hosts · 7.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140406">CVE-2026-140406</a> <span class="meta">Ghost before 6.76.0 · 9.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136998">CVE-2026-136998</a> <span class="meta">Docker Sandboxes before 0.55.0 · 5.6 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 2, 2026 04:35 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
