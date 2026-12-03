@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-02"
+        lastUpdated: "2026-12-03"
     },
     issues: [
+        {
+            date: "2026-12-03",
+            issueNumber: 30,
+            title: "A WordPress plugin bug lets anyone run code on the server, and so does one in vBulletin",
+            summary: "Update the ActivityPub plugin to 9.4.4 and vBulletin to its latest patch level, and check TeamCity, Django and Chrome. Node.js will ship security releases on December 9.",
+            url: "https://fittoprompt.com/security/issues/2026-12-03.html",
+            pressure: "high",
+            itemCount: 17
+        },
         {
             date: "2026-12-02",
             issueNumber: 29,

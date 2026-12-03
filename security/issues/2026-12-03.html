@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A WordPress plugin bug lets anyone run code on the server, and so does one in vBulletin | Fit to Patch No. 30, December 3, 2026</title>
+  <meta name="description" content="Update the ActivityPub plugin to 9.4.4 and vBulletin to its latest patch level, and check TeamCity, Django and Chrome. Node.js will ship security releases on December 9.">
+  <meta property="og:title" content="Fit to Patch No. 30: A WordPress plugin bug lets anyone run code on the server, and so does one in vBulletin">
+  <meta property="og:description" content="Update the ActivityPub plugin to 9.4.4 and vBulletin to its latest patch level, and check TeamCity, Django and Chrome. Node.js will ship security releases on December 9.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-03.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Thursday, December 3, 2026</span>
+        <span>No. 30</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>A WordPress plugin (ActivityPub, fixed in 9.4.4) and vBulletin both have bugs that let anonymous visitors run code on the server.</li>
+            <li>A second WordPress plugin, WP Event Aggregator, has the same kind of bug and no fixed version yet, and JetBrains TeamCity needs an update before someone impersonates your build agents.</li>
+            <li>Django, CodeIgniter 4, Laravel and the SimpleSAMLphp SAML library all shipped fixes, and Node.js will release security updates on December 9.</li>
+            <li>Attackers are using AI tools against real targets, and fake coding-agent skills are still sitting on GitHub.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.8 v3.1</span><span class="tag mono">CVE-2026-131965</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131965">ActivityPub plugin bug can let anyone fetch PHP files and run code</a></h3>
+              <p>The ActivityPub plugin caches remote media shown with comments and does not check it well enough. Without logging in, an attacker can get PHP files stored in the uploads folder, which can lead to running code on servers that execute PHP from there. Every version before 9.4.4 is affected.</p>
+              <p class="do"><strong>Do</strong>Update ActivityPub to 9.4.4 or later. As a second layer, stop PHP from running in <code>wp-content/uploads</code> in your web server config.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131965">NVD CVE-2026-131965</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.8 v3.1</span><span class="tag mono">CVE-2026-141455</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141455">WP Event Aggregator plugin allows code execution by anonymous visitors</a></h3>
+              <p>The WP Event Aggregator plugin, version 1.9.5 and earlier, does not clean up the shortcode attribute it accepts, so an attacker can break out of it and run code. The check that is supposed to block this uses a token that the plugin prints on every public page, so a visitor with no account can get it. The record lists no fixed version.</p>
+              <p class="do"><strong>Do</strong>Check your sites for this plugin. If it is at 1.9.5 or older and the plugin page shows no newer release, deactivate it until one ships.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141455">NVD CVE-2026-141455</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.3 v4.0</span><span class="tag mono">CVE-2026-137330</span><span class="tag low">vBulletin</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137330">vBulletin forum software lets anonymous users run operating system commands</a></h3>
+              <p>A flaw in how vBulletin reads attachment settings lets an unauthenticated attacker send a crafted tag that runs commands on the server. It affects vBulletin before 6.2.2 Patch Level 1, 6.2.3 Patch Level 1 and 6.2.4 Patch Level 1, so each 6.2 line has its own fix.</p>
+              <p class="do"><strong>Do</strong>Apply the patch level for your 6.2 version today. If you cannot, take the forum offline until you can.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137330">NVD CVE-2026-137330</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.1 v3.1</span><span class="tag mono">CVE-2026-136858</span><span class="tag low">CI</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html">TeamCity flaw lets an outsider pretend to be your build agent</a></h3>
+              <p>On-premises TeamCity servers can be tricked into trusting an attacker who registers as an existing build agent, with no login needed. JetBrains says the attacker could grab builds, read secrets passed to the agent, and publish tampered build output. All on-premises versions are affected.</p>
+              <p class="do"><strong>Do</strong>Upgrade TeamCity to 2026.1.7, 2026.2.3 or 2026.3. If you cannot today, install the JetBrains security patch plugin and keep the server off the open internet.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html">The Hacker News on the JetBrains alert</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858">NVD CVE-2026-136858</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.8 v3.1</span><span class="tag mono">CVE-2026-126756</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126756">Listdom directory plugin lets anonymous visitors trigger unsafe data loading</a></h3>
+              <p>Listdom 6.4.0 and earlier passes stored post content to PHP's unserialize function from a search handler anyone can call. That can lead to code execution when another plugin or theme provides a usable gadget. The record lists no fixed version.</p>
+              <p class="do"><strong>Do</strong>Update Listdom beyond 6.4.0 when a release appears, and deactivate it on sites where it is not essential until then.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126756">NVD CVE-2026-126756</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.3 v4.0</span><span class="tag mono">CVE-2026-142155</span><span class="tag low">PHP framework</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142155">CodeIgniter 4 upload check can be tricked into accepting a PHP file</a></h3>
+              <p>The image and file-type rules treat names like <code>shell.php.</code> or <code>shell.php.jpg</code> as safe. Apps that keep the visitor's file name in a folder where PHP runs can then be taken over. It affects CodeIgniter 4 before 4.7.5.</p>
+              <p class="do"><strong>Do</strong>Upgrade to CodeIgniter 4.7.5, and save uploads under random names outside any folder that executes PHP.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142155">NVD CVE-2026-142155</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.1 v4.0</span><span class="tag mono">CVE-2026-142239</span><span class="tag low">PHP library</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142239">SimpleSAMLphp SAML library checks signatures against a publicly known key</a></h3>
+              <p>The SAML2 library's redirect handling can be satisfied by a test key that ships with it, so anyone can forge logout and login requests that look like they came from a trusted partner. Fixed in 5.0.14, 6.1.11, 6.2.9, 6.3.5 and 7.0.0-rc6.</p>
+              <p class="do"><strong>Do</strong>Run <code>composer show simplesamlphp/saml2</code> on every app that does SAML single sign-on and update to the fixed release for your line.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142239">NVD CVE-2026-142239</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 7.5 v3.1</span><span class="tag mono">CVE-2026-142612</span><span class="tag low">Laravel</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-8h64-cpq2-9h2g">Laravel apps can be knocked offline by one oddly shaped JSON request</a></h3>
+              <p>A small, crafted JSON body makes Laravel burn CPU and memory, and a handful of them at once can use up every PHP worker. It affects versions before 13.38.0 and 12.74.0.</p>
+              <p class="do"><strong>Do</strong>Update <code>laravel/framework</code> to 13.38.0 or 12.74.0.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-8h64-cpq2-9h2g">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142612">NVD CVE-2026-142612</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag high">Node.js</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js will ship security fixes on December 9</a></h3>
+              <p>The Node.js project will release new 26.x, 24.x and 22.x versions on or shortly after Wednesday, December 9, and the worst bug fixed is rated high. End-of-life lines are always affected, so anyone on an old release needs to move up. Plan the update for that day.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag low">Next.js</span></div>
+              <h3><a href="https://nextjs.org/blog/next-16-5">Next.js 16.5 adds an experimental safer image optimizer</a></h3>
+              <p>This is a feature release, not a security fix. It adds an experimental <code>next/image</code> optimizer that uses sandboxing and memory-safe decoders to lower the risk of processing untrusted images, and a <code>next upgrade --ci</code> option. Source: Vercel, describing its own product.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">CVSS 8.7 v4.0</span><span class="tag mono">CVE-2026-124827</span><span class="tag low">Python</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html">Django fixes a bug that can write files and run code through map data fields</a></h3>
+              <p>Apps that use GeoDjango's <code>RasterField</code> through the admin, a ModelForm or a writable API serializer can be made to write files wherever an attacker chooses, which can end in code execution. It is the third patch for the same area, so apps updated in August or October still need this one. Reporter Mohamed Fathy rated it 9.0; NVD lists 8.7. Apps without GeoDjango rasters are not exposed to this one.</p>
+              <p class="do"><strong>Do</strong>Update Django to 6.1.4, 6.0.11 or 5.2.20. The same release fixes six other issues.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html">The Hacker News</a> · <a href="https://snyk.io/blog/django4shell-cve-2026-124827-geodjango-rasterfield/">Snyk analysis</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124827">NVD CVE-2026-124827</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">Chrome</span></div>
+              <h3><a href="https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/">Chrome 158 fixes 229 security bugs</a></h3>
+              <p>Google's update fixes 21 critical and 182 high-severity flaws, mostly in V8, ANGLE and Skia, and says none are known to be used in attacks. Nearly 80 were reported by Anthropic and OpenAI researchers. Update to 158.0.8127.107 or newer and test your site in it.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">npm</span><span class="tag mono">CVE-2026-140230</span><span class="tag mono">CVE-2026-140231</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-xm6h-2993-3ch9">node-tar can be crashed by a small crafted archive</a></h3>
+              <p>Two new node-tar flaws let a small archive use up memory and kill the process when your service unpacks files from untrusted users. Both are fixed in node-tar 8.0.0. Run <code>npm ls tar</code> and update anything that handles uploaded archives.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag high">AI attack</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/">Attackers used an AI pentest tool to break into an ISP and plant PHP shells</a></h3>
+              <p>Microsoft says an attacker used the CyberStrikeAI framework against an internet provider's Linux servers, read subscriber records, and uploaded PHP shells to three more servers within 13 minutes. Microsoft found AI helped with parts of it but did not find proof the attack ran on its own. Look for PHP files that should not be in web folders.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">AI attack</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/">An AI agent probed Perplexity for cloud credentials and failed</a></h3>
+              <p>Perplexity says an automated agent used about 40 throwaway accounts to push server-side request forgery at features that fetch outside URLs, hoping to reach AWS metadata. The peak was about 200 requests per second, and Perplexity says it blocked it. Block link-local addresses in any URL-fetching feature and require IMDSv2. Source: Perplexity's own report, via BleepingComputer.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">Coding agents</span></div>
+              <h3><a href="https://www.stepsecurity.io/blog/trojanpony-fake-ai-agent-skill-forks-analysis">Fake coding-agent skill copies are still on GitHub</a></h3>
+              <p>StepSecurity checked on December 2 and all 500 known forks of the TrojanPony campaign's fake skills were still up, six days after disclosure. They carry a Windows trojan hidden in a renamed Notepad++ updater. Install agent skills only from the original author's repository and review what a skill ships before you add it.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag low">Servers</span></div>
+              <h3><a href="https://isc.sans.edu/diary/33570">SSH bots are now guessing passwords for accounts named claude and openclaw</a></h3>
+              <p>SANS ISC counted 1.4 million login attempts for the username <code>claude</code> and 445,000 for <code>openclaw</code> this year. If you made a local account for an AI agent using a setup guide's name, turn off SSH password login for it and use keys.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Update the ActivityPub plugin to 9.4.4 on every WordPress site, and check for WP Event Aggregator and Listdom.</li>
+            <li>Patch vBulletin to its 6.2 patch level, or take the forum offline.</li>
+            <li>Upgrade TeamCity to 2026.1.7, 2026.2.3 or 2026.3.</li>
+            <li>Update Django (6.1.4, 6.0.11, 5.2.20), CodeIgniter 4.7.5 and Laravel (13.38.0, 12.74.0).</li>
+            <li>Schedule the Node.js update for December 9 and update Chrome to 158.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131965">CVE-2026-131965</a> <span class="meta">ActivityPub plugin before 9.4.4 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141455">CVE-2026-141455</a> <span class="meta">WP Event Aggregator plugin through 1.9.5 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126756">CVE-2026-126756</a> <span class="meta">Listdom plugin through 6.4.0 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137330">CVE-2026-137330</a> <span class="meta">vBulletin before 6.2.2, 6.2.3, 6.2.4 Patch Level 1 · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142155">CVE-2026-142155</a> <span class="meta">CodeIgniter 4 before 4.7.5 · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142239">CVE-2026-142239</a> <span class="meta">SimpleSAMLphp SAML2 before 5.0.14, 6.1.11, 6.2.9, 6.3.5 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858">CVE-2026-136858</a> <span class="meta">JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 · 9.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124827">CVE-2026-124827</a> <span class="meta">Django before 6.1.4, 6.0.11, 5.2.20 · 8.7 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142612">CVE-2026-142612</a> <span class="meta">Laravel before 13.38.0 and 12.74.0 · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140230">CVE-2026-140230</a> <span class="meta">node-tar before 8.0.0 · 7.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140231">CVE-2026-140231</a> <span class="meta">node-tar before 8.0.0 · 7.1 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 3, 2026 04:33 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
