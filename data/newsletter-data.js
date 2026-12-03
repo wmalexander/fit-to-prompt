@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-02",
-        lastPuzzleType: "cryptogram",
-        puzzleHistory: ["cryptogram"]
+        lastUpdated: "2026-12-03",
+        lastPuzzleType: "scramble",
+        puzzleHistory: ["cryptogram", "scramble"]
     },
     issues: [
+        {
+            date: "2026-12-03",
+            volume: 1,
+            issueNumber: 163,
+            title: "Days After Anthropic\u2019s Cryptography Breakthrough, NSA Urges Quantum-Safe Upgrades",
+            description: "Daily AI news roundup - December 3, 2026. NSA warns that AI discoveries affect today\u2019s encryption, OpenAI keeps its models in Grok Build after a new SpaceX deal, a UN complaint targets OpenAI\u2019s emissions, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-03.html",
+            storyCount: 20,
+            puzzleType: "scramble"
+        },
         {
             date: "2026-12-02",
             volume: 1,
