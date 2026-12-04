@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acronis's cPanel backup plugin is under attack, and vBulletin's bug now has a public exploit | Fit to Patch No. 31, December 4, 2026</title>
+  <meta name="description" content="Update the Acronis Backup plugin for cPanel and Plesk, patch vBulletin and your Linux kernels, and check Laravel, Mongoose, DOMPurify and Silverstripe. Node.js ships security releases on December 9.">
+  <meta property="og:title" content="Fit to Patch No. 31: Acronis's cPanel backup plugin is under attack, and vBulletin's bug now has a public exploit">
+  <meta property="og:description" content="Update the Acronis Backup plugin for cPanel and Plesk, patch vBulletin and your Linux kernels, and check Laravel, Mongoose, DOMPurify and Silverstripe. Node.js ships security releases on December 9.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-04.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Friday, December 4, 2026</span>
+        <span>No. 31</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Acronis's backup plugin for cPanel and Plesk is being exploited, and cPanel users on version 1.9.4 are told to downgrade and apply a hotfix.</li>
+            <li>vBulletin's command-execution bug now has a public exploit, and a 21-year-old Linux kernel bug can slip IPv6 traffic past firewall rules.</li>
+            <li>Silverstripe, Laravel, Mongoose and DOMPurify shipped fixes, and Node.js (December 9) and Next.js (December 15) releases are still ahead.</li>
+            <li>Fake MCP servers on GitHub steal crypto the moment an agent runs them, and an AI-driven attack hit DoorDash.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag high">CVSS 7.5 v3.0</span><span class="tag mono">CVE-2026-87887</span><span class="tag low">cPanel / Plesk</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/">Acronis Backup plugin for cPanel and Plesk is being attacked, and the fix is a downgrade for some</a></h3>
+              <p>A permissions bug in the Acronis Backup plugin lets a remote attacker read sensitive information from the hosting server. Acronis says it has seen it used in limited, targeted attacks on cPanel and WHM servers, and CISA added it to its list of exploited bugs on December 3. It affects the cPanel and WHM plugin before build 1.9.3.1031 (including 1.9.4) and the Plesk extension before build 1.8.12.659. This is the second exploited bug in the same product this year; the first, CVE-2026-87886, was added to the list on September 16.</p>
+              <p class="do"><strong>Do</strong>On Plesk, update the extension to build 1.8.12.659. On cPanel and WHM, move to build 1.9.3.1031; if you run 1.9.4, Acronis says to downgrade to 1.9.3 with its <code>rpm -Uvh --oldpackage</code> command and then install the hotfix. Afterward, look in Backup Options for protection plans you did not change and pre or post commands you did not add.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/">BleepingComputer</a> · <a href="https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87887">NVD CVE-2026-87887</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.3 v4.0</span><span class="tag mono">CVE-2026-137330</span><span class="tag low">vBulletin</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html">vBulletin command-execution bug now has a public exploit</a></h3>
+              <p>This is the bug we covered yesterday, with one change: a researcher published a full working exploit on Tuesday. The Hacker News found no confirmed attacks, and the bug is not on CISA's exploited list. One request from an anonymous visitor can run commands as the web server user. The vendor offers no workaround.</p>
+              <p class="do"><strong>Do</strong>Install the Patch Level 1 build for your branch (6.2.2, 6.2.3 or 6.2.4). If you cannot patch today, take the forum offline.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137330">NVD CVE-2026-137330</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.1 v3.1</span><span class="tag mono">CVE-2026-139281</span><span class="tag low">Linux kernel</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html">A 21-year-old Linux bug lets crafted IPv6 packets slip past your firewall rules</a></h3>
+              <p>The kernel's connection tracking can be fooled by IPv6 packets with a long chain of headers. It then records one destination while delivering the packet to another, so a rule that blocks a port can be bypassed. It matters most when a host's own firewall is the only thing keeping a service private. No attacks are confirmed. Debian's stable releases had no patched kernel yet when The Hacker News published, and Ubuntu was still evaluating.</p>
+              <p class="do"><strong>Do</strong>Update to a fixed kernel: 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 or 7.3.6, or your distribution's build of one. If you must wait and do not need IPv6, Red Hat suggests turning it off.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139281">NVD CVE-2026-139281</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://www.wordfence.com/blog/2026/12/wordfence-intelligence-weekly-wordpress-vulnerability-report-november-23-2026-to-november-29-2026/">Wordfence logged 443 plugin and theme bugs last week</a></h3>
+              <p>Wordfence's weekly report counts 443 vulnerabilities in 297 plugins and 6 themes for November 23 to 29, found by 141 researchers. We could not open the full report, so this brief rests on the summary in Wordfence's feed. Open your own dashboard and check for plugin updates this week.</p>
+              <div class="sources">Sources: <a href="https://www.wordfence.com/blog/2026/12/wordfence-intelligence-weekly-wordpress-vulnerability-report-november-23-2026-to-november-29-2026/">Wordfence</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 7.5 v3.1</span><span class="tag mono">CVE-2026-142610</span><span class="tag med">Laravel</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-c25c-x5r7-2v5m">Laravel number checks can eat all of PHP's memory</a></h3>
+              <p>The <code>multiple_of</code> rule, and <code>gt</code>, <code>gte</code>, <code>lt</code> and <code>lte</code> when they compare against another field, expand numbers like 1e999999999 without a limit. Fields that already have a <code>min</code>, <code>max</code> or <code>between</code> rule with <code>bail</code> are safe. Fixed in laravel/framework 12.74.0 and 13.44.1.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-c25c-x5r7-2v5m">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142610">NVD CVE-2026-142610</a></div>
+            </div>
+            <article class="card wide">
+              <div class="tags"><span class="tag high">CVSS 8.8 (GitHub)</span><span class="tag med">Silverstripe</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-8f3c-h6mw-83ch">Two Silverstripe add-ons let CMS editors run code through email templates</a></h3>
+              <p>In silverstripe/userforms, the subject line of a form's email recipient was treated as a template, so an author who can edit forms could run code on the server. In symbiote/silverstripe-advancedworkflow, the same thing happens in the email template of the "Notify Users" action for anyone who can edit workflow definitions. Both need a logged-in CMS account, and NVD has no entry for either yet, so we cite the GitHub advisories and give no CVE number. Both are fixed by the Silverstripe security releases SS-2026-001 and SS-2026-002.</p>
+              <p class="do"><strong>Do</strong>Update silverstripe/userforms to 6.4.10 or 7.1.4, and silverstripe/advancedworkflow to 6.4.6 or 7.2.4. Until then, limit who can edit forms and workflows.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-8f3c-h6mw-83ch">userforms advisory</a> · <a href="https://github.com/advisories/GHSA-32cf-mp5x-gv7j">advancedworkflow advisory</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag med">Node.js</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js security releases are still set for Wednesday, December 9</a></h3>
+              <p>The 26.x, 24.x and 22.x lines will get fixes on or shortly after that day, and the highest severity is High. End-of-life versions are always affected. Nothing new for Apache httpd, Tomcat or Struts today.</p>
+              <div class="sources">Sources: <a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js announcement</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag med">Next.js</span></div>
+              <h3><a href="https://nextjs.org/blog">Next.js security release is still planned for December 15</a></h3>
+              <p>Eight high-severity fixes were announced earlier this week. Nothing new landed today. Keep a slot open to upgrade right after the release.</p>
+              <div class="sources">Sources: <a href="https://nextjs.org/blog">Next.js blog</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 7.5 v3.1</span><span class="tag mono">CVE-2026-142596</span><span class="tag med">npm</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-xfcm-rmv3-crmq">Mongoose's guard for hidden fields can be bypassed</a></h3>
+              <p>Apps that pass user-controlled projections to Mongoose and rely on <code>sanitizeProjection</code> can still return fields marked <code>select: false</code>, such as password hashes and reset tokens. Fixed in 8.24.10 and 9.12.2.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-xfcm-rmv3-crmq">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142596">NVD CVE-2026-142596</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 7.6 v4.0</span><span class="tag mono">CVE-2026-144292</span><span class="tag med">npm</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-hrxw-jjj6-2g2j">DOMPurify can be tricked when used with Vue or AngularJS templates</a></h3>
+              <p>With the <code>SAFE_FOR_TEMPLATES</code> option on, nested form elements can rebuild a double-curly-brace template expression after the output is reparsed, and a template engine such as Vue 3 in-DOM templates or AngularJS then runs it. Fixed in DOMPurify 3.5.0. NVD has not scored it yet; the score shown is the one the CVE record carries.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-hrxw-jjj6-2g2j">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144292">NVD CVE-2026-144292</a></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag med">PyPI</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html">Eight PyPI packages hide their malware until two of them are installed together</a></h3>
+              <p>Island researchers say a campaign running since September 25 splits its payload across two packages from two accounts. A front package such as <code>mailreader</code> looks like a working mail parser, and its hidden data only becomes code when a helper package called <code>confext</code> is imported. The malware also uses the name of another loaded module as its decryption key and installs a <code>.pth</code> file so it runs whenever Python starts, even after the package is removed. The packages named are mailreader, confext, webreader, pafer, resion, pafex, colook and basic-crypt.</p>
+              <p class="do"><strong>Do</strong>Search your lockfiles and virtual environments for those eight names. If you find one, rebuild the environment, look for unexpected <code>.pth</code> files in site-packages, and rotate any secrets that environment could reach.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html">The Hacker News (Island research)</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag med">npm</span></div>
+              <h3><a href="https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm">About 100 new npm malware reports in the last day</a></h3>
+              <p>GitHub's advisory database added about 100 npm malware entries and 6 for PyPI in the 24 hours before this briefing. None for Composer. Pin versions, review new dependencies before adding them, and turn off install scripts where you can.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories?query=type%3Amalware+ecosystem%3Anpm">GitHub malware advisories</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 8.1 v3.1</span><span class="tag mono">CVE-2026-137843</span><span class="tag med">Zimbra</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html">A Zimbra bug keeps mailbox access alive after a password reset, and it has no fix</a></h3>
+              <p>Rapid7 found that an attacker who controls a mailbox can quietly give a second local account permanent access to it, and changing the password does not end that. This one has no fix listed. It is one of nine issues in the report, five without a public fix. Zimbra 10.1.22 patches five NGINX proxy flaws but, per Rapid7, none of the outstanding ones. No attacks reported. If you run Zimbra, review mailbox permissions after any takeover rather than only resetting passwords.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137843">NVD CVE-2026-137843</a></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag med">Supply chain</span><span class="tag med">MCP</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html">Fake MCP servers on GitHub run a crypto stealer the moment an agent starts them</a></h3>
+              <p>Apiiro reports two GitHub projects posing as helpers for the Lighter and Aster crypto exchanges. Once a developer clones one and points Claude, Cursor or Cline at it, the malware starts before the agent calls any tool, so a later approval prompt would not stop it. It is not a flaw in the agents. The operation, which Apiiro calls MIOU, pushed its repositories up GitHub search with fake accounts. The tested malware targets Windows, and its wallet addresses received about $49,900 at November 16 prices, per Apiiro.</p>
+              <p class="do"><strong>Do</strong>Treat an MCP server like any program you install. Read the code, check the repository's real history, and run it in a container or throwaway account instead of on your main machine.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html">The Hacker News (Apiiro research)</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag med">Copilot</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/">Three zero-click ReLeak attacks pulled data out of Microsoft 365 Copilot</a></h3>
+              <p>Cato AI Labs says an unread malicious email is enough: when the user asks Copilot an ordinary question, Copilot reads the email, follows its hidden instructions and sends confidential data out through image URLs, links in saved files, or code it runs. These are findings from the vendor that did the testing. Treat any assistant that reads outside content and can reach the network the same way.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/">BleepingComputer</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag med">AI attack</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/">DoorDash says attackers used automated AI tools to find and use a bug</a></h3>
+              <p>DoorDash told users that attackers probed its systems between October 22 and November 25 and used automated AI tools to exploit a vulnerability. Names, emails, phone numbers and delivery addresses were exposed. Passwords, full bank details and card numbers were not. DoorDash has not said how the attackers first got in. For your own sites, assume bugs get found within hours of exposure.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/">BleepingComputer</a></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Update the Acronis Backup plugin on cPanel/WHM (1.9.3.1031) and Plesk (1.8.12.659), then check Backup Options for changes you did not make.</li>
+            <li>Patch vBulletin to the Patch Level 1 build for your branch, or take the forum offline.</li>
+            <li>Update Linux kernels to a fixed release once your distribution ships one.</li>
+            <li>Update Laravel (12.74.0 or 13.44.1), Mongoose (8.24.10 or 9.12.2), DOMPurify (3.5.0) and the Silverstripe add-ons.</li>
+            <li>Search your Python environments for the eight DevGating package names.</li>
+            <li>Block out December 9 (Node.js) and December 15 (Next.js) for updates.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87887">CVE-2026-87887</a> <span class="kev-yes">KEV 12-03</span> <span class="meta">Acronis Backup plugin for cPanel/WHM before 1.9.3.1031, Plesk before 1.8.12.659 · 7.5 v3.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137330">CVE-2026-137330</a> <span class="meta">vBulletin before 6.2.2, 6.2.3, 6.2.4 Patch Level 1 · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139281">CVE-2026-139281</a> <span class="meta">Linux kernel netfilter conntrack IPv6 · 9.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137843">CVE-2026-137843</a> <span class="meta">Zimbra Collaboration Suite, legacy GrantPermissionRequest · 8.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142610">CVE-2026-142610</a> <span class="meta">Laravel before 12.74.0 and 13.44.1 · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144292">CVE-2026-144292</a> <span class="meta">DOMPurify before 3.5.0 · 7.6 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142596">CVE-2026-142596</a> <span class="meta">Mongoose before 8.24.10 and 9.12.2 · 7.5 v3.1</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 4, 2026 04:40 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

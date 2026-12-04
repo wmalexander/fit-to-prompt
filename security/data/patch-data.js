@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-03"
+        lastUpdated: "2026-12-04"
     },
     issues: [
+        {
+            date: "2026-12-04",
+            issueNumber: 31,
+            title: "Acronis's cPanel backup plugin is under attack, and vBulletin's bug now has a public exploit",
+            summary: "Update the Acronis Backup plugin for cPanel and Plesk, patch vBulletin and your Linux kernels, and check Laravel, Mongoose, DOMPurify and Silverstripe. Node.js ships security releases on December 9.",
+            url: "https://fittoprompt.com/security/issues/2026-12-04.html",
+            pressure: "high",
+            itemCount: 16
+        },
         {
             date: "2026-12-03",
             issueNumber: 30,
