@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-03",
-        lastPuzzleType: "scramble",
-        puzzleHistory: ["cryptogram", "scramble"]
+        lastUpdated: "2026-12-04",
+        lastPuzzleType: "acronym",
+        puzzleHistory: ["cryptogram", "scramble", "acronym"]
     },
     issues: [
+        {
+            date: "2026-12-04",
+            volume: 1,
+            issueNumber: 164,
+            title: "Nvidia CEO Jensen Huang\u2019s Credibility Takes a Beating in the Senate",
+            description: "Daily AI news roundup - December 4, 2026. Senators challenge Nvidia CEO Jensen Huang\u2019s credibility over chip smuggling, Anthropic is set to join the Nasdaq 100, Alibaba releases Qwen4, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-04.html",
+            storyCount: 20,
+            puzzleType: "acronym"
+        },
         {
             date: "2026-12-03",
             volume: 1,
