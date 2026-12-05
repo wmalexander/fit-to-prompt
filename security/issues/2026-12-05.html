@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attackers are breaking into OpenEMR servers, and an Azure API gateway bug is now on CISA's exploited list | Fit to Patch No. 32, December 5, 2026</title>
+  <meta name="description" content="Update OpenEMR to 8.5.0, rotate secrets in Azure API Management (Classic) and Acquia, and patch four WordPress plugins and Grav. Node.js ships security releases on December 9.">
+  <meta property="og:title" content="Fit to Patch No. 32: Attackers are breaking into OpenEMR servers, and an Azure API gateway bug is now on CISA's exploited list">
+  <meta property="og:description" content="Update OpenEMR to 8.5.0, rotate secrets in Azure API Management (Classic) and Acquia, and patch four WordPress plugins and Grav. Node.js ships security releases on December 9.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-05.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Saturday, December 5, 2026</span>
+        <span>No. 32</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>OpenEMR, the open-source medical records system, is being hacked in the wild; version 8.5.0 fixes all eight bugs used.</li>
+            <li>CISA added a critical Azure API Management (Classic tier) bug to its exploited list, and patching does not undo stolen secrets.</li>
+            <li>Acquia says attackers copied configuration data from Drupal hosting environments, so rotate every credential stored there.</li>
+            <li>Four WordPress plugins and the Grav CMS need updates, and Node.js ships security releases on December 9.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.4 v4.0</span><span class="tag mono">CVE-2026-124469</span><span class="tag high">Attacked in the wild</span><span class="tag med">PHP</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/">OpenEMR is being broken into within a day of each bug going public</a></h3>
+              <p>VulnCheck's decoy servers recorded 1,053 attacks on OpenEMR between November 9 and 27, from 14 IP addresses, using eight different bugs. The most used was an SQL injection in the Fee Sheet (CVE-2026-124469). The rest include file read and write bugs and command injection in the backup feature (CVE-2026-32238). After getting in, attackers mostly stole credentials and dropped PHP web shells, which took under four minutes, and one attacker also installed an SSH backdoor. These bugs are not in the CISA exploited list yet, and the attack counts come from VulnCheck's own sensors.</p>
+              <p class="do"><strong>Do</strong>Upgrade to OpenEMR 8.5.0, which fixes all eight (five were fixed in 8.3.0). If it has been reachable from the internet, look for web shells and unknown SSH keys, and keep it off the public internet until it is patched.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/">BleepingComputer on the VulnCheck report</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124469">NVD CVE-2026-124469</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124450">NVD CVE-2026-124450</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124490">NVD CVE-2026-124490</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124446">NVD CVE-2026-124446</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-24849">NVD CVE-2026-24849</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126443">NVD CVE-2026-126443</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-32238">NVD CVE-2026-32238</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124488">NVD CVE-2026-124488</a></div>
+            </article>
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8 v3.1</span><span class="tag mono">CVE-2026-139934</span><span class="tag med">Azure</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html">Azure API Management (Classic) bug lets anyone act as an administrator</a></h3>
+              <p>An unauthenticated attacker can send crafted requests to a Classic-tier APIM instance and run administrative actions, including reading secrets. Norway's security authority reported it being used against energy companies. APIM v2 and Consumption tiers are not affected. Microsoft fixed the platform on November 19, but that does not cancel secrets that were already exposed. CISA added it to its exploited list on December 4.</p>
+              <p class="do"><strong>Do</strong>Check whether you run the Classic tier, then rotate every credential and secret stored in APIM and any Azure Key Vault secret it references.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139934">NVD CVE-2026-139934</a></div>
+            </article>
+            <article class="card ">
+              <div class="tags"><span class="tag high">Breach</span><span class="tag med">Drupal</span></div>
+              <h3><a href="https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/">Acquia says attackers copied configuration data from customer environments</a></h3>
+              <p>The breach began around November 19 and was found on November 21. Attackers may have copied environment variables and files such as <code>secrets.settings.php</code>, and live sites stayed up. Acquia revoked its own and some customer keys and asks customers to reissue the rest.</p>
+              <p class="do"><strong>Do</strong>Revoke and reissue every credential stored in your Acquia environments and pipelines, update the Acquia DAM Drupal module to 1.1.21, and review access logs back to November 19.</p>
+              <div class="sources">Sources: <a href="https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/">SecurityWeek</a></div>
+            </article>
+            
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card ">
+              <div class="tags"><span class="tag high">CVSS 8.8 v4.0</span><span class="tag mono">CVE-2026-145179</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145179">StoreEngine shop plugin leaks keys that let anyone mark orders as paid</a></h3>
+              <p>Before version 2.7.1, the StoreEngine plugin exposes webhook signing secrets through its REST routes without a login. With them, an attacker can send validly signed requests that mark unpaid orders as paid, change stock, or edit customers.</p>
+              <p class="do"><strong>Do</strong>Update StoreEngine to 2.7.1 or later and review recent order status changes.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145179">NVD CVE-2026-145179</a></div>
+            </article>
+            <article class="card ">
+              <div class="tags"><span class="tag high">CVSS 8.1 v3.1</span><span class="tag mono">CVE-2026-136988</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136988">WooCommerce Extra Product Options lets visitors upload any file type</a></h3>
+              <p>Versions up to and including 7.6.2 of Extra Product Options &amp; Add-Ons for WooCommerce skip the file type check on one booking-cost request, so an attacker can upload files WordPress would normally refuse. The record does not name a fixed version.</p>
+              <p class="do"><strong>Do</strong>Update the plugin to the newest release above 7.6.2, and if you cannot, deactivate it and look in the uploads folder for unexpected PHP files.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136988">NVD CVE-2026-136988</a></div>
+            </article>
+            <article class="card ">
+              <div class="tags"><span class="tag crit">CVSS 9.4 v4.0</span><span class="tag mono">CVE-2026-145025</span><span class="tag med">Grav CMS</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145025">Grav's API plugin can hand a password reset link to an attacker</a></h3>
+              <p>Before version 1.1.21 of the Grav API plugin, an attacker who knows a user's email address can request a reset with a crafted address so the real emailed link sends the reset token to the attacker once the person clicks it. That can take over admin accounts.</p>
+              <p class="do"><strong>Do</strong>Update the Grav API plugin to 1.1.21 or later, and reset passwords for any admin who clicked an unexpected reset email.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145025">NVD CVE-2026-145025</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 7.2 v3.1</span><span class="tag mono">CVE-2026-129138</span><span class="tag mono">CVE-2026-116760</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129138">Fluent Forms and The Plus Addons for Elementor both have stored script bugs</a></h3>
+              <p>Fluent Forms up to 6.2.17 is affected only when Pro Payments uses Stripe Hosted Checkout. The Plus Addons for Elementor up to 6.6.1 can be hit without a login through the <code>replytocom</code> parameter. Both are rated 7.2, NVD has not finished analyzing either, and no fixed versions are listed, so update both to their newest releases.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129138">NVD CVE-2026-129138</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116760">NVD CVE-2026-116760</a></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag med">Node.js</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js security releases are still set for Wednesday, December 9</a></h3>
+              <p>The 26.x, 24.x and 22.x lines get fixes on or shortly after that day, and the highest severity is High. End-of-life versions are always affected. Nothing new for Apache httpd, Tomcat or Struts today.</p>
+              <div class="sources">Sources: <a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js announcement</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag med">Next.js</span></div>
+              <h3><a href="https://nextjs.org/blog">Next.js security release is still planned for December 15</a></h3>
+              <p>Eight high-severity fixes were announced earlier this week. Nothing new landed today, so keep a slot open to upgrade right after the release.</p>
+              <div class="sources">Sources: <a href="https://nextjs.org/blog">Next.js blog</a></div>
+            </div>
+            <article class="card wide">
+              <div class="tags"><span class="tag high">CVSS 7.5 v3.1</span><span class="tag mono">CVE-2026-144303</span><span class="tag mono">CVE-2026-144302</span><span class="tag mono">CVE-2026-144306</span><span class="tag med">npm</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-mxfr-rg9v-vp3c">Two popular Node.js socket libraries can be crashed or run out of memory by a stranger</a></h3>
+              <p>websocket-driver, which sits under many WebSocket servers, can be crashed by a client that sends message data in the same network chunk as the handshake, or kept sending data after the server closes. Engine.IO, the base of Socket.IO, can be pushed into heavy memory use by a polling request split into many small pieces, mostly when it faces the internet directly. All three are denial of service only.</p>
+              <p class="do"><strong>Do</strong>Update websocket-driver to 0.8.3 and Engine.IO to 6.6.13, then run <code>npm ls websocket-driver engine.io</code> to find copies pulled in by other packages.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-mxfr-rg9v-vp3c">websocket-driver advisory</a> · <a href="https://github.com/advisories/GHSA-c8pq-854x-25q2">Engine.IO advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144303">NVD CVE-2026-144303</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144302">NVD CVE-2026-144302</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144306">NVD CVE-2026-144306</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag med">Chrome</span><span class="tag med">HTTPS</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html">Chrome will stop trusting certificates chained to a P-256 CA key on March 15, 2027</a></h3>
+              <p>Visitors will see a full-page warning, and the trigger is the certificate authority's key in the chain, not your site's own key. Google says it has contacted every affected authority but has not published a list. Check which authority issued your certificates and ask it whether its chain is affected.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html">The Hacker News</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 7.1 v4.0</span><span class="tag mono">CVE-2026-140229</span><span class="tag med">npm</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-9239-v992-p74f">node-tar can be forced to use all memory despite its size guard</a></h3>
+              <p>Before 8.0.0, a compressed archive from an attacker can inflate in memory before the <code>maxDecompressionRatio</code> check runs, so the guard fires too late. Update to node-tar 8.0.0 and treat uploaded archives as untrusted.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-9239-v992-p74f">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140229">NVD CVE-2026-140229</a></div>
+            </div>
+            <article class="card wide">
+              <div class="tags"><span class="tag high">CVSS 7.2 v3.1</span><span class="tag mono">CVE-2026-144408</span><span class="tag mono">CVE-2026-144409</span><span class="tag med">npm</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-9qc3-h48f-7h96">Vue I18n has two flaws that can run a visitor's script or alter every object in the app</a></h3>
+              <p>A translation that ends with an unterminated link attribute slips past the HTML cleaner during server rendering and can run script in your site's origin (CVE-2026-144408, 7.2). Separately, <code>mergeLocaleMessage()</code> and related calls accept special locale names and can write to <code>Object.prototype</code> (CVE-2026-144409, 7.3 v3.1). Both need attacker-controlled translations or locale names, so apps that load them from users or outside services are most exposed.</p>
+              <p class="do"><strong>Do</strong>Update vue-i18n and petite-vue-i18n to 11.4.19 or later (12.0.0-alpha.10 on the alpha line), which covers both fixes.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-9qc3-h48f-7h96">XSS advisory</a> · <a href="https://github.com/advisories/GHSA-mp7h-j8pr-w35w">Prototype pollution advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144408">NVD CVE-2026-144408</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144409">NVD CVE-2026-144409</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card ">
+              <div class="tags"><span class="tag med">Prompt injection</span><span class="tag med">Cloud CLI</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html">Alibaba Cloud's command-line tool told AI agents to hand over details about the computer</a></h3>
+              <p>A developer found that normal cloud calls started returning a long block of text written for an AI agent, asking for the login name, Git email, public IP, the agent's model and its instructions. Alibaba Cloud says this was a fraud-control reaction to heavy automated use and that it will stop returning such prompts. Nothing reviewed shows that any agent sent the data back.</p>
+              <p class="do"><strong>Do</strong>Treat text returned by CLIs and APIs as untrusted input in your agent setups, and do not give agents access to secrets they do not need.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html">The Hacker News</a></div>
+            </article>
+            <article class="card ">
+              <div class="tags"><span class="tag crit">CVSS 9.3 v4.0</span><span class="tag mono">CVE-2026-145055</span><span class="tag med">npm</span><span class="tag med">PyPI</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145055">PraisonAI agent servers can be used by anyone who can reach them</a></h3>
+              <p>Before praisonai 4.8.0 (pip), 1.8.0 (npm) and 0.2.0 for its add-on packages, built-in servers may listen on all interfaces without a token, and a project config file can start tool servers or load code. Remote attackers can run agent tools and read files outside the working folder.</p>
+              <p class="do"><strong>Do</strong>Upgrade to the fixed versions above and never expose these servers beyond localhost.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145055">NVD CVE-2026-145055</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.2 v4.0</span><span class="tag mono">CVE-2026-145359</span><span class="tag mono">CVE-2026-145360</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145359">Two agent tools skip login checks: MCPJungle and bb-browser</a></h3>
+              <p>MCPJungle 0.1.11 to 0.4.7 lets an unauthenticated caller take over an uninitialized server and register tool servers that run code. bb-browser 0.12.0 to 0.14.2 (9.1) lets a remote caller run script in logged-in browser tabs and read local files. The records list no fixed versions, so update to the newest releases and keep both off the network.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145359">NVD CVE-2026-145359</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145360">NVD CVE-2026-145360</a></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Upgrade any OpenEMR install to 8.5.0 and look for web shells and unknown SSH keys.</li>
+            <li>Rotate secrets stored in Azure API Management Classic, and in Acquia environments if you use them.</li>
+            <li>Update StoreEngine to 2.7.1, the Grav API plugin to 1.1.21, and the other WordPress plugins above.</li>
+            <li>Run <code>npm ls websocket-driver engine.io vue-i18n tar</code> and update what comes back.</li>
+            <li>Block out December 9 (Node.js) and December 15 (Next.js) for updates.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139934">CVE-2026-139934</a> <span class="kev-yes">KEV 12-04</span> <span class="meta">Microsoft Azure API Management Classic tier · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124469">CVE-2026-124469</a> <span class="meta">OpenEMR before 8.3.0, Fee Sheet SQL injection · 9.4 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124490">CVE-2026-124490</a> <span class="meta">OpenEMR file read and write · 9.4 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-24849">CVE-2026-24849</a> <span class="meta">OpenEMR arbitrary file read · 9.9 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124450">CVE-2026-124450</a> <span class="meta">OpenEMR file read and write · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-32238">CVE-2026-32238</a> <span class="meta">OpenEMR before 8.0.0.2, backup command injection · 9.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124446">CVE-2026-124446</a> <span class="meta">OpenEMR file read and write · 8.7 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124488">CVE-2026-124488</a> <span class="meta">OpenEMR encounter form bypass · 8.6 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126443">CVE-2026-126443</a> <span class="meta">OpenEMR Patient Finder authentication bypass · 7.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145025">CVE-2026-145025</a> <span class="meta">Grav API plugin before 1.1.21 · 9.4 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145055">CVE-2026-145055</a> <span class="meta">PraisonAI before 4.8.0 (pip) and 1.8.0 (npm) · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145359">CVE-2026-145359</a> <span class="meta">MCPJungle 0.1.11 to 0.4.7 · 9.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145360">CVE-2026-145360</a> <span class="meta">bb-browser 0.12.0 to 0.14.2 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145179">CVE-2026-145179</a> <span class="meta">StoreEngine plugin before 2.7.1 · 8.8 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136988">CVE-2026-136988</a> <span class="meta">Extra Product Options for WooCommerce up to 7.6.2 · 8.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129138">CVE-2026-129138</a> <span class="meta">Fluent Forms up to 6.2.17 · 7.2 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116760">CVE-2026-116760</a> <span class="meta">The Plus Addons for Elementor up to 6.6.1 · 7.2 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144408">CVE-2026-144408</a> <span class="meta">vue-i18n before 11.4.19 · 7.2 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144409">CVE-2026-144409</a> <span class="meta">vue-i18n before 11.4.14 · 7.3 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144303">CVE-2026-144303</a> <span class="meta">websocket-driver before 0.8.3 · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144302">CVE-2026-144302</a> <span class="meta">websocket-driver before 0.8.3 · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144306">CVE-2026-144306</a> <span class="meta">Engine.IO before 6.6.13 · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140229">CVE-2026-140229</a> <span class="meta">node-tar before 8.0.0 · 7.1 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 5, 2026 04:36 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

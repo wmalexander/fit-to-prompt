@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-04"
+        lastUpdated: "2026-12-05"
     },
     issues: [
+        {
+            date: "2026-12-05",
+            issueNumber: 32,
+            title: "Attackers are breaking into OpenEMR servers, and an Azure API gateway bug is now on CISA's exploited list",
+            summary: "Update OpenEMR to 8.5.0, rotate secrets in Azure API Management (Classic) and Acquia, and patch four WordPress plugins and Grav. Node.js ships security releases on December 9.",
+            url: "https://fittoprompt.com/security/issues/2026-12-05.html",
+            pressure: "high",
+            itemCount: 16
+        },
         {
             date: "2026-12-04",
             issueNumber: 31,
