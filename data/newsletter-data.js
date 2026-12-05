@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-04",
-        lastPuzzleType: "acronym",
-        puzzleHistory: ["cryptogram", "scramble", "acronym"]
+        lastUpdated: "2026-12-05",
+        lastPuzzleType: "crossword",
+        puzzleHistory: ["cryptogram", "scramble", "acronym", "crossword"]
     },
     issues: [
+        {
+            date: "2026-12-05",
+            volume: 1,
+            issueNumber: 165,
+            title: "In New SEC Filing, Nvidia Faults Its Own Bosses as Huang Probe Continues",
+            description: "Daily AI news roundup - December 5, 2026. Nvidia\u2019s SEC filing faults its own leadership, OpenAI\u2019s revenue stalls near $50 billion, Anthropic publishes its pretraining curve, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-05.html",
+            storyCount: 20,
+            puzzleType: "crossword"
+        },
         {
             date: "2026-12-04",
             volume: 1,

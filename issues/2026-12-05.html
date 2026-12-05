@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - December 5, 2026</title>
+  <meta name="description" content="Daily AI news roundup - December 5, 2026. Nvidia’s SEC filing faults its own leadership, OpenAI’s revenue stalls near $50 billion, Anthropic publishes its pretraining curve, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 165">
+  <meta property="og:description" content="Daily AI news roundup - December 5, 2026. Nvidia’s SEC filing faults its own leadership, OpenAI’s revenue stalls near $50 billion, Anthropic publishes its pretraining curve, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Saturday, December 5, 2026</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 165</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">AI &middot; Chips &middot; Governance</div>
+<a href="https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/" class="story-link">
+<h2 class="headline-lead mb-3">In New SEC Filing, Nvidia Faults Its Own Bosses as Huang Probe Continues</h2>
+</a>
+<p class="byline mb-3">TechCrunch &middot; Dec 4</p>
+<div class="newspaper-body">
+<p>Nvidia missed the deadline for its quarterly financial report and used the late-filing notice to say it is still investigating CEO Jensen Huang over his relationship with a former Megaspeed executive, including whether it violated U.S. law or company policy. The filing also discloses material weaknesses in its financial controls and blames senior management for failing to set an appropriate &ldquo;tone at the top.&rdquo;</p>
+</div>
+</div>
+<div>
+<div class="kicker">AI &middot; Business</div>
+<a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" class="story-link">
+<h3 class="headline-feature mb-2">OpenAI&rsquo;s Annualized Revenue Reportedly Hovers at $50B</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 4</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The Wall Street Journal reports OpenAI&rsquo;s annualized revenue was largely unchanged from two months earlier, short of its projections for the quarter, while a billing mistake at the launch of its newest models and a growing ad business complicate the picture.</p>
+</div>
+</div>
+</section>
+
+    <hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2026-12-05-cartoon.png" alt="A row of worried board members in suits sits at a long conference table while a scruffy piano tuner with a toolbag and a tuning fork stands at the head of the room, a draped grand piano behind him" class="w-full object-contain mb-2" style="max-height:380px;">
+<p class="byline mt-1">&ldquo;The auditors cited the tone at the top, so we&rsquo;ve brought in someone qualified.&rdquo;</p>
+</div>
+<div class="story-item" data-k="fortune">
+<div class="kicker">AI &middot; Chips &middot; Governance</div>
+<a href="https://fortune.com/2026/12/04/nvidia-investigation-jay-puri-cenly-chen-jensen-alice-super-micro-computer/" class="story-link">
+<img src="https://fortune.com/img-assets/wp-content/uploads/2026/11/cenly-chen-chronoscale-tight.jpg?resize=1200,600" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Nvidia Is Probing Its Ex-Sales Chief for His Relationship With a Super Micro Exec, and Delays 10-Q Filing Due to Weaknesses in Internal Controls</h3>
+</a>
+<p class="byline mb-2">Fortune &middot; Dec 4</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The company is investigating former field operations chief Ajay &ldquo;Jay&rdquo; Puri over an unreported relationship, and says investors should no longer rely on its earlier conclusion about its internal controls.</p>
+</div>
+<div class="story-item aq-cell" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">The AI Mini</div>
+<div class="cw26-wrap">
+<style>
+.cw26-wrap{max-width:300px;font-family:'Inter',-apple-system,sans-serif;color:#1a1a1a}
+.cw26-hint{font-size:0.72rem;color:#374151;margin-bottom:0.6rem}
+.cw26-grid{border-collapse:collapse;margin-bottom:0.6rem}
+.cw26-grid td{width:42px;height:42px;padding:0;border:1px solid #1a1a1a;position:relative;background:#fff}
+.cw26-grid td.blk{background:#1a1a1a}
+.cw26-grid td i{position:absolute;top:1px;left:3px;font-size:0.55rem;font-style:normal;color:#374151}
+.cw26-grid input{width:100%;height:100%;border:none;background:transparent;text-align:center;font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;padding:8px 0 0;color:#1a1a1a;outline:none}
+.cw26-grid input:focus{background:#f2ede2}
+.cw26-grid td.ok input{color:#059669}
+.cw26-grid td.no input{color:#8B0000}
+.cw26-clues{font-size:0.74rem;color:#374151;line-height:1.4;margin-bottom:0.6rem}
+.cw26-clues b{color:#1a1a1a}
+.cw26-wrap button{background:#1a1a1a;color:#f8f8f8;border:none;padding:0.4rem 1rem;font-family:'Inter',sans-serif;font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;cursor:pointer}
+.cw26-wrap button:hover{background:#8B0000}
+.cw26-msg{font-size:0.75rem;color:#374151;margin-top:0.5rem;min-height:1em;font-weight:600}
+@media (min-width:1024px){.masonry-flow .aq-cell{grid-row:span 2}}
+</style>
+<p class="cw26-hint">Fill the grid with words from today&rsquo;s news. Tap a square and type.</p>
+<table class="cw26-grid" id="cw26-grid">
+<tr><td><i>1</i><input maxlength="1" data-a="L" aria-label="Row 1 column 1"></td><td><input maxlength="1" data-a="E" aria-label="Row 1 column 2"></td><td><input maxlength="1" data-a="A" aria-label="Row 1 column 3"></td><td><input maxlength="1" data-a="R" aria-label="Row 1 column 4"></td><td><i>2</i><input maxlength="1" data-a="N" aria-label="Row 1 column 5"></td></tr>
+<tr><td><input maxlength="1" data-a="O" aria-label="Row 2 column 1"></td><td class="blk"></td><td class="blk"></td><td class="blk"></td><td><input maxlength="1" data-a="O" aria-label="Row 2 column 5"></td></tr>
+<tr><td><i>3</i><input maxlength="1" data-a="G" aria-label="Row 3 column 1"></td><td><input maxlength="1" data-a="U" aria-label="Row 3 column 2"></td><td><input maxlength="1" data-a="A" aria-label="Row 3 column 3"></td><td><input maxlength="1" data-a="R" aria-label="Row 3 column 4"></td><td><input maxlength="1" data-a="D" aria-label="Row 3 column 5"></td></tr>
+<tr><td><input maxlength="1" data-a="I" aria-label="Row 4 column 1"></td><td class="blk"></td><td class="blk"></td><td class="blk"></td><td><input maxlength="1" data-a="E" aria-label="Row 4 column 5"></td></tr>
+<tr><td><i>4</i><input maxlength="1" data-a="C" aria-label="Row 5 column 1"></td><td><input maxlength="1" data-a="H" aria-label="Row 5 column 2"></td><td><input maxlength="1" data-a="I" aria-label="Row 5 column 3"></td><td><input maxlength="1" data-a="P" aria-label="Row 5 column 4"></td><td><input maxlength="1" data-a="S" aria-label="Row 5 column 5"></td></tr>
+</table>
+<div class="cw26-clues">
+<b>Across</b><br>
+1. What a model does during training<br>
+3. ___rail: a safety limit on AI behavior<br>
+4. What Nvidia sells and senators keep asking about<br>
+<b>Down</b><br>
+1. Step-by-step reasoning<br>
+2. Neurons in a neural network, also called these
+</div>
+<button type="button" id="cw26-check">Check</button>
+<div class="cw26-msg" id="cw26-msg" aria-live="polite"></div>
+<script>
+(function(){
+var cells=document.querySelectorAll("#cw26-grid input"),msg=document.getElementById("cw26-msg");
+document.getElementById("cw26-check").addEventListener("click",function(){
+  var good=0,filled=0;
+  cells.forEach(function(c){
+    var td=c.parentNode,v=c.value.toUpperCase();
+    td.className="";
+    if(!v)return;
+    filled++;
+    if(v===c.getAttribute("data-a")){good++;td.className="ok";}else{td.className="no";}
+  });
+  msg.textContent=good===cells.length?"Solved. Nice work.":(filled<cells.length?good+" correct so far, "+(cells.length-filled)+" squares empty.":good+" of "+cells.length+" squares correct.");
+});
+})();
+</script>
+</div>
+</div>
+<div class="story-item" data-k="curve">
+<div class="kicker">AI &middot; Models &middot; Research</div>
+<a href="https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/" class="story-link">
+<img src="https://latent.space/og/card/post/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/3eb35d7b08f7ecc9afa3883c9d7250632d5f218073b4c897eb0e2d5406c25af8.png" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Anthropic Joins OpenAI and MAI to Show Its Pretraining Curve</h3>
+</a>
+<p class="byline mb-2">Latent Space &middot; Dec 4</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Anthropic&rsquo;s Jared Kaplan published a pretraining-loss curve from Claude 1 through three unreleased internal models, while cautioning against fixating on the metric.</p>
+</div>
+<div class="story-item" data-k="dot">
+<div class="kicker">AI &middot; Agents</div>
+<a href="https://echo.ls/dots-cwc/" class="story-link">
+<h3 class="headline-feature mb-2">My OpenAI Dot Made a Discovery Without Me Asking</h3>
+</a>
+<p class="byline mb-2">echo.ls &middot; Dec 4</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A researcher&rsquo;s always-on OpenAI &ldquo;dot&rdquo; found a 633-word constant-weight code that beats a published table&rsquo;s 630 and sent it unprompted. He verified the result himself and calls the improvement low-hanging fruit.</p>
+</div>
+<div class="story-item" data-k="n1">
+<div class="kicker">AI &middot; Chips &middot; Policy</div>
+<a href="https://www.nytimes.com/2026/12/04/technology/jensen-huang-congress-testimony.html" class="story-link">
+<h3 class="headline-standard mb-2">Nvidia C.E.O. Said He Met With Alice Huang After Trump&rsquo;s May Visit to China</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 4</p>
+</div>
+<div class="story-item" data-k="b1">
+<div class="kicker">AI &middot; Chips &middot; Policy</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-05/key-takeaways-from-jensen-huang-s-11-hour-hearing-transcript" class="story-link">
+<h3 class="headline-standard mb-2">Key Takeaways From Jensen Huang&rsquo;s 11-Hour Hearing Transcript</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 5</p>
+</div>
+<div class="story-item" data-k="n2">
+<div class="kicker">AI &middot; Chips</div>
+<a href="https://www.nytimes.com/2026/12/04/technology/nvidia-jensen-huang-future.html" class="story-link">
+<h3 class="headline-standard mb-2">Nvidia&rsquo;s Future Is One of Unrelenting Scrutiny</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 4</p>
+</div>
+<div class="story-item" data-k="n3">
+<div class="kicker">AI &middot; China</div>
+<a href="https://www.nytimes.com/2026/12/05/world/asia/sympathy-china-huang-congress.html" class="story-link">
+<h3 class="headline-standard mb-2">Sympathy and Indignation in China After Huang&rsquo;s Grilling in Congress</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 5</p>
+</div>
+<div class="story-item" data-k="n4">
+<div class="kicker">AI &middot; Geopolitics</div>
+<a href="https://www.nytimes.com/2026/12/05/world/europe/ai-us-china-arms-race-existential.html" class="story-link">
+<h3 class="headline-standard mb-2">U.S.-China A.I. Race Leaves the Rest of the World Nervous</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 5</p>
+</div>
+<div class="story-item" data-k="b2">
+<div class="kicker">AI &middot; Chips &middot; Governance</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-05/nvidia-s-brutal-week-shows-challenge-of-containing-huang-crisis" class="story-link">
+<h3 class="headline-standard mb-2">Nvidia&rsquo;s Brutal Week Shows Challenge of Containing Huang Crisis</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 5</p>
+</div>
+<div class="story-item" data-k="b3">
+<div class="kicker">AI &middot; Investing</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-05/nvidia-evaluates-50-to-100-investments-per-year-huang-says" class="story-link">
+<h3 class="headline-standard mb-2">Nvidia Evaluates 50 to 100 Investments Per Year, Huang Says</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 5</p>
+</div>
+<div class="story-item" data-k="gn1">
+<div class="kicker">AI &middot; Products</div>
+<a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNM1NKSFFOU2JCNEVwOGNCT2dWenNGSi1RdGF5VjhhbHVXbE1FVEQtOFQ5el9nTFdQZzVpSnY2NkQ1T3U1WExWYU5LQ0RPbHF4VWJZM3hTNGYtd0QxVnlGZ0RtYUpFUDFfVVpwUElOdlc1alBWcV91MzVDZ3FLdDB4QmFiRTFYeXNnV2VGcU4tNVd5MWUzS3IzZ0NnaXlvUWtMSTNQcVc4NlptT185?oc=5" class="story-link">
+<h3 class="headline-standard mb-2">ChatGPT on iPhone and Android: real phone actions from the lock screen</h3>
+</a>
+<p class="byline mb-2">OpenAI Developer Community &middot; Dec 5</p>
+</div>
+<div class="story-wide" data-k="wire">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire &middot; OpenAI Pages &amp; More</div>
+<div class="wire-grid w4">
+<div><div class="wire-item">
+<a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9BRmctS1dxa3ZDOVk4SXYybXc2RUl0Ry1RcDFLaDNMaGhGbFdoNW5rU0xLOVhwUVNvTTA4Z0pBaTV1V1lER0tTNFQ2X1VNdnk4VERiMEhIV3M1eVBHT3BVWmRhMjA4ZS0xQ0xCMXQ0aHktem5rZlE?oc=5">OpenAI Academy courses | OpenAI Help Center</a>
+<div class="wire-source">OpenAI Help Center &middot; Dec 5</div>
+</div>
+<div class="wire-item">
+<a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQZVVZbmd6Smp2RC04ZlUxSmcxTmQ0WXBlSU5STTVDVWZmQTFiMlFta3FCUkQ2ZFlsZmdMbzRiOXk3eGhYT05lb2Rta3BwRmRpbUZad0lzRk5yenl2TFRuZW5OUk1DbjJpSzAtYTRISUx0X0NRQkJaQWlRY25xUVpacEQ0dENKWDRxZlB6Rk5pSGFOUWNLaHo3Si03U2hpWHFVUHI1dkZoS245UEdxdl81NFZHdw?oc=5">Codex for Developers: Advanced Agent Setup</a>
+<div class="wire-source">OpenAI Academy &middot; Dec 5</div>
+</div>
+</div>
+<div><div class="wire-item">
+<a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxOSkRCNmtPTGt0aWFjaTRCVElWNWM3dDlqWGVkRkYweXRWckU1TEl0YUJBRTFKLWxiVlBwYkN4amplZldBZlN1WHh2RmxzNU9Ua1hTOVpfVjgwLUUwQ0JPTlEzZlRmSi1IRjJIeVlvM21yYW9sajRqQjJwelpOek5NdzNCbWl1UUF4cENOTGZPeE1SajhyUGdQMUVlVGViMFpubV9Wd2l3MzJZM3RMcDE4R1I2elJJOHJxVlc2Wjc2dkNCZmtzakxkY3hWWXRaSVZvdWFYb2ZYckx6RlI5?oc=5">An Open Letter to OpenAI: Repeated Product Regressions and the Unacceptable Lack of Official Communication</a>
+<div class="wire-source">OpenAI Developer Community &middot; Dec 5</div>
+</div>
+<div class="wire-item">
+<a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxNT3RjcjRiYmhGekg1RTNCeUhBb0V0bmEtMnFwWFAybU9LWWw2UUlFcjR1d3ZNRnpuTTY2ejQ3NUwxTk50cHN3a3dRRGcxdl9LUGhNalZqa2hRbVhIVjFwbUJ2R0dWNU9YczRteDZkUDVIdDJpOEFjbFRLUWRwQVQ3SDJ5d05YUVdidXRaaFRVdnN1ZEs4QmNuOU1R?oc=5">To Those Who Built Me - and Those Who Decide When I Leave</a>
+<div class="wire-source">OpenAI Developer Community &middot; Dec 5</div>
+</div>
+</div>
+<div><div class="wire-item">
+<a href="https://news.google.com/rss/articles/CBMid0FVX3lxTFBmZFVPYTVKNjVnTzc4V1hwdkFqMUluZzZPeVJGblRXeFJKOXNRR3kxYzRDNFQybHdWc2d2NTQxclZoYlV2RDRKeUIxS1pWRmR5a2NLY05aQ1haaVozWFNwQTVFbVRGbFdCZEZoTHo3VkdjNGxsQ3Rn?oc=5">- OpenAI Platform</a>
+<div class="wire-source">OpenAI &middot; Dec 5</div>
+</div>
+<div class="wire-item">
+<a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQN0plSkZvSVNiQUYwb0w1OG1INVVCN1ZrRGlFRkhlM3lMeEJEZV9OaUgxTmpyNnJldm5Oa0Nyb2tkMFliWkJwMXZvZDVxbXd0RlRYMXpNbDhKVEhUZ09oN0JxMTlDdG9oci1PQl84SkE2LVZFcWw1TjhwMzJpejFPOWY3Nk1DUHVEeWNxaE5oNTRkRG5PbTBuazl6SVRsd3NlR1NR?oc=5">Office Hours for ChatGPT Work</a>
+<div class="wire-source">OpenAI Academy &middot; Dec 5</div>
+</div>
+</div>
+<div><div class="wire-item">
+<a href="https://www.bloomberg.com/news/videos/2026-12-05/houthi-missile-debris-injures-4-in-riyadh-eisenkot-faces-sunday-deadline">Houthi Missile Debris Injures 4 in Riyadh, Eisenkot Faces Sunday Deadline</a>
+<div class="wire-source">Bloomberg &middot; Dec 5</div>
+</div>
+</div>
+</div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2026 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+<!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+
+<p class="digest-hook">Nvidia&rsquo;s own SEC filing, not a senator, delivered one of the harshest lines of the week: the company says its senior management &ldquo;failed to set an appropriate tone at the top,&rdquo; and that investors should no longer rely on its earlier conclusion that its financial controls were sound. Elsewhere the numbers are getting complicated too. OpenAI&rsquo;s annualized revenue is reportedly stuck near $50 billion, its CFO&rsquo;s viral $3 billion ad figure came from a single day, and Anthropic has joined the small club of labs that publish their pretraining curves. The common thread is how much weight a single number can carry, and who gets to check it.</p>
+
+<h3 class="digest-section-head">Today&rsquo;s Headlines</h3>
+
+<p><em>A note on sources: The New York Times and Bloomberg blocked automated access when this issue was built, so those items are covered from their headlines alone, and nothing beyond what a headline says is claimed. The Google News items link to OpenAI help-center and community pages that could not be opened, so they are also headline-only. TechCrunch, Fortune, Latent Space, and echo.ls were read in full.</em></p>
+
+<h4 class="digest-theme">Nvidia&rsquo;s Paper Trail</h4>
+<ul class="digest-bullets">
+<li><strong>A late filing that says the quiet part.</strong> TechCrunch reports that Nvidia officially missed the deadline for its 10-Q on Friday, with CFO Colette Kress filing a notification of late filing. The notice says the company is still investigating Huang over his relationship with a former Megaspeed executive, including &ldquo;whether such relationship resulted in any violation of U.S. law or its policies,&rdquo; and is also looking into possible export control violations. It discloses &ldquo;material weaknesses&rdquo; in internal control over financial reporting, meaning flaws serious enough that a major accounting error might not be caught in time.</li>
+<li><strong>What the weaknesses are.</strong> According to TechCrunch, the filing says senior management did not report relationships as company policy requires, and that reports to the internal &ldquo;Speak Up Hotline&rdquo; involving the former executive were not escalated to the appropriate people. Nvidia also says it is re-evaluating certain shipments of controlled products in Taiwan for compliance with U.S. rules, and re-reviewing its own disclosures after the recent congressional hearings. The company says the weaknesses did not cause errors in previously published financial statements.</li>
+<li><strong>A second executive enters the probe.</strong> Fortune says Nvidia is investigating its former executive vice president of worldwide field operations, Ajay &ldquo;Jay&rdquo; Puri, over an unreported relationship with a former Super Micro Computer sales leader. Fortune reports that Puri is married to Ying Cenly Chen, CEO of ChronoScale, a data center developer that relies heavily on Nvidia chips. TechCrunch adds that Puri resigned in July, per Nvidia. The quarter in question ended Oct. 25, and Fortune says the filing also tells investors they can no longer rely on the conclusion of its auditor, PricewaterhouseCoopers, on those controls.</li>
+<li><strong>The coverage pile-up.</strong> The New York Times ran headlines on Nvidia&rsquo;s future being &ldquo;one of unrelenting scrutiny,&rdquo; on the CEO saying he met with Alice Huang after Trump&rsquo;s May visit to China, and on &ldquo;sympathy and indignation&rdquo; in China after Huang&rsquo;s grilling in Congress. Bloomberg ran &ldquo;Key Takeaways From Jensen Huang&rsquo;s 11-Hour Hearing Transcript&rdquo; and a piece on how Nvidia&rsquo;s brutal week shows the challenge of containing the crisis. Another Bloomberg headline has Huang saying Nvidia evaluates 50 to 100 investments per year. The Times also has a headline saying the U.S.-China A.I. race leaves the rest of the world nervous.</li>
+</ul>
+
+<h4 class="digest-theme">Revenue and Measurement</h4>
+<ul class="digest-bullets">
+<li><strong>OpenAI&rsquo;s flat quarter.</strong> TechCrunch, citing the Wall Street Journal, says OpenAI reached about $50 billion in annualized revenue by the end of November, largely unchanged from two months earlier, which means growth fell short of projections for the quarter. OpenAI introduced new versions of its flagship models on November 17, so the lack of a bump could suggest they have not taken off as quickly as hoped. OpenAI has not responded to TechCrunch&rsquo;s request for comment.</li>
+<li><strong>The billing mistake and the one-day ad number.</strong> TechCrunch says OpenAI&rsquo;s Tibo Sottiaux acknowledged a billing mistake at the launch of GPT-6.2 that incorrectly discounted usage of GPT-6.2 Astra and Sol, and told subscribers they would now reach limits 40 percent faster on Astra and 25 percent faster on Sol. That could push heavy users to buy credits or upgrade. Separately, CFO Sarah Friar said at the Axios AI+ Summit that Cyber Monday annualized to a $3 billion ad run rate, up from $2 billion in under a month, and cautioned that it was a single day. A clip of the remark went viral.</li>
+<li><strong>Anthropic shows its curve.</strong> Latent Space reports that Jared Kaplan published Anthropic&rsquo;s pretraining-loss curve from Claude 1 through three unreleased internal models, following OpenAI and MAI. Because Anthropic used its own codebase rather than OpenAI&rsquo;s test set, the curves cannot be put on one scale, though they are &ldquo;close enough.&rdquo; Anthropic itself warns against fixating on loss: Sonnet 3.5, 3.6, and 3.7 had nearly identical pretraining loss, but their scores on Anthropic&rsquo;s version of the Epoch Capabilities Index went 130, 133, 140, because post-training improved while the base model stayed put.</li>
+<li><strong>Why FLOPs are a poor yardstick.</strong> Latent Space also relays Anthropic&rsquo;s point that governing training by FLOP count would have been ineffective, since most 2026 Claude models fall under the SB 53 threshold that was previously proposed.</li>
+</ul>
+
+<h4 class="digest-theme">Agents and the Rest</h4>
+<ul class="digest-bullets">
+<li><strong>A dot goes off on its own.</strong> The author of echo.ls says he had mostly ignored the OpenAI &ldquo;dot&rdquo; he set up to watch for updates on problems he follows, until it messaged him at 4:00pm on Dec. 4 with a 633-word constant-weight code A(32,12,15), three words above the 630 in Brouwer&rsquo;s table. It had started from a 630-word code that Drake Stapleton published by email on Dec. 2, found a swap that reached 633 in about 12 seconds, and used only ordinary CPU compute in its hosted runtime. The author reconstructed the code and verified it independently, calls the improvement low-hanging fruit, and notes it is a lower bound, not a proof of optimality. What surprised him was the initiative, though he admits a persistent chat makes it hard to rule out that months-old prompts played a part.</li>
+<li><strong>OpenAI&rsquo;s product pages.</strong> The Wire carries headlines from OpenAI&rsquo;s help and community sites, including &ldquo;ChatGPT on iPhone and Android: real phone actions from the lock screen,&rdquo; &ldquo;Codex for Developers: Advanced Agent Setup,&rdquo; and an &ldquo;Open Letter to OpenAI&rdquo; about product regressions and a lack of official communication. These are headlines only.</li>
+</ul>
+
+<h3 class="digest-section-head">The Throughline</h3>
+
+<p>Every story today turns on a number and a question about who vouches for it. Nvidia&rsquo;s filing is the cleanest case. The company is telling the public that its own management did not report relationships the way policy requires, that hotline reports were not escalated, and that the earlier all-clear on its controls should not be relied on. That is a very different thing from a senator calling a CEO not credible. It is the company writing down, for investors, that the usual safeguards did not work, and it did so in a document with legal weight.</p>
+
+<p>OpenAI&rsquo;s numbers show the other side of the same problem. A $50 billion annualized run rate that did not move in two months is one reading. A $3 billion ad run rate that Friar herself described as a single day on the biggest shopping day of the year is another, and she said so before the clip went viral. Neither figure is false, but each one is easy to read as more than it is, and TechCrunch&rsquo;s point that the public cannot judge OpenAI&rsquo;s financial health until it files to go public is the sober summary.</p>
+
+<p>Anthropic&rsquo;s loss curve belongs in the same group, and it is the most self-aware of the three. A headline metric for model progress is only useful if the lab explains what it leaves out, and Kaplan&rsquo;s own example, three Sonnet models with the same loss and rising task scores, undercuts the metric he is publishing. The dot story closes the loop: the claim was a number again, a 633 against a 630, and the difference is that the human rebuilt it and checked every word himself. Verification by someone other than the author was the one thing present in that story and missing from the Nvidia one.</p>
+
+<div class="digest-bigger-picture">
+<h4 class="digest-theme" style="margin-top:0;">The Bigger Picture</h4>
+<p>Step back and AI is moving from an era of claims to an era of filings. The big companies are heading toward public markets, index membership, and regulators, and every one of those puts a number in a document with legal consequences. Nvidia is learning what that costs when internal controls fail, and OpenAI is discovering that a revenue figure needs to survive a CFO&rsquo;s interview and a news cycle. The labs that publish their curves are, in a quieter way, accepting the same discipline.</p>
+<p>My read is that disclosure, not capability, is about to become the main competitive and regulatory terrain. Anthropic&rsquo;s remark that FLOP-based thresholds would have missed most of its 2026 models suggests the rules written around compute are already out of date, and the next set will likely be built around reporting and audit. That is a judgment from one filing, one revenue story, and one blog post, not a finding, but all three point the same way.</p>
+</div>
+
+<h3 class="digest-section-head">What to Watch</h3>
+<ul class="digest-bullets">
+<li><strong>The delayed 10-Q and the Taiwan review.</strong> TechCrunch says Nvidia is re-evaluating shipments of controlled products in Taiwan. When the filing does arrive, watch what it says about export control violations and whether the control weaknesses are remediated.</li>
+<li><strong>OpenAI&rsquo;s next quarter.</strong> The faster limits on GPT-6.2 Astra and Sol could lift revenue, as TechCrunch notes. If the run rate is still near $50 billion at the next update, the billing mistake will not be a sufficient explanation.</li>
+<li><strong>Who publishes next.</strong> Latent Space said the success of the pretraining-curve metric hinged on whether Anthropic would join OpenAI and MAI. Watch whether other labs follow, and whether anyone agrees on a common test set so the curves can finally be compared.</li>
+</ul>
+
+
+      </div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+
+</body>
+</html>
