@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-05"
+        lastUpdated: "2026-12-06"
     },
     issues: [
+        {
+            date: "2026-12-06",
+            issueNumber: 33,
+            title: "Attackers are using two PingIDM bugs, and a bad dependency can hijack pnpm 12",
+            summary: "CISA lists two exploited PingIDM bugs with a December 7 deadline. Upgrade pnpm to 12.10.0 and undici, and update WooCommerce Multilingual, Quiz And Survey Master, Essential Widgets, Events Manager and Adminer.",
+            url: "https://fittoprompt.com/security/issues/2026-12-06.html",
+            pressure: "elevated",
+            itemCount: 16
+        },
         {
             date: "2026-12-05",
             issueNumber: 32,
