@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-05",
-        lastPuzzleType: "crossword",
-        puzzleHistory: ["cryptogram", "scramble", "acronym", "crossword"]
+        lastUpdated: "2026-12-06",
+        lastPuzzleType: "wordsearch",
+        puzzleHistory: ["cryptogram", "scramble", "acronym", "crossword", "wordsearch"]
     },
     issues: [
+        {
+            date: "2026-12-06",
+            volume: 1,
+            issueNumber: 166,
+            title: "The Bitter Lesson for Agent Memory",
+            description: "Daily AI news roundup - December 6, 2026. Hatchery argues agents should search their own logs for memory, Latent Space picks the year\u2019s top papers, an OpenAI sign-in delay, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-06.html",
+            storyCount: 6,
+            puzzleType: "wordsearch"
+        },
         {
             date: "2026-12-05",
             volume: 1,
