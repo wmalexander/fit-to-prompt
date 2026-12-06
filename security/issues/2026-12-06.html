@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attackers are using two PingIDM bugs, and a bad dependency can hijack pnpm 12 | Fit to Patch No. 33, December 6, 2026</title>
+  <meta name="description" content="Apply Ping Identity fixes for the exploited PingIDM bugs, upgrade pnpm to 12.10.0 and undici, and update four WordPress plugins and Adminer.">
+  <meta property="og:title" content="Fit to Patch No. 33: Attackers are using two PingIDM bugs, and a bad dependency can hijack pnpm 12">
+  <meta property="og:description" content="Apply Ping Identity fixes for the exploited PingIDM bugs, upgrade pnpm to 12.10.0 and undici, and update four WordPress plugins and Adminer.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-06.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Sunday, December 6, 2026</span>
+        <span>No. 33</span>
+        <span class="pressure elevated">Patch pressure: Elevated</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>CISA says attackers are using two PingIDM bugs, with a federal fix deadline of December 7.</li>
+            <li>pnpm 12 before 12.10.0 can be tricked by a bad dependency into overwriting your git hooks.</li>
+            <li>Four WordPress plugins and Adminer need updates, and six undici bugs can crash Node.js apps that talk to a hostile server.</li>
+            <li>The FBI warns attackers are using AI tools to run intrusions, and a LiteLLM bug can leak proxy API keys.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.3 v4.0</span><span class="tag mono">CVE-2026-80325</span><span class="tag mono">CVE-2026-80326</span><span class="tag ">Identity</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325">CISA says attackers are using two bugs in PingIDM, Ping Identity's user management server</a></h3>
+              <p>CISA added both bugs on December 4. They let a logged-in user run scripts on the IDM server by abusing the policy validation feature, which can hand that user control of the application. The federal deadline to fix or stop using the product is December 7. The records do not list affected versions, so check the vendor notice for yours. Skip this one only if your team does not run PingIDM.</p>
+              <p class="do"><strong>Do</strong>Follow Ping Identity's mitigation guidance for your version today, review which accounts can reach policy validation, and look for scripts or accounts you do not recognize.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325">CISA KEV entry via NVD CVE-2026-80325</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80326">NVD CVE-2026-80326</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 10.0 v4.0</span><span class="tag mono">CVE-2026-145650</span><span class="tag med">npm</span></div>
+              <h3><a href="https://github.com/pnpm/pnpm/security/advisories/GHSA-jg5c-8mvg-5wph">A bad dependency can overwrite files outside the store in pnpm 12</a></h3>
+              <p>In pnpm 12.0.0 up to 12.9.x, when the <code>enable-global-virtual-store</code> setting is on, a malicious package can use a crafted version string to write outside the store during an install. The advisory says attackers can overwrite files such as git hooks to run code. The score comes from the CVE record, and installs from untrusted dependencies are the exposure.</p>
+              <p class="do"><strong>Do</strong>Upgrade pnpm to 12.10.0. If you cannot yet, turn off <code>enable-global-virtual-store</code>.</p>
+              <div class="sources">Sources: <a href="https://github.com/pnpm/pnpm/security/advisories/GHSA-jg5c-8mvg-5wph">pnpm advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145650">NVD CVE-2026-145650</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.4 v3.1</span><span class="tag mono">CVE-2026-141060</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141060">WooCommerce Multilingual has a code injection bug fixed in 5.9.2</a></h3>
+              <p>The record lists a code injection flaw in WooCommerce Multilingual &amp; Multicurrency before 5.9.2. It gives no more detail, and we saw no report of attacks. The plugin is common on shops with several languages, and code injection on a store is a serious category.</p>
+              <p class="do"><strong>Do</strong>Update WooCommerce Multilingual &amp; Multicurrency to 5.9.2 or later.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141060">NVD CVE-2026-141060</a></div>
+            </article>
+          </div>
+            -->
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.8 v3.1</span><span class="tag mono">CVE-2026-142685</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142685">Essential Widgets lets an outsider make themselves an administrator</a></h3>
+              <p>Versions up to 3.2.1 run a function name supplied in a shortcode setting without checking it, which the record says leads to administrator account takeover. Version 3.2.2 is now in the plugin directory.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142685">NVD CVE-2026-142685</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.8 v3.1</span><span class="tag mono">CVE-2026-141056</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141056">Quiz And Survey Master before 11.3.3 can be fed booby-trapped data</a></h3>
+              <p>The record lists an object injection (untrusted data turned back into PHP objects) in versions before 11.3.3. Whether it leads to code execution depends on what other code is on the site. Update to 11.3.3.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141056">NVD CVE-2026-141056</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 7.5 v3.1</span><span class="tag mono">CVE-2026-118203</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118203">Events Manager can leak user details, including two-factor secrets, with one request</a></h3>
+              <p>In versions up to 7.4.10, a crafted <code>format</code> value lets a visitor read the event owner's name, email, phone and other user fields, which the record says can include TOTP secrets and API keys stored by other plugins. Update to the latest release (7.9 in the plugin directory today) and treat stored secrets as exposed if the site was public.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118203">NVD CVE-2026-118203</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 7.6 v4.0</span><span class="tag mono">CVE-2026-145605</span><span class="tag ">PHP</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145605">Adminer before 6.3.1 can be used to write a PHP file into the web root</a></h3>
+              <p>A logged-in user can point Adminer at a SQLite file path ending in <code>.php</code>, then write PHP code into it and run commands as the web server. Update to 6.3.1, and take stray Adminer copies off public servers.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145605">NVD CVE-2026-145605</a></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag med">Node.js</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js security releases are still set for Wednesday, December 9</a></h3>
+              <p>The 26.x, 24.x and 22.x lines get fixes on or shortly after that day. Nothing new for Apache httpd, Tomcat or Struts today.</p>
+              <div class="sources">Sources: <a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js announcement</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag med">Next.js</span></div>
+              <h3><a href="https://nextjs.org/blog">Next.js security release is still planned for December 15</a></h3>
+              <p>Nothing new landed today, so keep a slot open to upgrade right after the release.</p>
+              <div class="sources">Sources: <a href="https://nextjs.org/blog">Next.js blog</a></div>
+            </div>
+            <article class="card wide">
+              <div class="tags"><span class="tag high">CVSS 7.5 v3.1</span><span class="tag mono">CVE-2026-137980</span><span class="tag mono">CVE-2026-137987</span><span class="tag mono">CVE-2026-139829</span><span class="tag mono">CVE-2026-139849</span><span class="tag mono">CVE-2026-141996</span><span class="tag mono">CVE-2026-133890</span><span class="tag med">npm</span></div>
+              <h3><a href="https://github.com/nodejs/undici/security/advisories/GHSA-8gc2-q8ww-ghwg">Six undici bugs let a hostile web server crash your Node.js app or spoof a redirect</a></h3>
+              <p>undici is the HTTP client behind Node's built-in <code>fetch</code> and many libraries. Four of the six are denial of service from a malicious server (a flood of tiny cache chunks, an HTTP/2 reconnect loop, and a crash when an HTTP/2 session is torn down mid-upload). The other two weaken certificate checks: <code>EnvHttpProxyAgent</code> can drop your TLS settings, and following a redirect can validate the wrong host name. Another lets a redirect poison the cache. Each needs a certain setup, so the plain <code>fetch</code> path is not hit by all of them. The scores were set by the maintainers (7.4 to 7.5).</p>
+              <p class="do"><strong>Do</strong>Update undici to 6.29.2, 7.30.4 or 8.14.1, whichever line you are on, then run <code>npm ls undici</code> to find copies inside other packages.</p>
+              <div class="sources">Sources: <a href="https://github.com/nodejs/undici/security/advisories/GHSA-8gc2-q8ww-ghwg">undici advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137980">NVD CVE-2026-137980</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137987">NVD CVE-2026-137987</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139829">NVD CVE-2026-139829</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139849">NVD CVE-2026-139849</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141996">NVD CVE-2026-141996</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133890">NVD CVE-2026-133890</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag high">Malicious repos</span><span class="tag med">MCP</span></div>
+              <h3><a href="https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure">Fake MCP servers on GitHub are still stealing from developers, eight days after the report</a></h3>
+              <p>StepSecurity counted 910 GitHub repositories still carrying the MIOU loader on December 4, many of them forks of repos GitHub had already removed. When a coding agent starts one of these fake servers, it downloads a Windows password stealer and a tool that swaps copied crypto addresses. The counts are StepSecurity's own measurements.</p>
+              <p class="do"><strong>Do</strong>Only install MCP servers from authors you can verify, check the repo for forks of removed projects, and review which servers your coding agents run.</p>
+              <div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure">StepSecurity</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.1 v4.0</span><span class="tag mono">CVE-2026-145755</span><span class="tag ">SAML</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145755">The OpenSAML library used by Shibboleth can accept forged login assertions</a></h3>
+              <p>OpenSAML C++ before 3.3.2 lets an outsider submit forged SAML assertions to the service provider. The Windows build of the Shibboleth Service Provider is fixed in 3.6.1. This matters for single sign-on in front of web apps.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145755">NVD CVE-2026-145755</a></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">FBI and CISA</span><span class="tag med">AI attacks</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html">The FBI says attackers are using AI attack tools that run whole break-ins on their own</a></h3>
+              <p>Since at least October, groups have been using tools such as ARTEX, PentAGI and HexStrike to plan and run intrusions against government, police and critical infrastructure. People still choose the targets. CISA says the tools change speed, not technique, so the same unpatched, internet-facing bugs get hit faster. No victim count was published.</p>
+              <p class="do"><strong>Do</strong>Shrink what faces the internet, patch internet-facing bugs first, and rate-limit high-value APIs. Swap long-lived machine credentials for short-lived tokens.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html">The Hacker News</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 10.0 v4.0</span><span class="tag mono">CVE-2026-145672</span><span class="tag ">LiteLLM</span></div>
+              <h3><a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8">LiteLLM Enterprise proxies can be tricked into sending out their own API keys</a></h3>
+              <p>On Enterprise-licensed proxies, an unauthenticated request can make the proxy read a local file and send it to an attacker, including the environment that holds the master key and provider keys. Fixed in 1.103.10, 1.104.8, 1.105.6 and 1.106.5. Rotate the keys if the proxy was reachable.</p>
+              <div class="sources">Sources: <a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8">LiteLLM advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145672">NVD CVE-2026-145672</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.3 v4.0</span><span class="tag mono">CVE-2026-145653</span><span class="tag mono">CVE-2026-145654</span><span class="tag ">Obot</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145653">Obot lets signed-in users reach other people's MCP servers and tokens</a></h3>
+              <p>In Obot before 0.28.2, one flaw lets an attacker send their own sign-in link to a victim and get the victim's upstream token stored under the attacker. A second lets users skip access checks by renaming themselves to anonymous. Update to 0.28.2.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145653">NVD CVE-2026-145653</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145654">NVD CVE-2026-145654</a></div>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag med">Worth reading</span><span class="tag ">Cryptography</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html">OpenAI and Anthropic say their AI models found weaknesses in internet cryptography</a></h3>
+              <p>The companies say the flaws are in the math itself, pose no immediate threat, and that NIST's post-quantum standards are untouched. Method details are withheld. Chrome and Mozilla advise turning on hybrid key agreement (X25519MLKEM768) on servers.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html">The Hacker News</a></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>If you run PingIDM, apply Ping Identity's mitigations today and review who can reach policy validation.</li>
+            <li>Update pnpm to 12.10.0, and undici to 6.29.2, 7.30.4 or 8.14.1 (check with <code>npm ls undici</code>).</li>
+            <li>Update WooCommerce Multilingual to 5.9.2, Quiz And Survey Master to 11.3.3, Essential Widgets to 3.2.2 and Events Manager to the latest release.</li>
+            <li>Update Adminer to 6.3.1 or remove it from public servers.</li>
+            <li>Update LiteLLM Enterprise proxies and rotate their keys if they were exposed; update Obot to 0.28.2.</li>
+            <li>Block out December 9 (Node.js) and December 15 (Next.js) for updates.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325">CVE-2026-80325</a> <span class="kev-yes">KEV 12-04</span> <span class="meta">Ping Identity PingIDM policy validation · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80326">CVE-2026-80326</a> <span class="kev-yes">KEV 12-04</span> <span class="meta">Ping Identity PingIDM permissions · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145650">CVE-2026-145650</a> <span class="meta">pnpm 12.0.0 to before 12.10.0 · 10.0 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145672">CVE-2026-145672</a> <span class="meta">LiteLLM Enterprise proxy, fixed 1.103.10 and later · 10.0 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141060">CVE-2026-141060</a> <span class="meta">WooCommerce Multilingual before 5.9.2 · 9.4 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142685">CVE-2026-142685</a> <span class="meta">Essential Widgets up to 3.2.1 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141056">CVE-2026-141056</a> <span class="meta">Quiz And Survey Master before 11.3.3 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145653">CVE-2026-145653</a> <span class="meta">Obot before 0.28.2 · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145654">CVE-2026-145654</a> <span class="meta">Obot before 0.28.2 · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145755">CVE-2026-145755</a> <span class="meta">OpenSAML C++ before 3.3.2 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145605">CVE-2026-145605</a> <span class="meta">Adminer before 6.3.1 · 7.6 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118203">CVE-2026-118203</a> <span class="meta">Events Manager up to 7.4.10 · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137980">CVE-2026-137980</a> <span class="meta">undici cache memory use · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137987">CVE-2026-137987</a> <span class="meta">undici HTTP/2 reconnect loop · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139829">CVE-2026-139829</a> <span class="meta">undici HTTP/2 crash · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139849">CVE-2026-139849</a> <span class="meta">undici EnvHttpProxyAgent TLS options · 7.4 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141996">CVE-2026-141996</a> <span class="meta">undici redirect servername · 7.4 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133890">CVE-2026-133890</a> <span class="meta">undici redirect cache · 7.4 v3.1</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 6, 2026 04:36 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
