@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - December 7, 2026</title>
+  <meta name="description" content="Daily AI news roundup - December 7, 2026. Harvard finds just 2.9% of Americans pay for AI, YouTube demonetizes AI music, Apple weighs an App Store for AI agents, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 167">
+  <meta property="og:description" content="Daily AI news roundup - December 7, 2026. Harvard finds just 2.9% of Americans pay for AI, YouTube demonetizes AI music, Apple weighs an App Store for AI agents, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Monday, December 7, 2026</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 167</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">AI &middot; Business &middot; Research</div>
+<a href="https://fortune.com/2026/12/06/ai-subscription-retention-harvard-study/" class="story-link">
+<h2 class="headline-lead mb-3">Harvard Finds Just 2.9% of Americans Pay for AI, and the Biggest Providers Keep Fewer Than Half Their Subscribers a Year</h2>
+</a>
+<p class="byline mb-3">Fortune &middot; Dec 6</p>
+<div class="newspaper-body">
+<p>A Harvard Business School working paper analyzed card data covering 174 million consumers and found that about 2.9% of U.S. consumers paid for a major generative AI service as of April 2026. Annual retention at OpenAI, Anthropic, Google and xAI ranged from only 20% to 45%, and consumers increasingly treat the chatbots as close substitutes. The paper has not been peer reviewed.</p>
+</div>
+</div>
+<div>
+<div class="kicker">AI &middot; Media &middot; Music</div>
+<a href="https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK467_AI_Music.webp?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">YouTube Is Demonetizing AI Music</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 6</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Fully AI-generated tracks will be excluded from subscription payouts, and a new likeness detection tool will let opted-in artists flag imitations of their singing voices.</p>
+</div>
+</div>
+</section>
+
+    <hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-wide" data-k="s4">
+<div class="kicker">AI &middot; Developer Tools &middot; Video</div>
+<a href="https://simonwillison.net/2026/Dec/6/datasette-apps/" class="story-link">
+<h3 class="headline-standard mb-2">Datasette Apps: Build Custom HTML+JS Apps Against Your Data in Datasette</h3>
+</a>
+<p class="byline mb-2">Simon Willison &middot; Dec 6</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Datasette Apps are HTML and JavaScript applications that run in a sandbox inside Datasette, with controlled access to query the attached databases. In a video demo for Day 6 of the Datasette Advent series, Willison builds a custom dashboard over iNaturalist pelican sightings.</p>
+</div>
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2026-12-07-cartoon.png" alt="Two coworkers holding coffee mugs stand at an empty cubicle where a laptop writes a report on its own, a Back in 30 note is stuck to the screen, and the chair is pushed out" class="w-full object-contain mb-2" style="max-height:380px;">
+<p class="byline mt-1">&ldquo;He&rsquo;s never been more productive. You can find him at spin class.&rdquo;</p>
+</div>
+<div class="story-item" data-k="s2">
+<div class="kicker">AI &middot; Work</div>
+<a href="https://fortune.com/article/workers-using-ai-to-sneak-out-of-work-research-shows-getting-back-30-minutes-a-day" class="story-link">
+<img src="https://fortune.com/img-assets/wp-content/uploads/2026/12/GettyImages-2280893586-e1796383853400.jpg?resize=1200,600" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Workers Are Using AI to Get Away From Their Desks, Clawing Back 30 Minutes a Day</h3>
+</a>
+<p class="byline mb-2">Fortune &middot; Dec 6</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A Zoom and Morning Consult survey finds 76% of AI-using knowledge workers save at least 30 minutes a day, and most say they spend the time on a real break.</p>
+</div>
+<div class="story-item" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">Cryptogram</div>
+<div class="cg26-wrap">
+<style>
+.cg26-wrap{max-width:300px;font-family:'Inter',-apple-system,sans-serif;color:#1a1a1a}
+.cg26-hint{font-size:0.72rem;color:#374151;margin-bottom:0.6rem}
+.cg-word{display:inline-block;white-space:nowrap;margin:0 0.6rem 0.5rem 0}
+.cg-cell{display:inline-block;width:20px;text-align:center;margin-right:2px}
+.cg-in{width:20px;height:24px;text-align:center;font-size:0.85rem;font-weight:600;border:none;border-bottom:2px solid #1a1a1a;background:transparent;padding:0;text-transform:uppercase;outline:none;font-family:inherit;color:#1a1a1a;border-radius:0}
+.cg-in.pre{color:#8B0000}
+.cg-in:focus{background:#f2ede2}
+.cg-in.bad{background:#fde8e8}
+.cg-l{display:block;font-size:0.6rem;color:#9ca3af;line-height:1.2}
+.cg26-btn{background:#1a1a1a;color:#f8f8f8;padding:0.4rem 1rem;font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;border:none;cursor:pointer;margin-top:0.4rem}
+.cg26-btn:hover{background:#8B0000}
+.cg26-msg{font-size:0.75rem;color:#374151;margin-top:0.4rem;min-height:1em;font-weight:600}
+</style>
+<p class="cg26-hint">Each letter stands for another letter. Fill in the quote. Three letters are given. A thought on AI and the workday.</p>
+<div id="cg26"><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="G" data-a="T" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">G</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="R" data-a="H" value="H" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">R</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="H" data-a="E" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">H</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="K" data-a="B" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">K</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="H" data-a="E" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">H</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="E" data-a="S" value="S" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">E</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="G" data-a="T" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">G</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="C" data-a="A" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">C</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="E" data-a="S" value="S" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">E</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="E" data-a="S" value="S" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">E</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="U" data-a="I" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">U</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="E" data-a="S" value="S" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">E</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="G" data-a="T" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">G</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="C" data-a="A" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">C</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="L" data-a="N" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">L</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="G" data-a="T" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">G</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="Y" data-a="G" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">Y</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="U" data-a="I" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">U</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="B" data-a="V" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">B</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="H" data-a="E" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">H</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="E" data-a="S" value="S" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">E</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="A" data-a="Y" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">A</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="N" data-a="O" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">N</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="T" data-a="U" value="U" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">T</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="K" data-a="B" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">K</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="C" data-a="A" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">C</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="O" data-a="C" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">O</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="S" data-a="K" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">S</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="A" data-a="Y" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">A</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="N" data-a="O" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">N</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="T" data-a="U" value="U" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">T</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="V" data-a="R" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">V</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="I" data-a="L" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">I</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="T" data-a="U" value="U" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">T</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="L" data-a="N" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">L</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="O" data-a="C" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">O</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="R" data-a="H" value="H" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">R</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="R" data-a="H" value="H" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">R</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="N" data-a="O" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">N</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="T" data-a="U" value="U" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">T</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="V" data-a="R" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">V</span></span></span></div>
+<button class="cg26-btn" id="cg26-check" type="button">Check</button>
+<div class="cg26-msg" id="cg26-msg" aria-live="polite"></div>
+<script>
+(function(){
+var ins=[].slice.call(document.querySelectorAll("#cg26 .cg-in")),msg=document.getElementById("cg26-msg");
+ins.forEach(function(el){el.addEventListener("input",function(){
+  var v=el.value.toUpperCase().replace(/[^A-Z]/g,"").slice(-1);
+  ins.forEach(function(o){if(o.dataset.c===el.dataset.c&&!o.readOnly){o.value=v;o.classList.remove("bad");}});
+  if(v){var i=ins.indexOf(el);for(var j=i+1;j<ins.length;j++){if(!ins[j].readOnly&&!ins[j].value){ins[j].focus();break;}}}
+});});
+document.getElementById("cg26-check").addEventListener("click",function(){
+  var bad=0,empty=0;
+  ins.forEach(function(o){o.classList.remove("bad");if(!o.value){empty++;}else if(o.value!==o.dataset.a){bad++;o.classList.add("bad");}});
+  msg.textContent=(bad===0&&empty===0)?"Solved. Nice work.":(bad>0?bad+" letters are off.":empty+" blanks left.");
+});
+})();
+</script>
+</div>
+</div>
+<div class="story-item" data-k="s1">
+<div class="kicker">AI &middot; Apple &middot; Agents</div>
+<a href="https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/Siri-AI-Being-invoked-3.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.727837220746%2C100%2C78.544325558509&amp;w=1200" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Apple Could Build an App Store for AI Agents</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 6</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Bloomberg&rsquo;s Mark Gurman says Apple may bundle apps with their own AI agents that Siri can hook into, an approach he calls a &ldquo;legacy approach to software.&rdquo;</p>
+</div>
+<div class="story-item" data-k="s3">
+<div class="kicker">AI &middot; Design &middot; Developer Tools</div>
+<a href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/" class="story-link">
+<h3 class="headline-standard mb-2">LLM UI Smells &amp; How to Avoid Them</h3>
+</a>
+<p class="byline mb-2">Simon Willison &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Taylor Finley&rsquo;s Gist catalogs the tells of LLM-designed interfaces, from &ldquo;fingernail&rdquo; cards to performative marketing copy, and is built to paste into an agent as an audit pass.</p>
+</div>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2026 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+<!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+
+<p class="digest-hook">Of the 174 million consumers in a new Harvard Business School dataset, about 2.9% paid for a major AI service as of April, and annual retention at OpenAI, Anthropic, Google and xAI ran between just 20% and 45%. For comparison, the median B2B software company kept 91% of its revenue in 2025. Every other story today, from YouTube&rsquo;s payout rules to Apple&rsquo;s agent plans, is a different answer to the same question: what makes anyone keep paying for something a machine can produce?</p>
+
+<h3 class="digest-section-head">Today&rsquo;s Headlines</h3>
+
+<p><em>A note on sources: all six stories were read directly. The Fortune workplace story is a version of a piece first published on March 25, 2026, which Fortune republished this weekend. The Harvard paper is a working paper and has not been peer reviewed.</em></p>
+
+<h4 class="digest-theme">Money and Loyalty</h4>
+<ul class="digest-bullets">
+<li><strong>The paper behind the lead.</strong> &ldquo;Competition in Generative AI: Evidence from Consumer Demand,&rdquo; led by HBS professor Mark Egan, analyzed credit and debit card data covering 174 million consumers and 114 billion transactions. Paying for more than one service is common, but the habit has declined as leading models improved, and switching spikes around major model releases. The authors estimate that a 10% price increase cuts demand by 46%, and nearly all paying users stay on plans of $30 a month or less.</li>
+<li><strong>Compute is the number to watch.</strong> Fortune quotes InAI Capital&rsquo;s Yumei Dou saying Anthropic, which sells mostly to businesses on usage-based terms, turns each dollar of compute into $1.77 of revenue, while consumer-heavy OpenAI converts about $0.70. Anthropic&rsquo;s own IPO prospectus put its figure at $2.08 for the second quarter of 2026. Dou&rsquo;s warning: &ldquo;A $20 plan can lose money on a power user running agents.&rdquo;</li>
+<li><strong>Share data is noisy.</strong> StatCounter had ChatGPT&rsquo;s share of chatbot referral traffic at a record-low 76.85% in April, down from above 84% a year earlier, with Gemini at an all-time high of 9%. A later reading showed ChatGPT under 5% in November, but StatCounter told Neowin that reflects a change in how ChatGPT opens links, not a real drop in use.</li>
+<li><strong>YouTube draws a line on AI music.</strong> Fully AI-generated tracks will be excluded from subscription payouts, following Tidal and Deezer, which have taken steps to remove most fully AI-generated music from their royalty pools. Tidal first demonetized AI music and then banned it outright a few months later. YouTube is also extending its likeness detection, already in place for video, to singing voices, for artists who opt in. Universal Music Group&rsquo;s Michael Nash called the move &ldquo;a very meaningful step.&rdquo;</li>
+</ul>
+
+<h4 class="digest-theme">Products and Work</h4>
+<ul class="digest-bullets">
+<li><strong>Apple&rsquo;s agent App Store.</strong> According to Bloomberg&rsquo;s Mark Gurman, as relayed by The Verge, Apple may bundle an app with its own AI agent that Siri can hook into, rather than just adding a section for third-party extensions. That would update Apple for the AI age without abandoning the App Store model. Gurman is unconvinced it is enough, calling it a &ldquo;legacy approach to software&rdquo; and arguing the planned HomeView should be built around autonomous agents instead of a grid of apps and widgets.</li>
+<li><strong>The reclaimed lunch hour.</strong> A Zoom and Morning Consult survey of more than 1,000 knowledge workers found that 76% of those already using AI save at least 30 minutes a day and 43% save an hour or more. Of those, 80% would use the time for a genuine break and 70% say AI helps them step away from their screens. Across all respondents, three-quarters eat lunch at their desks and 60% shorten it to fit between meetings.</li>
+<li><strong>Whether bosses will let it stand.</strong> Zoom CMO Kimberly Storin says leaders can either fill the space with more activity or recognize that better work does not always come from more hours. IWG CEO Mark Dixon is blunter: a shorter workday is not coming &ldquo;any time soon,&rdquo; because companies under cost pressure have to &ldquo;get more out of people.&rdquo; Mark Cuban has predicted the opposite, that smart companies will cut the day by an hour at the same pay.</li>
+<li><strong>The tells of machine-made interfaces.</strong> Simon Willison highlights Taylor Finley&rsquo;s Gist of LLM UI smells, including context leakage such as adding &ldquo;All files processed locally in your browser&rdquo; to any file-input tool, &ldquo;fingernail&rdquo; cards with a colored curved top border, and marketing copy that reads like &ldquo;an insecure startup landing page.&rdquo; The Gist is meant to be pasted into an agent as an audit pass, and Willison says it caught something in his own project that he had not yet stamped out.</li>
+<li><strong>Datasette Apps.</strong> For Day 6 of the Datasette Advent series, Willison demonstrates HTML and JavaScript apps that live inside Datasette in a sandbox with controlled access to run queries against attached databases. His demo is a custom dashboard for iNaturalist pelican sightings.</li>
+</ul>
+
+<h3 class="digest-section-head">The Throughline</h3>
+
+<p>The word that keeps surfacing is <em>interchangeable</em>. The Harvard authors found that consumers increasingly see ChatGPT, Claude and Gemini as close substitutes, with more loyalty to AI itself than to any one provider. Finley&rsquo;s UI smells are the design version of the same thing: when many people ask similar models for an interface, they get the same fingernail cards and the same anxious marketing copy. The tells exist because the outputs converge. A product that is easy to swap and a design that is easy to spot are two faces of one problem.</p>
+
+<p>That is why the most interesting quotes in the Fortune piece are about attachment rather than quality. Numberline&rsquo;s Siamak Taghaddos expects the AI that keeps people paying to be the one built into something they already use daily, and Apple&rsquo;s reported plan is that logic applied to a platform: put the agent inside the app, and put the app inside the operating system. Gurman&rsquo;s complaint is that a bundled agent is still an app, and a grid of apps is still the old interface. Whether integration or autonomy wins, the stand-alone chatbot subscription looks like the weakest position of the three.</p>
+
+<p>YouTube&rsquo;s decision adds a different pressure. Payouts are a statement about what a platform thinks is worth paying for, and excluding fully AI-generated tracks from subscription revenue says that the cost of producing something is no longer a reasonable proxy for its value. The likeness tool says the same thing from the other side: a singing voice is an asset that needs defending. I would not read the Zoom survey as a contradiction. If AI returns half an hour a day, the value shows up as time rather than revenue, and nobody has yet worked out who captures it. Dixon thinks employers will, and the survey suggests workers are not waiting to find out.</p>
+
+<div class="digest-bigger-picture">
+<h4 class="digest-theme" style="margin-top:0;">The Bigger Picture</h4>
+<p>Zoom out and this looks like the point where AI moves from a capability story to a business-model story. For three years the question was what the models could do. The Harvard data asks a harder one: once every model can do roughly the same thing, who earns the right to a recurring payment? Amazon&rsquo;s own history, which Fortune uses as the contrast, is a reminder that investors tolerate losses when customers pile in and keep coming back. Repeat customers were 76% of Amazon&rsquo;s orders before it turned a profit. Today&rsquo;s consumer AI market has the piling in, and so far much less of the coming back.</p>
+<p>My read is that this pushes the industry toward two durable positions: usage-priced business customers, where the compute-to-revenue ratio already looks healthier, and embedded agents inside products people open anyway. Flat consumer subscriptions get squeezed between them. It also suggests the platform decisions in this issue, from Apple&rsquo;s agent plans to YouTube&rsquo;s payouts, are early attempts to decide where value will sit once the models stop being the scarce thing. The data is one working paper, so I would treat it as a strong signal rather than a settled fact.</p>
+</div>
+
+<h3 class="digest-section-head">What to Watch</h3>
+<ul class="digest-bullets">
+<li><strong>Peer review and replication of the Harvard paper.</strong> The 20% to 45% retention range is the headline number. If it survives scrutiny and different data sources, expect providers to respond with pricing and bundling changes rather than new features alone.</li>
+<li><strong>Revenue per compute dollar.</strong> Dou&rsquo;s metric, $1.77 for Anthropic against about $0.70 for OpenAI, is a single analyst&rsquo;s framing. Watch whether other providers publish comparable figures, and whether the ratio holds above one as agents raise usage per customer.</li>
+<li><strong>Apple&rsquo;s next move on Siri.</strong> Gurman&rsquo;s reporting is about direction, not a launch. Watch for whether third-party agents get their own distribution channel or just a new section of the App Store.</li>
+<li><strong>Who follows YouTube.</strong> Tidal and Deezer have already acted. Streaming services that have not yet set a position on fully AI-generated tracks now have a larger platform to compare against.</li>
+</ul>
+
+<h3 class="digest-section-head">Go Deeper</h3>
+<ul class="digest-bullets">
+<li><a href="https://fortune.com/2026/12/06/ai-subscription-retention-harvard-study/">Harvard finds just 2.9% of Americans pay for AI</a>: the full Fortune write-up, including the Amazon comparison, the streaming analogy, the price-sensitivity estimate and the compute-to-revenue figures.</li>
+<li><a href="https://fortune.com/article/workers-using-ai-to-sneak-out-of-work-research-shows-getting-back-30-minutes-a-day">Workers are using AI to get away from their desks</a>: the survey numbers on lunch breaks and saved time, plus the argument over whether employers will shorten the day.</li>
+<li><a href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/">LLM UI Smells &amp; How to Avoid Them</a>: a short post that links to the full Gist, which you can paste into an agent to audit your own interface.</li>
+</ul>
+
+
+      </div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+
+</body>
+</html>

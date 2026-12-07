@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-06",
-        lastPuzzleType: "wordsearch",
-        puzzleHistory: ["cryptogram", "scramble", "acronym", "crossword", "wordsearch"]
+        lastUpdated: "2026-12-07",
+        lastPuzzleType: "cryptogram",
+        puzzleHistory: ["cryptogram"]
     },
     issues: [
+        {
+            date: "2026-12-07",
+            volume: 1,
+            issueNumber: 167,
+            title: "Harvard Finds Just 2.9% of Americans Pay for AI",
+            description: "Daily AI news roundup - December 7, 2026. Harvard finds just 2.9% of Americans pay for AI, YouTube demonetizes AI music, Apple weighs an App Store for AI agents, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-07.html",
+            storyCount: 6,
+            puzzleType: "cryptogram"
+        },
         {
             date: "2026-12-06",
             volume: 1,
