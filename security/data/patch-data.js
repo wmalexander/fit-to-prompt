@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-06"
+        lastUpdated: "2026-12-07"
     },
     issues: [
+        {
+            date: "2026-12-07",
+            issueNumber: 34,
+            title: "A WordPress theme vendor's notices were poisoned, and Exchange has an unpatched zero-day",
+            summary: "Wordfence reports an active compromise at ExtendThemes, maker of Kubio. Apply Microsoft's Exchange mitigation, update ACF Frontend Admin, Product Feed Manager, SureMembers and WP Directory Kit, and rotate keys after the HashiCorp and Pipedream breaches.",
+            url: "https://fittoprompt.com/security/issues/2026-12-07.html",
+            pressure: "elevated",
+            itemCount: 14
+        },
         {
             date: "2026-12-06",
             issueNumber: 33,
