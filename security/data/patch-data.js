@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-07"
+        lastUpdated: "2026-12-08"
     },
     issues: [
+        {
+            date: "2026-12-08",
+            issueNumber: 35,
+            title: "CISA says an Exchange webmail bug is being exploited, and TeamViewer fixed a perfect-10 flaw",
+            summary: "Apply Microsoft's Exchange mitigation, update TeamViewer to 15.84.7, and upgrade tar, unzipper and express-restify-mongoose. Node.js ships security releases on December 9.",
+            url: "https://fittoprompt.com/security/issues/2026-12-08.html",
+            pressure: "high",
+            itemCount: 12
+        },
         {
             date: "2026-12-07",
             issueNumber: 34,

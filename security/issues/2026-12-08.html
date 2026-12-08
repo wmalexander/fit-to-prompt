@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CISA says an Exchange webmail bug is being exploited, and TeamViewer fixed a perfect-10 flaw | Fit to Patch No. 35, December 8, 2026</title>
+  <meta name="description" content="Apply Microsoft's Exchange mitigation, update TeamViewer to 15.84.7, and upgrade tar, unzipper and express-restify-mongoose. Node.js ships security releases on December 9.">
+  <meta property="og:title" content="Fit to Patch No. 35: CISA says an Exchange webmail bug is being exploited, and TeamViewer fixed a perfect-10 flaw">
+  <meta property="og:description" content="Apply Microsoft's Exchange mitigation, update TeamViewer to 15.84.7, and upgrade tar, unzipper and express-restify-mongoose. Node.js ships security releases on December 9.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-08.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Tuesday, December 8, 2026</span>
+        <span>No. 35</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>CISA says attackers are using an Exchange Outlook on the web bug, and Microsoft has a mitigation but no patch.</li>
+            <li>TeamViewer fixed a maximum severity remote code chain, so update to 15.84.7.</li>
+            <li>Node.js ships security releases tomorrow, and tar, unzipper and express-restify-mongoose have fixes ready.</li>
+            <li>HashiCorp confirmed its CI attack, and an AI agent was used to break into Apereo CAS servers.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.3 v3.1</span><span class="tag mono">CVE-2026-145693</span><span class="tag">Exchange Server</span></div>
+              <h3><a href="https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/">CISA says attackers are using the Exchange webmail bug, and there is still no patch</a></h3>
+              <p>CISA added this bug to its exploited list on December 7. An attacker sends an email, and when someone opens it in Outlook on the web, the attacker's script runs in that person's session and can read or send mail as them. It affects on-premises Exchange Server Subscription Edition plus Exchange 2016 and 2019, which are no longer supported and will stay vulnerable. Exchange Online is not affected. Microsoft says the mitigation is the same one it shipped for CVE-2026-42897 in May, and servers that still have it applied are already covered. The mitigation does not protect sessions in Internet Explorer or Edge in IE mode. Microsoft plans a real security update for Subscription Edition but has not given a date.</p>
+              <p class="do"><strong>Do</strong>On each Exchange server, confirm the mitigation is on, using the Exchange Emergency Mitigation Service on servers with the June 2026 or later patches, or the on-premises mitigation tool (EOMT) if not. CISA's deadline for federal agencies is December 10.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html">The Hacker News on the CISA listing</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693">NVD CVE-2026-145693</a></div>
+            </article>
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 10.0 v3.1</span><span class="tag mono">CVE-2026-125690</span><span class="tag">TeamViewer</span></div>
+              <h3><a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/">TeamViewer fixed a maximum severity remote code chain</a></h3>
+              <p>A chain of bugs in TeamViewer clients could let an attacker run code on a device over the network without logging in. TeamViewer says it has no sign of exploitation and is holding back technical details until people have updated. As a stopgap, it now makes devices running affected versions accept connections only from partners they have connected to before, so new connections will fail until the device is updated. That is a reminder to check any servers or developer machines that have TeamViewer installed.</p>
+              <p class="do"><strong>Do</strong>Update TeamViewer Full Client, Host, Quick Support and Portable to 15.84.7 on Windows, Linux and macOS. Windows 7 and 8 machines on version 15 should take 15.64.12.</p>
+              <div class="sources">Sources: <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/">TeamViewer bulletin TV-2026-1017</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125690">NVD CVE-2026-125690</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">02</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">Dec 9</span><span class="tag">Node.js</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js ships security releases tomorrow for versions 26, 24 and 22</a></h3>
+              <p>The Node.js project says it will release new versions of the 26.x, 24.x and 22.x lines on or shortly after Wednesday, December 9, to fix security bugs. The highest severity is rated high in each line. The project has not said what the bugs are. End-of-life versions are always affected when a security release lands.</p>
+              <p class="do"><strong>Do</strong>Plan to rebuild images and update runners as soon as the new versions are out, and move any app still on an end-of-life Node.js version.</p>
+              <div class="sources">Sources: <a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js pre-announcement</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 7.1 v4.0</span><span class="tag mono">CVE-2026-140118</span><span class="tag mono">CVE-2026-140119</span><span class="tag">npm tar</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-5qxq-cgm8-6j7r">A crafted tar file can crash a Node.js process that unpacks it</a></h3>
+              <p>Two bugs in the node-tar library let an archive with a deeply nested link target use up the heap and kill the process when it is extracted asynchronously. This applies to versions before 8.0.0 on non-Windows systems. Any service that unpacks uploaded archives is exposed.</p>
+              <p class="do"><strong>Do</strong>Upgrade tar to 8.0.0 and check what depends on it with npm ls tar.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-5qxq-cgm8-6j7r">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140118">NVD CVE-2026-140118</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140119">NVD CVE-2026-140119</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 8.1 v3.1</span><span class="tag mono">CVE-2026-59972</span><span class="tag">npm unzipper</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-2756-j7rr-9464">A crafted ZIP can write files outside the folder unzipper extracts to</a></h3>
+              <p>The unzipper library checks paths with a text prefix instead of a real folder boundary. A ZIP entry can escape into a sibling folder whose name starts the same way, and overwrite application files. It affects 0.12.3 and earlier.</p>
+              <p class="do"><strong>Do</strong>Upgrade unzipper to 0.12.4.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-2756-j7rr-9464">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59972">NVD CVE-2026-59972</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 7.5 v3.1</span><span class="tag mono">CVE-2026-85281</span><span class="tag">npm express-restify-mongoose</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-5r4m-2pw8-7gvw">express-restify-mongoose lets anyone send MongoDB operators in a URL query</a></h3>
+              <p>Versions before 9.0.13 pass MongoDB operators from query parameters straight through. Anyone who can reach an endpoint can inject operators such as $where to run JavaScript inside the database, which NVD says can exhaust its resources or let an attacker infer data. Apps that add their own authentication reduce the exposure.</p>
+              <p class="do"><strong>Do</strong>Upgrade express-restify-mongoose to 9.0.13.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-5r4m-2pw8-7gvw">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85281">NVD CVE-2026-85281</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Apache</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability">Nothing new from React, Next.js or Apache today</a></h3>
+              <p>The React and Next.js blogs and the npm advisory feed showed no new React or Next.js advisories in the last day, and no new Apache httpd or Tomcat item was found. The Apache httpd 2.4.71 fix from an earlier issue is still the one to apply if you have not yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">03</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">Active compromise</span><span class="tag">HashiCorp</span><span class="tag">GitHub Actions</span></div>
+              <h3><a href="https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline">HashiCorp confirms its CI was attacked, and the attacker changed tactics six times in 80 minutes</a></h3>
+              <p>This follows yesterday's item. On December 5, two HashiCorp bot accounts pushed secret-stealing GitHub Actions workflows to 12 repositories, including Vault, Consul, Packer and several Terraform providers. HashiCorp has now confirmed the incident in its bulletin HCSEC-2026-64, says it has found no evidence that published releases were tampered with, and has paused new releases while it investigates. StepSecurity rebuilt the timeline from public GitHub data and reports the attacker kept switching methods once GitHub began holding their runs.</p>
+              <p class="do"><strong>Do</strong>Stay on versions released before December 5, such as Vault 2.2.2, Consul 2.1.1 and terraform-provider-aws 6.75.0. Pin any HashiCorp GitHub Actions you use to a commit hash instead of a tag, and rotate secrets that your own workflows share with them.</p>
+              <div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline">StepSecurity timeline</a></div>
+            </article>
+            <div class="brief wide">
+              <div class="tags"><span class="tag high">Stealer malware</span><span class="tag">GitHub</span></div>
+              <h3><a href="https://socket.dev/blog/github-mops-stealer">More than 3,500 fake GitHub repositories push the Mops Stealer</a></h3>
+              <p>Socket found over 3,500 repositories across more than 350 accounts, mostly created in a 22-hour window on November 24 and 25. They pose as game cheats, cracked software, local AI tools and crypto bots, and link to password-protected ZIP files that install an infostealer. It takes browser logins and AI provider keys, among other things. Do not run downloads from repositories you did not pick for a reason, and if someone on your team did, rotate the passwords and API keys saved on that machine.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">04</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag high">AI-assisted attack</span><span class="tag">Apereo CAS</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html">An attacker used an AI agent to break into three Apereo CAS single sign-on servers</a></h3>
+              <p>CrowdStrike says that between October 4 and 9 an attacker guided an AI agent through three intrusions, each faster than the last. The likely way in was a command injection bug in Apereo CAS, reachable without logging in through a crafted theme header on the public login page. The project patched it in September and it has no CVE number. From the third victim, the attacker took about 9,000 one-time password seeds plus SAML and JWT signing keys.</p>
+              <p class="do"><strong>Do</strong>Make sure CAS is on the release from the project's September advisory. If it was exposed before then, treat it as compromised and rotate MFA seeds and signing keys.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html">The Hacker News, citing CrowdStrike</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 10.0 v4.0</span><span class="tag mono">CVE-2026-85259</span><span class="tag">Gemini CLI</span></div>
+              <h3><a href="https://www.stepsecurity.io/blog/cve-2026-85259-gemini-cli-triage-flaw-lets-issue-authors-run-code-in-github-actions">A GitHub issue can make an AI triage workflow run commands on your build runner</a></h3>
+              <p>Google disclosed on December 1 that older Gemini CLI issue-triage workflows, and the run-gemini-cli action before May 12, let a crafted issue title or body lead to command execution or file theft on the runner. Updating the package does not fix a workflow file already copied into a repository, and the GitHub advisory is unreviewed, so dependency scanners will miss it.</p>
+              <p class="do"><strong>Do</strong>Search your repositories for Gemini triage workflows, turn off any that read public issues, and rotate secrets those runners could reach.</p>
+              <div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/cve-2026-85259-gemini-cli-triage-flaw-lets-issue-authors-run-code-in-github-actions">StepSecurity</a> · <a href="https://github.com/advisories/GHSA-g6vw-c6rx-j9ph">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85259">NVD CVE-2026-85259</a></div>
+            </article>
+            <div class="brief wide">
+              <div class="tags"><span class="tag">Worth reading</span><span class="tag">TLS</span></div>
+              <h3><a href="https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/">AI labs found math weaknesses in common encryption, and browsers are moving off P-256 certificate roots</a></h3>
+              <p>OpenAI and Anthropic each say they found weaknesses in existing cryptography using models that are not public, and did not name the algorithms. Both told the US government and have moved their post-quantum migration deadlines to the first half of 2027. Google and Microsoft say Chrome and Edge will change default trust by March 2027, so sites whose certificate chains rely on ECDSA P-256 certificate authority keys will see warnings. Google says over 99% of the affected certificates it counted on December 2 expire before then. Ask your certificate provider which chain you use.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Confirm the Exchange mitigation is applied on every on-premises server, and plan to retire 2016 and 2019.</li>
+            <li>Update TeamViewer to 15.84.7 on every machine that has it.</li>
+            <li>Find Gemini CLI triage workflows in your repositories and disable any that read public issues.</li>
+            <li>Upgrade tar to 8.0.0, unzipper to 0.12.4 and express-restify-mongoose to 9.0.13.</li>
+            <li>Hold HashiCorp tools at pre-December 5 versions and pin its GitHub Actions by commit hash.</li>
+            <li>Be ready to update Node.js tomorrow when the security releases land.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693">CVE-2026-145693</a> <span class="kev-yes">KEV 12-07</span><span class="meta">Microsoft Exchange Server (on-premises) · 9.3 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125690">CVE-2026-125690</a> <span class="meta">TeamViewer clients before 15.84.7 · 10.0 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85259">CVE-2026-85259</a> <span class="meta">Gemini CLI and run-gemini-cli triage workflows before 2026-05-12 · 10.0 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59972">CVE-2026-59972</a> <span class="meta">unzipper up to 0.12.3 · 8.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85281">CVE-2026-85281</a> <span class="meta">express-restify-mongoose before 9.0.13 · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140118">CVE-2026-140118</a> <span class="meta">node-tar before 8.0.0 · 7.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140119">CVE-2026-140119</a> <span class="meta">node-tar before 8.0.0 · 7.1 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 8, 2026 04:39 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
