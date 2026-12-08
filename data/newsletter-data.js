@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-07",
-        lastPuzzleType: "cryptogram",
-        puzzleHistory: ["cryptogram"]
+        lastUpdated: "2026-12-08",
+        lastPuzzleType: "acronym",
+        puzzleHistory: ["cryptogram", "acronym"]
     },
     issues: [
+        {
+            date: "2026-12-08",
+            volume: 1,
+            issueNumber: 168,
+            title: "Nvidia\u2019s Secret Deal With Beijing Regulators Helped Chinese AI Labs Catch Up",
+            description: "Daily AI news roundup - December 8, 2026. Nvidia\u2019s secret deal with Beijing regulators, OpenAI\u2019s bid to dismiss school shooting lawsuits, Suno\u2019s new AI music label, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-08.html",
+            storyCount: 20,
+            puzzleType: "acronym"
+        },
         {
             date: "2026-12-07",
             volume: 1,

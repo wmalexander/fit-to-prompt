@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - December 8, 2026</title>
+  <meta name="description" content="Daily AI news roundup - December 8, 2026. Nvidia's secret deal with Beijing regulators, OpenAI's bid to dismiss school shooting lawsuits, Suno's new AI music label, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 168">
+  <meta property="og:description" content="Daily AI news roundup - December 8, 2026. Nvidia's secret deal with Beijing regulators, OpenAI's bid to dismiss school shooting lawsuits, Suno's new AI music label, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Tuesday, December 8, 2026</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 168</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">AI &middot; Chips &middot; Policy</div>
+<a href="https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/" class="story-link">
+<h2 class="headline-lead mb-3">Nvidia&rsquo;s Secret Deal With Beijing Regulators Helped Chinese AI Labs Catch Up</h2>
+</a>
+<p class="byline mb-3">TechCrunch &middot; Dec 7</p>
+<div class="newspaper-body">
+<p>DeepSeek said it used technology covered by a nonpublic agreement between Nvidia and the Chinese government to train a frontier model in 2024. The agreement dates to Nvidia's $6.9 billion Mellanox deal, which Chinese antitrust regulators would not approve unless Mellanox's networking technology stayed accessible to Chinese companies. It is now drawing scrutiny over possible export-control violations.</p>
+</div>
+</div>
+<div>
+<div class="kicker">AI &middot; Law &middot; Safety</div>
+<a href="https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2026/11/openai-chatgpt.jpg?resize=1200,800" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">OpenAI Moves to Dismiss School Shooting Lawsuits After Judge Rejects Bid to Seal ChatGPT Conversations</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">OpenAI argues it had no legal duty to alert police about the Tumbler Ridge shooter's ChatGPT use, days after a federal judge ruled the chat excerpts can be made public.</p>
+</div>
+</div>
+</section>
+
+    <hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-item">
+<div class="kicker">AI &middot; Research</div>
+<a href="https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/" class="story-link">
+<h3 class="headline-standard mb-2">Top 100 Papers of 2026 and a NeurIPS Field Report from Sydney</h3>
+</a>
+<p class="byline mb-2">Latent Space &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">NeurIPS is under way in Sydney with 30,709 main-track submissions, up 42% from last year. Five podcast guests each name the one paper they would send a friend.</p>
+</div>
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2026-12-08-cartoon.png" alt="Two executives and a smiling robot sit at a conference table beneath a screen reading Non-Public Agreement" class="w-full object-contain mb-2" style="max-height:380px;">
+<p class="byline mt-1">&ldquo;It&rsquo;s not a secret. It&rsquo;s a non-public agreement.&rdquo;</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Music</div>
+<a href="https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2026/09/Suno_Logo1.jpeg?resize=1200,600" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Suno Wants to Redefine What Counts as AI-Generated Music With New Label</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Suno would label tracks made with multiple prompts as having some human involvement, and says single-prompt songs should be disclosed. Tidal says 94% of the AI tracks it removed came from Suno.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Agents</div>
+<a href="https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2022/08/GettyImages-1232015093.jpg?resize=1200,800" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Instinct and DoorDash Team Up for Agent-Led Deliveries</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Users connect a DoorDash account once, then text the Instinct agent to order from restaurants, groceries and retail shops. DoorDash also disclosed a breach last month affecting more than 273 million customers.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Open Models</div>
+<a href="https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2305437480.jpg?resize=1200,800" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Cohere Updates Its Open Source Transcription Model, Launches a Nano Version</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Transcribe 2 lowers word error rate and adds timestamps and language detection, while a new 450-million-parameter Nano version can run on consumer devices.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Commerce</div>
+<a href="https://fortune.com/2026/12/07/ai-shopping-agents-black-friday-accenture-song-oteh-arm-badani-brainstorm-ai/" class="story-link">
+<img src="https://fortune.com/img-assets/wp-content/uploads/2026/12/ndidi-oteh-accenture-song-fortune-brainstorm-ai-2026.jpg?resize=1200,600" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Shoppers Trust Chatbots More Than Their Best Friends, but Agents Made Under 1% of Holiday Buys</h3>
+</a>
+<p class="byline mb-2">Fortune &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Accenture Song's CEO says agents made less than 1% of U.S. Black Friday and Cyber Monday purchases and could reach 10% next year.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Commerce</div>
+<a href="https://fortune.com/2026/12/07/ai-shopping-agents-next-holiday-season-brex-twilio-capital-one-brainstorm-ai/" class="story-link">
+<img src="https://fortune.com/img-assets/wp-content/uploads/2026/12/agents-of-commerce-brainstorm-ai-2026.jpg?resize=1200,600" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Next Holiday Season, Most Americans Will Be Using AI Agents to Help With Shopping, CEOs Predict</h3>
+</a>
+<p class="byline mb-2">Fortune &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Twilio's CEO says "for sure" most of the Brainstorm AI crowd will shop with an agent within a year. Brex's CEO says "I hope so."</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Search</div>
+<a href="https://fortune.com/2026/12/07/google-nick-fox-ai-best-thing-search-splinternet-ads-brainstorm-ai/" class="story-link">
+<img src="https://fortune.com/img-assets/wp-content/uploads/2026/12/55696283873_01712bb068_k.jpg?resize=1200,600" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Why Google's Search Chief Says AI Is the 'Best Thing That's Ever Happened' Despite the 'Splinternet'</h3>
+</a>
+<p class="byline mb-2">Fortune &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Nick Fox says Q3 search query growth was the highest in five years, and that ads for AI answers will arrive slowly, on purpose.</p>
+</div>
+<div class="story-item">
+<div class="kicker">Innovation &middot; Quantum</div>
+<a href="https://fortune.com/2026/12/07/quantinuum-ceo-raj-hazra-quantum-computing-drug-discovery-jensen-huang-15-years-brainstorm-ai/" class="story-link">
+<img src="https://fortune.com/img-assets/wp-content/uploads/2026/12/raj-hazra-quantinuum-brainstorm-ai-2026.jpg?resize=1200,600" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">A Quantum CEO Says AI Gets 10,000 Drug Candidates Down to 500, and His Machines Get Them Down to Five</h3>
+</a>
+<p class="byline mb-2">Fortune &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Quantinuum's Raj Hazra says fully fault-tolerant quantum computers at scale are within two years, and pitches the field as a drug-discovery business.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Defense</div>
+<a href="https://arstechnica.com/gadgets/2026/12/iran-claims-it-captured-us-drone-boat-that-rescued-f-16-pilot-near-strait-of-hormuz/" class="story-link">
+<img src="https://cdn.arstechnica.net/wp-content/uploads/2026/12/Saronic_Corsair-1152x648.jpg" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Iran Claims It Captured US Drone Boat That Rescued F-16 Pilot Near Strait of Hormuz</h3>
+</a>
+<p class="byline mb-2">Ars Technica &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Iran posted photos and video of a beached Saronic Corsair, an autonomous 24-foot drone boat, raising the prospect that Iranian forces could study its hardware and software.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Games</div>
+<a href="https://arstechnica.com/ai/2026/12/crusader-kings-3-director-admits-undisclosed-ai-use-led-to-low-quality-writing/" class="story-link">
+<img src="https://cdn.arstechnica.net/wp-content/uploads/2026/12/ck3-1152x648.jpg" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Crusader Kings 3 Director Admits Undisclosed AI Use Led to Low-Quality Writing</h3>
+</a>
+<p class="byline mb-2">Ars Technica &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Director Alexander Oltner says he wrote the Silk and Silver DLC himself with AI help and approved it without the usual second review.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Work</div>
+<a href="https://fortune.com/2026/12/07/dearcc-free-ai-credits-gen-z-jobseekers-clara-shih-vercel-openai-anthropic-google/" class="story-link">
+<img src="https://fortune.com/img-assets/wp-content/uploads/2026/04/GettyImages-2171838269-e1777063824101.jpg?resize=1200,600" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Ex-Meta Exec Clara Shih Gives Gen Z Jobseekers Free AI Credits</h3>
+</a>
+<p class="byline mb-2">Fortune &middot; Dec 7</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A nonprofit funded partly by Anthropic, Google and OpenAI gives young jobseekers $25 each to build on paid AI models, with Vercel covering the tab.</p>
+</div>
+<div class="story-item" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">Acronym Quiz</div>
+<div class="aq26-wrap">
+<style>
+.aq26-wrap{max-width:300px;font-family:'Inter',-apple-system,sans-serif;color:#1a1a1a}
+.aq26-hint{font-size:0.72rem;color:#374151;margin-bottom:0.6rem}
+.aq-q{margin-bottom:0.55rem}
+.aq-a{font-size:0.85rem;font-weight:700;color:#8B0000}
+.aq-s{width:100%;font-size:0.75rem;padding:0.25rem;border:1px solid #1a1a1a;background:#fff;color:#1a1a1a;border-radius:0}
+.aq-s.bad{background:#fde8e8}
+.aq-s.good{background:#e6f4ea}
+.aq26-btn{background:#1a1a1a;color:#f8f8f8;padding:0.4rem 1rem;font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;border:none;cursor:pointer;margin-top:0.4rem}
+.aq26-btn:hover{background:#8B0000}
+.aq26-msg{font-size:0.75rem;color:#374151;margin-top:0.4rem;min-height:1em;font-weight:600}
+</style>
+<p class="aq26-hint">Six AI acronyms from this week&rsquo;s stories. Pick what each one stands for.</p>
+<div id="aq26">
+<div class="aq-q"><div class="aq-a">LLM</div><select data-ans="Large Language Model" class="aq-s"><option value="">Choose...</option><option>Large Language Model</option><option>Linear Logic Machine</option><option>Layered Learning Module</option><option>Long-Latency Memory</option></select></div>
+<div class="aq-q"><div class="aq-a">RAG</div><select data-ans="Retrieval-Augmented Generation" class="aq-s"><option value="">Choose...</option><option>Random Access Graph</option><option>Retrieval-Augmented Generation</option><option>Recursive Agent Gateway</option><option>Ranked Answer Generator</option></select></div>
+<div class="aq-q"><div class="aq-a">MCP</div><select data-ans="Model Context Protocol" class="aq-s"><option value="">Choose...</option><option>Machine Control Panel</option><option>Multi-Core Processor</option><option>Model Context Protocol</option><option>Memory Cache Pipeline</option></select></div>
+<div class="aq-q"><div class="aq-a">WER</div><select data-ans="Word Error Rate" class="aq-s"><option value="">Choose...</option><option>Weighted Entropy Ratio</option><option>Word Error Rate</option><option>Web Execution Runtime</option><option>Wide Embedding Range</option></select></div>
+<div class="aq-q"><div class="aq-a">RLHF</div><select data-ans="Reinforcement Learning from Human Feedback" class="aq-s"><option value="">Choose...</option><option>Recurrent Layer with Hidden Features</option><option>Reinforcement Learning from Human Feedback</option><option>Ranked Language Heuristic Filter</option><option>Real-time Learning with High Fidelity</option></select></div>
+<div class="aq-q"><div class="aq-a">REPL</div><select data-ans="Read-Eval-Print Loop" class="aq-s"><option value="">Choose...</option><option>Remote Execution Protocol Layer</option><option>Recursive Embedding Prediction Loop</option><option>Read-Eval-Print Loop</option><option>Resource Planning Language</option></select></div>
+</div>
+<button class="aq26-btn" id="aq26-check" type="button">Submit</button>
+<div class="aq26-msg" id="aq26-msg" aria-live="polite"></div>
+<script>
+(function(){
+var sel=[].slice.call(document.querySelectorAll("#aq26 .aq-s")),msg=document.getElementById("aq26-msg");
+document.getElementById("aq26-check").addEventListener("click",function(){
+  var ok=0;
+  sel.forEach(function(s){s.classList.remove("bad","good");if(s.value===s.dataset.ans){ok++;s.classList.add("good");}else{s.classList.add("bad");}});
+  msg.textContent=ok+" of "+sel.length+" correct."+(ok===sel.length?" Nice work.":"");
+});
+})();
+</script>
+</div>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Security</div>
+<a href="https://www.bloomberg.com/news/features/2026-12-08/ai-quantum-computing-discoveries-presents-threats-to-world-s-secrets" class="story-link">
+<h3 class="headline-standard mb-2">AI Quantum Computing Discoveries Presents Threats to World's Secrets</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 8</p>
+</div>
+<div class="story-wide" data-k="wire">
+<div class="section-label" style="margin-bottom:0.75rem;">In Brief &middot; From the Community</div>
+<div class="wire-grid">
+<div class="wire-item"><a href="https://www.reddit.com/r/artificial/comments/1yfjta5/are_paid_ai_subscriptions_worth_it_for_casual/">Are paid AI subscriptions worth it for casual users, or is the free tier enough?</a><div class="wire-source">r/artificial &middot; Dec 8</div></div>
+<div class="wire-item"><a href="https://www.reddit.com/r/artificial/comments/1yfnqt5/if_there_are_two_alexes_the_ai_should_ask_which/">If there are two Alexes, the AI should ask which one</a><div class="wire-source">r/artificial &middot; Dec 8</div></div>
+<div class="wire-item"><a href="https://www.reddit.com/r/artificial/comments/1yflxtm/cohere_releases_openweight_transcribe_2/">Cohere releases open-weight Transcribe 2 speech-to-text model, plus a 450M-parameter Nano version for on-device use</a><div class="wire-source">r/artificial &middot; Dec 8</div></div>
+<div class="wire-item"><a href="https://www.reddit.com/r/artificial/comments/1yfj1wb/classical_energies_learn_to_reason_1000x_faster/">Classical Energies Learn to Reason 1000x Faster than Looped Models</a><div class="wire-source">r/artificial &middot; Dec 8</div></div>
+<div class="wire-item"><a href="https://www.reddit.com/r/artificial/comments/1yfjq2d/ai_is_highly_dangerous_you_probably_dont_know_the/">AI is highly dangerous. You probably don't know the level of it even if you suspect it.</a><div class="wire-source">r/artificial &middot; Dec 8</div></div>
+<div class="wire-item"><a href="https://www.reddit.com/r/artificial/comments/1yfjhku/openai_microsoft_nvidia_and_notion_publish_a/">OpenAI, Microsoft, NVIDIA and Notion publish a joint letter on shared context standards for AI agents</a><div class="wire-source">r/artificial &middot; Dec 8</div></div>
+</div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2026 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+<!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+
+<p class="digest-hook">DeepSeek trained a model that Andrej Karpathy called &ldquo;frontier-grade&rdquo; for just under $6 million on export-approved H800 chips, and its engineers explained that each server node carried eight 400G InfiniBand network cards to make up for the chips&rsquo; slower links. Those cards trace back to Nvidia&rsquo;s $6.9 billion Mellanox acquisition and a nonpublic promise to Chinese regulators. That story sets the tone for a day in which nearly every item asks the same question: when a machine acts, who answers for it?</p>
+
+<h3 class="digest-section-head">Today&rsquo;s Headlines</h3>
+
+<p><em>A note on sources: the TechCrunch, Fortune, Ars Technica and Latent Space stories were read directly. Bloomberg&rsquo;s quantum piece was behind a bot wall, and the six r/artificial posts could not be loaded, so those items are covered by headline only.</em></p>
+
+<h4 class="digest-theme">Accountability and Control</h4>
+<ul class="digest-bullets">
+<li><strong>Nvidia&rsquo;s nonpublic agreement.</strong> Jensen Huang told lawmakers last week the deal with Beijing was &ldquo;not a secret,&rdquo; but &ldquo;a non-public agreement.&rdquo; Chinese antitrust regulators would not clear the 2019 Mellanox purchase unless Nvidia agreed to provisions that kept the technology available to Chinese companies, including one saying Mellanox&rsquo;s critical technology would not move to the United States, where export rules could apply. DeepSeek&rsquo;s V3 report describes using that unrestricted networking to offset the bandwidth shortfall in H800 chips, which had themselves been restricted for export to China in 2023.</li>
+<li><strong>The duty-to-warn fight.</strong> In newly unredacted filings, OpenAI argues it has no &ldquo;special duty to warn&rdquo; like a psychotherapist whose patient threatens an identifiable person. It says ChatGPT refused the Tumbler Ridge shooter&rsquo;s prompts more than 1,800 times and urged her to seek help more than 500 times, and that her usage fell by more than 90% after she said she would switch to another model. The same record shows OpenAI banned her account in June 2025 and staff debated, then decided against, alerting police. Judge Jacqueline Corley unsealed the logs after noting that neither the RCMP nor the British Columbia government had asked to keep them sealed.</li>
+<li><strong>A second pair of eyes.</strong> Crusader Kings 3 director Alexander Oltner admitted he used AI for ideation and phrasing in the Silk &amp; Silver DLC, then approved his own writing without the review everyone else&rsquo;s work gets. His diagnosis is blunt: his taste &ldquo;is very close to how a lot of AI text sounds,&rdquo; so he let through more of it than he should have. He did not apologize for using AI in general, and fans note the Steam page carried no AI disclosure.</li>
+<li><strong>Labeling the human part.</strong> Suno wants tracks made with multiple prompts to carry a label showing some human involvement, while single-prompt songs should be disclosed. It says more than 80% of tracks on its platform use custom mode, and Tidal says 94% of the AI music it removed came from Suno. Suno&rsquo;s own caveat matters: there is no guarantee platforms will accept the label or its planned &ldquo;Linear Notes&rdquo; links as proof.</li>
+<li><strong>A drone boat in the wrong hands.</strong> Iran claims it captured the Saronic Corsair that helped rescue an F-16 pilot on December 4, after the jet was hit by &ldquo;incorrect targeting by another US aircraft.&rdquo; The 24-foot boat can operate autonomously, so if the claim holds, its hardware and software are now available to study.</li>
+</ul>
+
+<h4 class="digest-theme">Agents and the Checkout</h4>
+<ul class="digest-bullets">
+<li><strong>The trust gap in shopping.</strong> Accenture Song CEO Ndidi Oteh says more than 70% of consumers would ask a chatbot before a friend, yet agents made under 1% of Black Friday and Cyber Monday purchases. Adyen put agentic transactions at under 0.5%, and Accertify saw agents place orders at 55% of retailers in its sample. Accenture&rsquo;s January survey found 74% would trust an agent over a best friend to buy for them, but only 9% were open to fully autonomous shopping.</li>
+<li><strong>Cards for agents.</strong> Brex CEO Pedro Franceschi said customers connecting Brex to Claude and ChatGPT looks &ldquo;literally a vertical line,&rdquo; and argued agent fraud may be easier to police because an agent acts for a named person in a recorded conversation. Arm&rsquo;s Ami Badani offered the counterweight: of 4,000 new shopping sites in the first eight days of November, she cited a report that one in five were scammers.</li>
+<li><strong>Text it, and it orders.</strong> Instinct and DoorDash will let users text an agent to order food, groceries and retail goods after connecting an account once. The announcement landed in the same week reporting showed DoorDash&rsquo;s November breach affected more than 273 million customers, which DoorDash attributed to hackers using &ldquo;AI tools to gain access.&rdquo;</li>
+<li><strong>Google&rsquo;s slow second phase.</strong> Nick Fox says Q3 query growth was the highest in five years, and that Google is now in the monetization phase, with a &ldquo;discovery ads&rdquo; pilot begun in recent weeks. Search and other revenue grew 12% to $63.4 billion in Q3, down from 19% growth in Q1, a gap Fox describes as deliberate patience.</li>
+</ul>
+
+<h4 class="digest-theme">Research, Tools and Talent</h4>
+<ul class="digest-bullets">
+<li><strong>Cohere&rsquo;s open transcription push.</strong> Transcribe 2 keeps 2 billion parameters but lowers word error rate and adds word-level timestamps and language detection, and a 450-million-parameter Nano version runs on consumer devices. Cohere claims the top spot among open models on Hugging Face&rsquo;s OpenASR leaderboard, ahead of ElevenLabs&rsquo; Scribe v3. Nvidia&rsquo;s Nemotron Transcribe 3.5 arrived in October with 40 languages.</li>
+<li><strong>Quantum on a sales clock.</strong> Quantinuum CEO Raj Hazra says fully fault-tolerant machines at scale are within two years, and frames quantum as a way to cut AI&rsquo;s 500 drug candidates to five. His patent math: with about 12 years of a 20-year patent left after seven to nine years of development, shaving 30% to 40% off the timeline is &ldquo;billions of dollars.&rdquo; Fortune notes that a Nov. 29 claim of a broken RSA key produced no break, and Anthropic&rsquo;s papers that followed concerned lattice cryptography. Bloomberg&rsquo;s feature on AI-assisted quantum discoveries and threats to encryption could not be read.</li>
+<li><strong>NeurIPS by the numbers.</strong> Sydney&rsquo;s NeurIPS drew 30,709 main-track submissions, up 42%. Latent Space&rsquo;s panel picked Finetuning with Sampling, LeJEPA, Recursive Language Models (chosen twice, for letting a model write code to inspect long inputs and call itself on pieces) and Xiaomi&rsquo;s MiMo-V2.6 for its published reinforcement learning curves.</li>
+<li><strong>Credits for the AI-fluent.</strong> New Work Foundation&rsquo;s dearCC gives eligible 2022-and-later graduates $25 in credits for paid models from Anthropic, OpenAI and Google, covered by Vercel. NACE reports more than a third of entry-level jobs now require AI skills, yet 50.5% of graduating seniors said they were not building them.</li>
+<li><strong>From the community.</strong> r/artificial threads this week range from whether paid subscriptions beat free tiers, to a post on OpenAI, Microsoft, NVIDIA and Notion publishing a joint letter on shared context standards for agents. Only the headlines were available, so treat them as pointers rather than reported facts.</li>
+</ul>
+
+<h3 class="digest-section-head">The Throughline</h3>
+
+<p>The pattern is <em>responsibility without a paper trail</em>. Nvidia&rsquo;s agreement was nonpublic until it mattered, and the interesting part of the DeepSeek story is that the control point was not a chip but a network card. OpenAI&rsquo;s filings turn on a related question: a record exists, thousands of refusals and hundreds of referrals, yet the company argues that is not the same as a duty to act. Oltner&rsquo;s apology is the small-scale version. The failure was not using AI, it was removing the reviewer.</p>
+
+<p>Shopping agents are where this becomes practical for ordinary people. Franceschi&rsquo;s argument is that an agent tied to a named person and a recorded request is easier to audit than an anonymous bot, and I think that is right as far as it goes. But the same day brought the DoorDash breach, which DoorDash blamed on AI-assisted attackers, and Badani&rsquo;s scam-site count. Accenture&rsquo;s numbers explain the hesitation: 74% would trust an agent over a friend in the abstract, and 9% would let it act alone. People are saying yes to advice and no to autonomy, which is a sensible instinct.</p>
+
+<p>Suno&rsquo;s label and Hazra&rsquo;s timeline share a weakness. Both ask the audience to take a self-reported claim on faith. Suno&rsquo;s own post admits platforms may not accept its proof, and Hazra&rsquo;s &ldquo;within two years&rdquo; is a vendor&rsquo;s forecast delivered from a sponsored stage. Cohere&rsquo;s leaderboard claim is the same shape. None of these are false on their face, but each is a statement from the party with the most to gain.</p>
+
+<div class="digest-bigger-picture">
+<h4 class="digest-theme" style="margin-top:0;">The Bigger Picture</h4>
+<p>Step back and the industry is moving from asking what AI can do to asking who is liable when it does it. The Tumbler Ridge case may become an early test of whether a chatbot maker owes anything like a duty of care. The Nvidia story shows that export policy built around chips can be quietly undercut by the parts around them. Both point to the same gap: the technology is moving faster than the record-keeping, disclosure and review habits that normally assign responsibility.</p>
+<p>My read is that disclosure and audit trails become the next competitive ground. Platforms are already sorting music by how much a human was involved, retailers are learning to be picked by algorithms, and employers are screening for AI fluency. The companies that can show who authorized what, and who checked it, will have an advantage over those that ask for trust. The evidence today is mostly one court filing, one company confession and one sponsored forecast, so I would call this a direction, not a settled shift.</p>
+</div>
+
+<h3 class="digest-section-head">What to Watch</h3>
+<ul class="digest-bullets">
+<li><strong>Export-control scrutiny of Nvidia.</strong> The story is about possible violations, not a finding. Watch whether lawmakers or regulators move from questions to action on the Mellanox terms.</li>
+<li><strong>The Tumbler Ridge rulings.</strong> A ruling on the motions to dismiss would be the first real signal of whether a duty to warn applies to chatbot makers.</li>
+<li><strong>Agent share of holiday-season shopping.</strong> Oteh forecasts roughly 10% next year from under 1% now. Early-2027 data from Adyen and Accertify will show whether that is a stretch.</li>
+<li><strong>Which platforms accept Suno&rsquo;s label.</strong> Bandcamp and iHeartRadio have banned AI music, and Deezer plans a filter toggle. Whether any of them honor the new label will decide if it means anything.</li>
+</ul>
+
+<h3 class="digest-section-head">Go Deeper</h3>
+<ul class="digest-bullets">
+<li><a href="https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/">Nvidia&rsquo;s secret deal with Beijing regulators</a>: the Mellanox timeline, the exact clause about keeping the technology out of the United States, and the line from DeepSeek&rsquo;s own report about InfiniBand.</li>
+<li><a href="https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/">OpenAI moves to dismiss the school shooting lawsuits</a>: the 1,800 refusals and 500 referrals, the June 2025 ban and police debate, and the judge&rsquo;s reasoning on sealing.</li>
+<li><a href="https://fortune.com/2026/12/07/ai-shopping-agents-black-friday-accenture-song-oteh-arm-badani-brainstorm-ai/">Shoppers trust chatbots more than best friends</a>: the Adyen, Accertify and Accenture figures behind the gap between trusting and handing over the card.</li>
+<li><a href="https://arstechnica.com/ai/2026/12/crusader-kings-3-director-admits-undisclosed-ai-use-led-to-low-quality-writing/">Crusader Kings 3 and undisclosed AI</a>: Oltner&rsquo;s full explanation of how his own writing taste let AI phrasing through unchecked.</li>
+</ul>
+
+
+      </div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+
+</body>
+</html>
