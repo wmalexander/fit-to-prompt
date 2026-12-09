@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-08"
+        lastUpdated: "2026-12-09"
     },
     issues: [
+        {
+            date: "2026-12-09",
+            issueNumber: 36,
+            title: "One web request can run code on unpatched IIS, and 8 WordPress plugins made rogue admins",
+            summary: "Install the December .NET Framework update on IIS servers, remove the eight ExtendThemes plugins, update Apereo CAS to 7.3.8.3, and upgrade the MongoDB Node.js driver to 7.8.0 or 6.22.0. Node.js security releases are due today.",
+            url: "https://fittoprompt.com/security/issues/2026-12-09.html",
+            pressure: "high",
+            itemCount: 12
+        },
         {
             date: "2026-12-08",
             issueNumber: 35,

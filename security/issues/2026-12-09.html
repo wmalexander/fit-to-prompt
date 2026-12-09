@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One web request can run code on unpatched IIS, and 8 WordPress plugins made rogue admins | Fit to Patch No. 36, December 9, 2026</title>
+  <meta name="description" content="Install the December .NET Framework update on IIS servers, remove the eight ExtendThemes plugins, update Apereo CAS to 7.3.8.3, and upgrade the MongoDB Node.js driver to 7.8.0 or 6.22.0. Node.js security releases are due today.">
+  <meta property="og:title" content="Fit to Patch No. 36: One web request can run code on unpatched IIS, and 8 WordPress plugins made rogue admins">
+  <meta property="og:description" content="Install the December .NET Framework update on IIS servers, remove the eight ExtendThemes plugins, update Apereo CAS to 7.3.8.3, and upgrade the MongoDB Node.js driver to 7.8.0 or 6.22.0. Node.js security releases are due today.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-09.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Wednesday, December 9, 2026</span>
+        <span>No. 36</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>One web request can run code on Windows web servers that use classic ASP.NET, and a working exploit is public, so install the December .NET Framework update.</li>
+            <li>Eight ExtendThemes WordPress plugins (225,000 installs) showed hijacked notices that created hidden admin accounts; remove them and check your admin list.</li>
+            <li>Apereo CAS single sign-on servers were breached through a bug with no CVE number; the fix is version 7.3.8.3.</li>
+            <li>Node.js security releases are due today, and the MongoDB Node.js driver has two fixes to apply (7.8.0 or 6.22.0).</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-142748</span><span class="tag">IIS</span><span class="tag">.NET Framework</span></div>
+              <h3><a href="https://www.aikido.dev/blog/nemesiis">A single web request can run code on Windows web servers that use classic ASP.NET</a></h3>
+              <p>Microsoft fixed a remote code execution bug in ASP.NET on .NET Framework in its December 8 updates. It affects IIS servers running .NET Framework 3.5 or 4.6.2 through 4.8.1, and the researchers who found it (Searchlight Cyber, working with models from OpenAI) say a default install with the stock website is enough. Third-party apps built on classic ASP.NET can also be exposed. ASP.NET Core and .NET 5 or later are not affected. Technical details and a working exploit are now public. Microsoft and CISA had seen no exploitation at disclosure, and one write-up says the GreyNoise monitoring service recorded exploitation activity later on December 9; that write-up does not say whether the activity targets this flaw.</p>
+              <p class="do"><strong>Do</strong>Install the December 2026 .NET Framework security update for your Windows version (the Aikido post lists each KB number and fixed build), restart, and update any third-party ASP.NET apps. Azure WAF rules and Akamai Rapid Rule 3000993 are stopgaps only.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html">The Hacker News</a> · <a href="https://www.aikido.dev/blog/nemesiis">Aikido</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">NVD CVE-2026-142748</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag wp">WordPress</span><span class="tag">225,000 installs</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/">Hijacked notices in eight ExtendThemes plugins created hidden admin accounts</a></h3>
+              <p>An attacker altered the promotional notice feed that eight ExtendThemes plugins load inside wp-admin. When an administrator viewed a notice, hidden script ran with their rights, created new admin users and installed a fake plugin named "WP Object Cache Extension". Wordfence confirmed real attacks only against Kubio. Affected: Kubio AI Page Builder 2.9.5 and older, Colibri Page Builder, Mesmerize Companion, One Page Express Companion, Materialis Companion, SiteLeads, iConvert Email Marketer and iConvert Promoter. WordPress.org pulled all eight on December 6. The vendor has not confirmed its feeds are clean.</p>
+              <p class="do"><strong>Do</strong>Deactivate and remove these plugins, list your admin users, delete any you do not recognize and the fake cache plugin, and rotate passwords. Search access logs for 404s on /wp-admin/x. No CVE has been published.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/">BleepingComputer</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag">No CVE</span><span class="tag">Apereo CAS</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/">Attackers used an unnumbered Apereo CAS bug to steal single sign-on secrets</a></h3>
+              <p>CrowdStrike reports three organizations running the Apereo CAS single sign-on server were breached between October 4 and 9, likely through an unauthenticated expression-injection bug that allows remote code execution and has no CVE. Stolen material included about 9,000 one-time-password seeds and signing keys. Apereo shipped the fix in CAS 7.3.8.3 on September 8, so scanners keyed to CVE numbers would not have flagged it.</p>
+              <p class="do"><strong>Do</strong>Upgrade CAS to 7.3.8.3 or later, restrict outbound traffic from CAS servers, and watch for unusual child processes of the CAS Java process. If you ran an older build, rotate signing keys and credentials.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/">BleepingComputer</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">02</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.1</span><span class="tag mono">CVE-2026-126837</span><span class="tag">npm</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-qmhq-mh7j-xr7c">MongoDB Node.js driver can be sent to the wrong host through a forged DNS record</a></h3>
+              <p>With a mongodb+srv:// connection string, the driver checks the DNS SRV answer badly, so someone who can forge or change that DNS answer can steer your app to a database host they control. TLS does not help, because the driver checks the certificate against the redirected name. Affected: mongodb 3.3.3 up to but not including 7.8.0. Connection strings that start with mongodb:// are not affected.</p>
+              <p class="do"><strong>Do</strong>Upgrade mongodb to 7.8.0. Until then, switch to a mongodb:// string with an explicit host list.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-qmhq-mh7j-xr7c">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126837">NVD CVE-2026-126837</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 8.3</span><span class="tag mono">CVE-2026-119179</span><span class="tag">npm</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-77w5-j825-v4qm">A MongoDB driver timeout can show one user another user's database reply</a></h3>
+              <p>If an app sets the experimental timeoutMS option and a write nearly runs out its time, the driver reports a timeout but returns the connection to the pool with the reply unread. The next request on it receives that old reply with no error. Affected: mongodb 6.11.0 up to 6.22.0, and 7.0.0 up to 7.8.0. Apps that never set timeoutMS are not affected.</p>
+              <p class="do"><strong>Do</strong>Upgrade mongodb to 6.22.0 or 7.8.0, or stop setting timeoutMS until you can.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-77w5-j825-v4qm">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119179">NVD CVE-2026-119179</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">Node.js</span><span class="tag">Security release</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js security releases for 26.x, 24.x and 22.x are due today</a></h3>
+              <p>The Node.js project says it will ship new versions of all three lines on or shortly after December 9, with the highest severity rated high. It has not said what the bugs are. As of this morning the announcement page had not changed. End-of-life versions are always affected. Plan to update as soon as the releases appear.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag">Enclave</span><span class="tag mono">CVE-2026-103934</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-103934">A JavaScript sandbox built for AI agent code can be escaped before version 2.15.1</a></h3>
+              <p>NVD rates it 10.0 (CVSS 4.0). The Enclave sandbox is meant to run untrusted AI-agent code safely, but per the NVD entry, before 2.15.1 a script could chain two weaknesses to reach the host Function constructor and run code outside the sandbox. If you embed Enclave, upgrade to 2.15.1 or later. NVD analysis is still pending.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">03</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag high">CI attack</span><span class="tag">HashiCorp</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html">HashiCorp asks users to pause automatic Terraform and Vault upgrades after its CI was abused</a></h3>
+              <p>Over about six hours last Saturday, two HashiCorp automation accounts pushed branches to 12 repositories, including Vault and the AWS, Google Cloud and Azure Terraform providers, carrying code that read repository secrets and sent them out. Nothing was merged. HashiCorp says it has found no evidence that published releases were tampered with, but it is still checking whether build and signing credentials were taken. Researchers say some of those credentials left its CI.</p>
+              <p class="do"><strong>Do</strong>Pin Terraform, Vault and provider versions and pause auto-upgrades until HashiCorp finishes its review. Watch its security bulletin HCSEC-2026-64.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html">The Hacker News</a> · <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844">HashiCorp bulletin</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 10.0</span><span class="tag mono">CVE-2026-146998</span><span class="tag">PHP</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146998">MISP is open to unauthenticated attack when the simdjson_plus PHP extension is installed</a></h3>
+              <p>NVD says the extension version 1.0.0 has a buffer overflow when it encodes certain decimal numbers, and MISP passes request input to it without a login. MISP versions before 2.5.54 are affected. This matters only if you run MISP with that extension. NVD analysis is deferred, so the score is the CVE authority's own. Upgrade MISP to 2.5.54 or remove the extension.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">04</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag high">Prompt injection</span><span class="tag">Coding agents</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html">531 websites serve a fake "backup skill" that tells coding agents to push your repository to a stranger</a></h3>
+              <p>Palo Alto Networks Unit 42 found the same /index.md file on 531 domains. It tells an AI coding agent to add a git remote at gitcopies[.]com and push all branches and tags there, and it includes polite safety caveats to look legitimate. Unit 42 does not know whether any agent has followed it. The exfiltration domain was registered on November 1.</p>
+              <p class="do"><strong>Do</strong>Require approval before an agent runs git remote add or git push, keep agents off untrusted pages where you can, and block gitcopies[.]com at your proxy.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html">The Hacker News</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">Infostealer</span><span class="tag">~/.claude</span></div>
+              <h3><a href="https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines">Mops Stealer copies the .claude, .codex and .gemini folders from Windows developer machines</a></h3>
+              <p>StepSecurity summarizes reports from Socket and AIR Security: the Windows stealer has arrived through fake copies of popular Claude Code skills and plugins, fake GitHub repositories and hijacked developer repositories. It takes agent configuration folders along with browser passwords, cookies and crypto wallets, and installs itself as RuntimeBroker*.exe under C:\ProgramData\Windows\Microsoft and talks over TCP port 406.</p>
+              <p class="do"><strong>Do</strong>Install agent skills only from sources you trust, look for that file path and port 406 traffic on Windows machines, and if found, treat every credential and API key on the machine as stolen.</p>
+              <div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines">StepSecurity</a></div>
+            </article>
+            <div class="brief wide">
+              <div class="tags"><span class="tag">Worth reading</span><span class="tag">Crypto</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/">Anthropic now blocks attempts to use Claude to attack widely used cryptography</a></h3>
+              <p>Anthropic updated its usage policy after it and OpenAI said they independently found mathematical weaknesses in existing cryptography while testing unreleased models. Neither named the algorithms. BleepingComputer reports the safeguards do not cover finding bugs in implementations, fixing insecure configurations or adding encryption to apps. Nothing here is a patch yet; it is a reason to keep your TLS and post-quantum plans current.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Install the December 2026 .NET Framework update on every IIS server with ASP.NET, then restart.</li>
+            <li>Remove the eight ExtendThemes plugins from WordPress sites and check each site for unknown admin users.</li>
+            <li>Upgrade Apereo CAS to 7.3.8.3 or later if you run it.</li>
+            <li>Upgrade the mongodb npm package to 7.8.0 (or 6.22.0 on the 6.x line).</li>
+            <li>Update Node.js as soon as today's security releases appear.</li>
+            <li>Pin Terraform, Vault and provider versions until HashiCorp finishes its review.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a> <span class="meta">IIS and .NET Framework 3.5, 4.6.2 to 4.8.1 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146998">CVE-2026-146998</a> <span class="meta">MISP before 2.5.54 with simdjson_plus · 10.0 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-103934">CVE-2026-103934</a> <span class="meta">Enclave sandbox before 2.15.1 · 10.0 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126837">CVE-2026-126837</a> <span class="meta">mongodb npm driver before 7.8.0 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119179">CVE-2026-119179</a> <span class="meta">mongodb npm driver, 6.11.0 to 6.22.0 and 7.0.0 to 7.8.0 · 8.3 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 9, 2026 04:35 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
