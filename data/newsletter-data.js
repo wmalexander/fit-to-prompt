@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-08",
-        lastPuzzleType: "acronym",
-        puzzleHistory: ["cryptogram", "acronym"]
+        lastUpdated: "2026-12-09",
+        lastPuzzleType: "scramble",
+        puzzleHistory: ["cryptogram", "acronym", "scramble"]
     },
     issues: [
+        {
+            date: "2026-12-09",
+            volume: 1,
+            issueNumber: 169,
+            title: "DOJ Case Ups Focus on What Nvidia Knew About \u2018Beautiful Boss\u2019",
+            description: "Daily AI news roundup - December 9, 2026. A Justice Department indictment sharpens the Nvidia chip-smuggling questions, Anthropic bars Claude from code-breaking work, OpenAI\u2019s Brockman points to a 2027 IPO, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-09.html",
+            storyCount: 20,
+            puzzleType: "scramble"
+        },
         {
             date: "2026-12-08",
             volume: 1,
