@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-09",
-        lastPuzzleType: "scramble",
-        puzzleHistory: ["cryptogram", "acronym", "scramble"]
+        lastUpdated: "2026-12-10",
+        lastPuzzleType: "wordsearch",
+        puzzleHistory: ["cryptogram", "acronym", "scramble", "wordsearch"]
     },
     issues: [
+        {
+            date: "2026-12-10",
+            volume: 1,
+            issueNumber: 170,
+            title: "TSMC\u2019s Revenue Jumps 64% in Sign of Strong AI Demand Momentum",
+            description: "Daily AI news roundup - December 10, 2026. TSMC's revenue jumps 64% on AI demand, McKinsey sizes a $12 trillion AI economy, Fitch warns on AI debt, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-10.html",
+            storyCount: 17,
+            puzzleType: "wordsearch"
+        },
         {
             date: "2026-12-09",
             volume: 1,
