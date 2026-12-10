@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apache fixes a critical HTTP/2 bug, and F5 and Cisco gateways are under attack | Fit to Patch No. 37, December 10, 2026</title>
+  <meta name="description" content="Upgrade Apache httpd to 2.4.72, patch IIS and F5 BIG-IP APM, update the Cisco Anti-Spam engine, and move Node.js to 22.24.0, 24.24.0 or 26.15.0.">
+  <meta property="og:title" content="Fit to Patch No. 37: Apache fixes a critical HTTP/2 bug, and F5 and Cisco gateways are under attack">
+  <meta property="og:description" content="Upgrade Apache httpd to 2.4.72, patch IIS and F5 BIG-IP APM, update the Cisco Anti-Spam engine, and move Node.js to 22.24.0, 24.24.0 or 26.15.0.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-10.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Thursday, December 10, 2026</span>
+        <span>No. 37</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Apache httpd 2.4.72 fixes a critical HTTP/2 memory bug, but only servers that have HTTP/2 on and look up client host names are exposed.</li>
+            <li>The NemesIIS hole in IIS and the F5 BIG-IP APM code execution bug are both on CISA's exploited list, with a fix deadline of December 12.</li>
+            <li>Node.js shipped 17 fixes on December 9, and most apps are not exposed because each one needs an unusual setup.</li>
+            <li>Four WordPress plugins have bugs that let a stranger upload files or run code, and the CircleCI MCP server and the Enclave sandbox have critical flaws too.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">Rated critical by Apache</span><span class="tag">Apache httpd</span><span class="tag mono">mod_http2</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html">Apache's web server can be crashed, and maybe taken over, through HTTP/2</a></h3>
+              <p>Apache httpd 2.4.17 through 2.4.71 has a memory bug in its HTTP/2 module. When several requests share one connection and one of them triggers a host name lookup for the visitor's address, the server can corrupt its memory, crash a worker process, and possibly run an attacker's code. You are only exposed if HTTP/2 is turned on and your configuration does those lookups, for example with <code>Require host</code> or <code>HostnameLookups On</code>. Neither is on by default. This is the second critical HTTP/2 bug in Apache in four weeks, and it was fixed as part of a release with 14 security fixes. The advisory has no workaround. This write-up does not print the CVE number because NVD does not list it yet.</p>
+              <p class="do"><strong>Do</strong>Upgrade to Apache httpd 2.4.72. If you get Apache from a Linux distribution, install your vendor's patched package; Debian 13 was still listed as vulnerable when The Hacker News published.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html">The Hacker News</a> (quoting the Apache security advisory). NVD had no record of this CVE when checked.</div>
+            </article>
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-145717</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html">F5 BIG-IP APM can be made to run an attacker's code, and it is being exploited</a></h3>
+              <p>If BIG-IP APM is set up with a Virtual Desktop Infrastructure (VDI) profile, a stranger on the internet can send requests that make the appliance run their code. F5 says it has learned of exploitation and has not shared who or how many. CISA added it to its exploited list on December 9 with a December 12 deadline. A second F5 bug, in AI Guardrails and Red Team (CVE-2026-144435, NVD 8.5 v4.0), is also exploited but needs admin access and a non-default setting.</p>
+              <p class="do"><strong>Do</strong>Install the F5 hotfix for your branch: 21.1.0.4.0.48.3, 17.5.1.11.0.177.12 or 17.1.3.7.0.57.4. Update AI Guardrails to 10.160.5.1 if you run it.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html">The Hacker News</a> · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145717">CVE-2026-145717</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144435">CVE-2026-144435</a></div>
+            </article>
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag med">NVD 6.5, Cisco says Critical</span><span class="tag mono">CVE-2026-131530</span></div>
+              <h3><a href="https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/">A single crafted email can give an attacker root on a Cisco email gateway</a></h3>
+              <p>A chain of weaknesses in the Anti-Spam engine of Cisco Secure Email Gateway lets an unauthenticated attacker run commands as root by sending a message with code hidden in certain headers. Each weakness alone rates Medium, so the combined score is only 6.5, but Cisco rates the impact Critical and says it is being exploited. It affects hardware and virtual appliances, in any configuration, with Anti-Spam engine versions before 3.13.3-118. This is the third exploited Secure Email Gateway bug since September.</p>
+              <p class="do"><strong>Do</strong>Update the Anti-Spam engine to 3.13.3-118 or later. It does not need a reboot or a full software upgrade, but it only arrives automatically if automatic updates are on.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html">The Hacker News</a> · <a href="https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/">SecurityWeek</a> · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530">CVE-2026-131530</a></div>
+            </article>
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-142748</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html">NemesIIS on IIS is now on the exploited list, with attacks seen within hours</a></h3>
+              <p>We covered this IIS and classic ASP.NET bug yesterday. CISA has since added it to its exploited list, due December 12. Security firm Previdian saw 126 attempts from 16 addresses, which so far tested whether code runs rather than installing anything, and no successful break-in has been confirmed. It affects IIS servers running ASP.NET on .NET Framework. .NET 5 and later, and .NET Core, are not affected.</p>
+              <p class="do"><strong>Do</strong>Install the December 2026 .NET Framework update on every IIS server with ASP.NET, then restart.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html">The Hacker News</a> · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag high">CVSS 7.8</span><span class="tag mono">CVE-2026-52910</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910">A Linux kernel race lets a local user become root, and it is exploited</a></h3>
+              <p>A race in how the kernel frees a network filter program can corrupt memory and give an attacker with local access root. CISA's deadline is December 12. This matters on shared hosting and any server where untrusted code runs, such as CI runners. Install your distribution's kernel update and reboot. Source: NVD and the CISA catalog.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+          <div class="brief">
+              <div class="tags"><span class="tag wp">WordPress</span><span class="tag high">Still active</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html">ExtendThemes: the first confirmed break-in dates to December 6</a></h3>
+              <p>Following up on the eight ExtendThemes plugins from earlier this week: the attackers poisoned the plugin's remote notice feed, so a notice that runs JavaScript in wp-admin can create hidden administrator accounts. WordPress.org temporarily disabled downloads for six of the plugins. The Kubio fix is in 2.9.5.1 and the current version is 2.9.6. Update Kubio, remove the other seven until their authors ship fixes, and check each site for admin users you do not recognize.</p>
+            </div>
+            <article class="card">
+              <div class="tags"><span class="tag wp">WordPress</span><span class="tag crit">CVSS 9.8 to 10.0</span><span class="tag mono">4 CVEs</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126674">Four plugins let a stranger upload files or run code with no login</a></h3>
+              <p>HelpGent before 3.1.6 accepts uploaded PHP files from anyone (CVE-2026-126674, 9.8). Black-Desk before 1.10.14 lets anyone drop columns and rename database tables (CVE-2026-118044, 10.0). LocateAndFilter up to 1.7.1 allows remote code execution (CVE-2026-116625, 9.8). Infocob CRM Forms up to 2.7.0 accepts any uploaded file type (CVE-2026-130636, 9.8). None are known to be exploited, and install counts were not available to us.</p>
+              <p class="do"><strong>Do</strong>Update HelpGent to 3.1.6 and Black-Desk to 1.10.14. For LocateAndFilter and Infocob CRM Forms, check for a newer release and deactivate the plugin if none exists.</p>
+              <div class="sources">Sources: NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126674">CVE-2026-126674</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118044">CVE-2026-118044</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116625">CVE-2026-116625</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-130636">CVE-2026-130636</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+          <article class="card">
+              <div class="tags"><span class="tag high">Node.js</span><span class="tag high">CVSS 3.3 to 8.1</span><span class="tag mono">17 CVEs</span></div>
+              <h3><a href="https://patchstack.com/articles/nodejs-december-2026-security-release/">Node.js fixed 17 bugs, but most apps are not exposed</a></h3>
+              <p>Node.js 22.24.0, 24.24.0 and 26.15.0 shipped December 9 with 17 fixes in HTTP/2, TLS and crypto. Patchstack went through each one and found that none affects a typical app on default settings. You are exposed if Node itself serves HTTP/2 (for example CVE-2026-143941, 7.5, a crash from a reset stream), if you check client certificates (CVE-2026-143942, 8.1 by Patchstack's scoring, certificate swap during renegotiation), or if you parse untrusted PEM keys with stdin left open (CVE-2026-143948, 7.5, a freeze). Nine of the 17 follow up on earlier fixes that missed a case, so updating for November was not enough.</p>
+              <p class="do"><strong>Do</strong>Update to 22.24.0, 24.24.0 or 26.15.0. Start with any service that terminates HTTP/2 or client certificates itself.</p>
+              <div class="sources">Sources: <a href="https://patchstack.com/articles/nodejs-december-2026-security-release/">Patchstack</a> (summarizing the Node.js advisory) · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143941">CVE-2026-143941</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143942">CVE-2026-143942</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143948">CVE-2026-143948</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag">React</span><span class="tag">Next.js</span></div>
+              <h3>React and Next.js: nothing new today</h3>
+              <p>The React and Next.js blogs had no new posts, and the GitHub advisory feed showed none for <code>react</code>, <code>react-dom</code> or <code>next</code>. The Apache httpd fix in section 01 is today's Apache news.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+          <article class="card wide">
+              <div class="tags"><span class="tag high">CI secrets</span><span class="tag">GitHub</span></div>
+              <h3><a href="https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline">Attackers pushed secret-stealing code to Fivetran's Terraform provider, with no outside server</a></h3>
+              <p>StepSecurity reports that on December 8 and 9, three accounts with write access pushed six payloads to Fivetran's Terraform provider repository. The code encrypted CI secrets and left them in commits and job logs, so no outside server was needed. When a new workflow file did not run, the attacker switched to Go code that runs inside the existing test workflow. One dump is large enough that StepSecurity thinks it includes the release-signing key. It follows a similar attack on 12 HashiCorp repositories on December 5, though StepSecurity found nothing tying the two to one actor.</p>
+              <p class="do"><strong>Do</strong>If you use the Fivetran Terraform provider, treat releases around these dates as suspect until Fivetran confirms. Rotate secrets that your CI can reach, and require review for pushes from machine and personal accounts.</p>
+              <div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline">StepSecurity</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag">Browsers</span><span class="tag">Chrome 159</span></div>
+              <h3><a href="https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/">Chrome 159 and Firefox 162 patch 387 bugs, none known to be exploited</a></h3>
+              <p>Chrome 159 (159.0.8154.58) carries 273 security fixes, six of them critical. Firefox 162 fixes 114, and Firefox ESR 153.9 and 115.47 got fixes too. Both browsers update themselves, so confirm managed machines have restarted.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag">npm</span></div>
+              <h3><a href="https://socket.dev/blog/npm-batch-approval">npm's new batch approval hits limits for big monorepos</a></h3>
+              <p>npm lets maintainers approve up to 100 staged packages with one 2FA prompt. Babel and thi.ng maintainers report the 100 limit and a stall at 96 of 100, and publishing is not atomic, so a failure does not roll back packages already released. If you publish a monorepo, plan for partial releases.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+          <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.0 and 9.5</span><span class="tag mono">CVE-2026-95856</span><span class="tag mono">CVE-2026-95855</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-m9x7-h9px-p447">The CircleCI MCP server has two critical holes that expose your CI token</a></h3>
+              <p>An AI agent connected to the CircleCI MCP server can be tricked into running shell commands in your CI job: in the shared-token remote setup, a stranger on the network can do it with no login (9.5, fixed in 0.16.1). Separately, a malicious web page can use DNS rebinding to reach a local copy of the server and use your personal CircleCI token (9.0, fixed in 0.17.0). Either way, the attacker gets that token and your pipeline secrets.</p>
+              <p class="do"><strong>Do</strong>Upgrade <code>@circleci/mcp-server-circleci</code> to 0.17.0 or later and avoid the shared-token remote mode.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-m9x7-h9px-p447">GitHub advisory 1</a> · <a href="https://github.com/advisories/GHSA-jwj7-74jh-p5c4">GitHub advisory 2</a> · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95856">CVE-2026-95856</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95855">CVE-2026-95855</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 10.0</span><span class="tag mono">CVE-2026-129311</span><span class="tag mono">CVE-2026-85283</span><span class="tag mono">CVE-2026-85282</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-6mpw-63xj-mghh">Enclave, a sandbox for running AI-written JavaScript, has three more escapes</a></h3>
+              <p>Enclave runs code written by AI agents in a sandbox. Three more critical flaws let that code reach the host's real <code>Function</code> constructor and run commands on the server. Two affect <code>enclave-vm</code> before 2.15.0 (85283 and 85282, both 10.0), and one affects <code>@enclave-vm/core</code> before 2.19.0 (129311, 10.0). Yesterday's issue covered an earlier Enclave escape, so older fixes are not enough.</p>
+              <p class="do"><strong>Do</strong>Upgrade <code>@enclave-vm/core</code> to 2.19.0 or later, and treat any sandbox that runs model-written code as a weak boundary.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-6mpw-63xj-mghh">GitHub advisory</a> · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129311">CVE-2026-129311</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85283">CVE-2026-85283</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85282">CVE-2026-85282</a></div>
+            </article>
+            <div class="brief" style="grid-column:1/-1">
+              <div class="tags"><span class="tag">Worth reading</span></div>
+              <h3><a href="https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images">"Dolos" hides instructions for AI agents inside images</a></h3>
+              <p>Dark Reading describes a technique that hides malicious instructions in images to derail AI agents, a quieter cousin of prompt injection. We could not read the full article (the site blocks automated access), so this note rests on its summary only.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Upgrade Apache httpd to 2.4.72, or install your distribution's patched package.</li>
+            <li>Install the F5 BIG-IP APM hotfix and the Cisco Anti-Spam engine update, and the December .NET Framework update on IIS, all due December 12.</li>
+            <li>Update the Linux kernel on shared hosts and CI runners, then reboot.</li>
+            <li>Update Node.js to 22.24.0, 24.24.0 or 26.15.0.</li>
+            <li>Update HelpGent and Black-Desk, and remove or update the ExtendThemes plugins.</li>
+            <li>Upgrade the CircleCI MCP server and Enclave, and rotate CI secrets if you use Fivetran's Terraform provider.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145717">CVE-2026-145717</a> <span class="kev-yes">KEV 12-09</span><span class="meta">F5 BIG-IP APM with a VDI profile · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530">CVE-2026-131530</a> <span class="kev-yes">KEV 12-09</span><span class="meta">Cisco Secure Email Gateway, Anti-Spam engine before 3.13.3-118 · 6.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a> <span class="kev-yes">KEV 12-09</span><span class="meta">IIS and ASP.NET on .NET Framework · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910">CVE-2026-52910</a> <span class="kev-yes">KEV 12-09</span><span class="meta">Linux kernel BPF reuseport · 7.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144435">CVE-2026-144435</a> <span class="kev-yes">KEV 12-09</span><span class="meta">F5 AI Guardrails and Red Team before 10.160.5.1 · 8.5 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118044">CVE-2026-118044</a> <span class="meta">Black-Desk plugin before 1.10.14 · 10.0 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126674">CVE-2026-126674</a> <span class="meta">HelpGent plugin before 3.1.6 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116625">CVE-2026-116625</a> <span class="meta">LocateAndFilter plugin up to 1.7.1 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-130636">CVE-2026-130636</a> <span class="meta">Infocob CRM Forms plugin up to 2.7.0 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129311">CVE-2026-129311</a> <span class="meta">@enclave-vm/core before 2.19.0 · 10.0 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85283">CVE-2026-85283</a> <span class="meta">enclave-vm before 2.15.0 · 10.0 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85282">CVE-2026-85282</a> <span class="meta">enclave-vm before 2.15.0 · 10.0 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95856">CVE-2026-95856</a> <span class="meta">@circleci/mcp-server-circleci before 0.16.1 · 9.5 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95855">CVE-2026-95855</a> <span class="meta">@circleci/mcp-server-circleci before 0.17.0 · 9.0 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143942">CVE-2026-143942</a> <span class="meta">Node.js 22, 24, 26 before the Dec 9 releases · 7.5 v3.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143941">CVE-2026-143941</a> <span class="meta">Node.js HTTP/2 file responses · 7.5 v3.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143948">CVE-2026-143948</a> <span class="meta">Node.js crypto PEM parsing · 7.5 v3.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 10, 2026 05:03 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

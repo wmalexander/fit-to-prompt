@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-09"
+        lastUpdated: "2026-12-10"
     },
     issues: [
+        {
+            date: "2026-12-10",
+            issueNumber: 37,
+            title: "Apache fixes a critical HTTP/2 bug, and F5 and Cisco gateways are under attack",
+            summary: "Upgrade Apache httpd to 2.4.72, patch IIS and F5 BIG-IP APM, update the Cisco Anti-Spam engine, and move Node.js to 22.24.0, 24.24.0 or 26.15.0.",
+            url: "https://fittoprompt.com/security/issues/2026-12-10.html",
+            pressure: "high",
+            itemCount: 15
+        },
         {
             date: "2026-12-09",
             issueNumber: 36,
