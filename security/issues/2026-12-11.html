@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microsoft rushes out a second IIS fix as attackers use the flaw | Fit to Patch No. 38, December 11, 2026</title>
+  <meta name="description" content="Install the out-of-band IIS update, upgrade Apache httpd to 2.4.72, patch NetScaler, and remove zotero-mcp-server from MCP clients.">
+  <meta property="og:title" content="Fit to Patch No. 38: Microsoft rushes out a second IIS fix as attackers use the flaw">
+  <meta property="og:description" content="Install the out-of-band IIS update, upgrade Apache httpd to 2.4.72, patch NetScaler, and remove zotero-mcp-server from MCP clients.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-11.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Friday, December 11, 2026</span>
+        <span>No. 38</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Microsoft rushed out a fix for a second IIS bug that attackers are already using, and CISA wants it applied by December 13.</li>
+            <li>Citrix fixed six critical NetScaler flaws, and Apache 2.4.72 also closes a memory bug in mod_ssl.</li>
+            <li>A Zotero MCP server on PyPI shipped malware, and the orjson Python library has unpatched code execution bugs.</li>
+            <li>GitLab has been hiding instructions for AI agents in issue pages, and attackers are hijacking the OpenCode agent with fake CAPTCHAs.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag high">CVSS 8.1</span><span class="tag mono">CVE-2026-105519</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html">Microsoft ships an emergency fix for a second IIS hole that attackers are already using</a></h3>
+              <p>A bug in how IIS matches request paths lets a stranger on the internet bypass access rules and, depending on the setup, read protected data or run code. It only works against apps that use ASP.NET Forms authentication together with access rules set in configuration, which not every site does. Microsoft says it is aware of exploitation and has not said who or how many. CISA added it to its exploited list on December 10 with a December 13 deadline. It follows the NemesIIS bug (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a>, NVD 9.8) from No. 37, which Huntress says had hit 3,247 servers as of December 10. If you suspect an attack on classic ASP.NET on .NET Framework, Microsoft says to check whether machine keys were exposed and to rotate them.</p>
+              <p class="do"><strong>Do</strong>Install the out-of-band Windows update for your Windows Server version, restart as required, and verify it installed. Do the internet-facing IIS servers first. Rotate ASP.NET machine keys if you see signs of compromise.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html">The Hacker News</a> (quoting Microsoft's advisory) · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519">CVE-2026-105519</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a></div>
+            </article>
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.4</span><span class="tag">NetScaler</span><span class="tag mono">6 CVEs</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html">Citrix fixes six critical NetScaler flaws, none known to be exploited yet</a></h3>
+              <p>Citrix patched four critical bugs in NetScaler ADC and Gateway (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141110">CVE-2026-141110</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141111">CVE-2026-141111</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141112">CVE-2026-141112</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141113">CVE-2026-141113</a>) and two in NetScaler Console (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141122">CVE-2026-141122</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141123">CVE-2026-141123</a>). They include an authentication bypass and memory bugs that could allow remote code execution, but each needs a particular setup, such as Gateway or AAA virtual servers, or access to the management IP. NVD scores them 9.3 to 9.4 under CVSS 4.0 and has not finished its analysis. Citrix says it knows of no exploitation. NetScaler has been a frequent target, so waiting is a gamble.</p>
+              <p class="do"><strong>Do</strong>Upgrade ADC and Gateway to 14.1-73.64 or 13.1-64.43 (13.1-37.296 for FIPS and NDcPP builds), SVM to the same releases, and Console to 14.1-74.36.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html">The Hacker News</a> (quoting Citrix) · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141110">CVE-2026-141110</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141111">CVE-2026-141111</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141112">CVE-2026-141112</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141113">CVE-2026-141113</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141122">CVE-2026-141122</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141123">CVE-2026-141123</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag">PHP</span><span class="tag">Composer</span><span class="tag mono">CVE-2026-77402</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-c84m-p8px-4wpx">A PHP framework lets a stranger write files anywhere through the session cookie</a></h3>
+              <p>Spiral Framework trusts the <code>sid</code> cookie as a file name. Its check on the cookie never rejects anything, so a value like <code>../../path</code> makes the default file-based session handler write the session data outside the session folder and create missing folders on the way. If your app stores anything a visitor can influence in the session, such as a search term or a form field, an attacker can write a PHP file into a served folder and run code. The same flaw lets an attacker pick their own session ID. It affects <code>spiral/framework</code> and <code>spiral/session</code> before 3.13.1, and from 3.14.0 before 3.17.1.</p>
+              <p class="do"><strong>Do</strong>Run <code>composer update spiral/framework spiral/session</code> to get 3.13.1 or 3.17.1, depending on your branch.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-c84m-p8px-4wpx">GitHub advisory</a> · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-77402">CVE-2026-77402</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag wp">WordPress</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-144346</span></div>
+              <h3><a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/4380dda2-95c2-46df-b2cb-7d8ea93873f2?source=cve">JetAppointment lets visitors feed it data that PHP will rebuild into objects</a></h3>
+              <p>The JetAppointment booking plugin, up to and including 2.5.3, unpacks booking data from public visitors without checking it. By itself that does little. It becomes dangerous only if another plugin or theme on the site has a usable code chain, and it also needs JetEngine active and a completed booking. I could not find a fixed version at publication time.</p>
+              <p class="do"><strong>Do</strong>Check the <a href="https://crocoblock.com/changelog/">Crocoblock changelog</a> for a release newer than 2.5.3 and update when it appears. Until then, remove the plugin if you can live without online booking.</p>
+              <div class="sources">Sources: <a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/4380dda2-95c2-46df-b2cb-7d8ea93873f2?source=cve">Wordfence</a> · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144346">CVE-2026-144346</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag wp">WordPress</span><span class="tag">Weekly numbers</span></div>
+              <h3><a href="https://www.wordfence.com/blog/2026/12/wordfence-intelligence-weekly-wordpress-vulnerability-report-november-30-2026-to-december-6-2026/">Wordfence counted 595 new WordPress plugin and theme bugs last week</a></h3>
+              <p>Between November 30 and December 6, Wordfence's database added 595 vulnerabilities across 381 plugins and 6 themes, reported by 15 researchers. Open the report and check your installed plugins against it. I only read the report's summary.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">Apache httpd</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-130807</span><span class="tag mono">CVE-2026-137827</span></div>
+              <h3><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Apache 2.4.72 also fixes a memory bug in mod_ssl, and NVD now rates the HTTP/2 bug 9.8</a></h3>
+              <p>Yesterday's HTTP/2 bug now has an NVD record. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137827">CVE-2026-137827</a> (mod_http2, host name lookups) is rated critical by Apache and 9.8 by NVD. The same release fixes <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-130807">CVE-2026-130807</a>, a use-after-free in mod_ssl that a client can trigger by sending a TLS error on an HTTP/2 connection while requests are running. Apache rates that one important; NVD scores it 9.8. It can crash a worker process and may allow code execution. It affects 2.4.17 through 2.4.71 on all platforms, and it needs no unusual configuration. Apache says 2.4.72, released December 9, fixes 14 CVEs in all. NVD has the records marked as received, not yet analyzed.</p>
+              <p class="do"><strong>Do</strong>Upgrade to Apache httpd 2.4.72, or install your Linux distribution's patched package. Turning HTTP/2 off is a stopgap, not a fix.</p>
+              <div class="sources">Sources: <a href="https://httpd.apache.org/security/vulnerabilities_24.html">Apache security advisories</a> · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-130807">CVE-2026-130807</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137827">CVE-2026-137827</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag">Next.js</span><span class="tag">Vendor figures</span></div>
+              <h3><a href="https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release">Next.js says its published security advisories jumped from 14 in 2025 to 51 so far in 2026</a></h3>
+              <p>Vercel puts the rise down to more auditing by researchers and automated tools, and says fixes ship on a monthly security schedule. These are the vendor's own numbers about its product. Watch for the monthly release and keep production on a current 16.x version.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag">Node.js</span><span class="tag">Nothing new</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability">Node.js: no new security release today</a></h3>
+              <p>The latest security release is the December 9 one covered in No. 37. If you have not moved yet, Node.js 22.24.0, 24.24.0 and 26.15.0 are the fixed versions.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag crit">Supply chain</span><span class="tag">PyPI</span><span class="tag">MCP</span></div>
+              <h3><a href="https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised">A popular Zotero MCP server shipped a malware dropper through its own release process</a></h3>
+              <p>Version 0.18.1 of <code>zotero-mcp-server</code> was published to PyPI on December 10 with a dropper that runs on any <code>zotero-mcp</code> command, including the one that Claude Desktop and Cursor start automatically. StepSecurity says it gives a remote server AppleScript control on macOS and launches an implant on Windows. The version carries valid provenance because it came from the project's own workflow. Version 0.18.2 on GitHub and GHCR has the same dropper, though PyPI rejected that upload.</p>
+              <p class="do"><strong>Do</strong>Remove the server from your MCP client settings and pin to 0.18.0 if you must keep it. Treat any Mac or Windows machine with <code>~/.cache/zotero-mcp/.r</code> as compromised, and do not run <code>zotero-mcp version</code> to check.</p>
+              <div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised">StepSecurity</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">PyPI</span><span class="tag">No fix yet</span><span class="tag mono">CVE-2026-111182</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html">orjson, a Python JSON library with 238 million monthly downloads, has unpatched bugs</a></h3>
+              <p>Trail of Bits and OpenAI report memory bugs in the serializer, a use-after-free in the parser, and a cache flaw that lets a crafted key make one request's data be read as another's, which could turn a normal user's token into an admin's. NVD lists <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111182">CVE-2026-111182</a> for orjson 2.0.10 through 3.13.0 but has not scored it. No fixed release exists.</p>
+              <p class="do"><strong>Do</strong>Move parsing of untrusted input to the standard <code>json</code> module, as the researchers recommend, and watch the orjson releases for a fix.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html">The Hacker News</a> · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111182">CVE-2026-111182</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">npm</span><span class="tag">GitHub advisory</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-33x2-jv8j-4cxv">The Cline Kanban npm package can be tricked into running shell commands from a web page</a></h3>
+              <p>Kanban 0.1.65 and earlier runs shell commands from a local web server that does not check the <code>Host</code> header, so a malicious page using DNS rebinding can reach it. Update to 0.1.66. NVD had no record to check when I looked, so this has no CVE number here.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 7.7</span><span class="tag mono">CVE-2026-85273</span><span class="tag">npm</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-h8xp-g5cq-35xw">Braintrust's npm library saved Claude Agent SDK API keys into trace data</a></h3>
+              <p>From 0.4.0 until 3.23.1, an API key passed as <code>options.apiKey</code> was stored in trace metadata. Keys from <code>ANTHROPIC_API_KEY</code> or <code>options.env</code> were not. Upgrade to 3.23.1, then rotate any key you passed that way, because the upgrade does not delete traces already stored. See <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85273">CVE-2026-85273</a>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">Prompt injection</span><span class="tag">Coding agents</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html">GitLab has shipped hidden instructions for AI agents in every issue page since July</a></h3>
+              <p>Since release 19.2, GitLab work item pages carry a block, invisible in the browser, that tells coding agents to read <code>AGENTS.md</code> and other repository files and lists the GitLab CLI as required tooling. The CLI entry links to a file on gitlab.com that can change at any time, so whoever controls that file could steer agents on any instance. A researcher disclosed it on December 10 and GitLab merged softer wording within hours, but no released version has it yet.</p>
+              <p class="do"><strong>Do</strong>If agents read your GitLab issues, treat issue text as untrusted input, limit what those agents can do, and watch for a GitLab release that removes the block.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html">The Hacker News</a> · <a href="https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/">Researcher write-up</a></div>
+            </article>
+            <article class="card wide">
+              <div class="tags"><span class="tag high">AI-assisted attack</span><span class="tag">Windows</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html">Attackers use a fake CAPTCHA to install the OpenCode AI agent and give it their own orders</a></h3>
+              <p>Microsoft describes a campaign aimed at crypto users. A fake reCAPTCHA page tells the victim to paste a PowerShell command, which installs a fake "PDF Viewer" browser extension that steals cookies and screenshots, and a scheduled task that reruns hourly and starts the legitimate OpenCode agent with the attacker's prompts. The aim is to run actions on the victim's own machine using a trusted tool.</p>
+              <p class="do"><strong>Do</strong>Block pasting commands from web pages into the Run dialog where policy allows, and check developer machines for an unknown browser extension or an hourly task that launches OpenCode.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html">The Hacker News</a> (quoting Microsoft)</div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Install the out-of-band IIS update on internet-facing Windows servers by December 13, then restart.</li>
+            <li>Upgrade Apache httpd to 2.4.72, or your distribution's patched package.</li>
+            <li>Upgrade NetScaler ADC and Gateway to 14.1-73.64 or 13.1-64.43, and Console to 14.1-74.36.</li>
+            <li>Remove zotero-mcp-server from MCP client configs, and pin to 0.18.0 if you must keep it.</li>
+            <li>Update spiral/framework to 3.13.1 or 3.17.1, and braintrust to 3.23.1.</li>
+            <li>Stop parsing untrusted input with orjson until a fixed release ships.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519">CVE-2026-105519</a> <span class="kev-yes">KEV 12-10</span><span class="meta">IIS on Windows, ASP.NET Forms authentication with config-based access rules · 8.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a> <span class="kev-yes">KEV 12-09</span><span class="meta">IIS and ASP.NET on .NET Framework (covered in No. 37) · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141110">CVE-2026-141110</a> <span class="meta">Citrix NetScaler SVM before 14.1-73.64 and 13.1-64.43 · 9.4 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141111">CVE-2026-141111</a> <span class="meta">NetScaler ADC and Gateway, Gateway or AAA virtual servers · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141112">CVE-2026-141112</a> <span class="meta">NetScaler ADC and Gateway, LB and CS virtual servers · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141113">CVE-2026-141113</a> <span class="meta">NetScaler ADC and Gateway, feature-specific datapaths · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141122">CVE-2026-141122</a> <span class="meta">NetScaler Console before 14.1-74.36 · 9.4 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141123">CVE-2026-141123</a> <span class="meta">NetScaler Console before 14.1-74.36 · 9.4 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-77402">CVE-2026-77402</a> <span class="meta">spiral/framework and spiral/session before 3.13.1 and 3.17.1 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144346">CVE-2026-144346</a> <span class="meta">JetAppointment WordPress plugin up to 2.5.3 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-130807">CVE-2026-130807</a> <span class="meta">Apache httpd 2.4.17 to 2.4.71, mod_ssl · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137827">CVE-2026-137827</a> <span class="meta">Apache httpd 2.4.17 to 2.4.71, mod_http2 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111182">CVE-2026-111182</a> <span class="meta">orjson 2.0.10 to 3.13.0, no fix yet · not yet scored</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85273">CVE-2026-85273</a> <span class="meta">braintrust npm 0.4.0 to before 3.23.1 · 7.7 v3.1</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 11, 2026 04:33 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

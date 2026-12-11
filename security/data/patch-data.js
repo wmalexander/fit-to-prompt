@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-10"
+        lastUpdated: "2026-12-11"
     },
     issues: [
+        {
+            date: "2026-12-11",
+            issueNumber: 38,
+            title: "Microsoft rushes out a second IIS fix as attackers use the flaw",
+            summary: "Install the out-of-band IIS update by December 13, upgrade Apache httpd to 2.4.72, patch six critical Citrix NetScaler flaws, and remove the compromised zotero-mcp-server from MCP clients.",
+            url: "https://fittoprompt.com/security/issues/2026-12-11.html",
+            pressure: "high",
+            itemCount: 14
+        },
         {
             date: "2026-12-10",
             issueNumber: 37,
