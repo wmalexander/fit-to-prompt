@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-10",
-        lastPuzzleType: "wordsearch",
-        puzzleHistory: ["cryptogram", "acronym", "scramble", "wordsearch"]
+        lastUpdated: "2026-12-11",
+        lastPuzzleType: "crossword",
+        puzzleHistory: []
     },
     issues: [
+        {
+            date: "2026-12-11",
+            volume: 1,
+            issueNumber: 171,
+            title: "Nvidia\u2019s Stock Gives Back Its Huang Bump Entirely",
+            description: "Daily AI news roundup - December 11, 2026. Nvidia's stock gives back its Huang bump, the chip-war debate gets lost in the Nvidia spectacle, Fortune Brainstorm AI warns of a coming cyber hurricane, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-11.html",
+            storyCount: 20,
+            puzzleType: "crossword"
+        },
         {
             date: "2026-12-10",
             volume: 1,
