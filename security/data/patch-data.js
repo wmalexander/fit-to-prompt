@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-11"
+        lastUpdated: "2026-12-12"
     },
     issues: [
+        {
+            date: "2026-12-12",
+            issueNumber: 39,
+            title: "Attackers are hitting exposed Vite dev servers, and CISA now tracks it",
+            summary: "Upgrade Vite to 8.3.7, 8.2.5, 8.1.7, 7.3.8 or 6.4.6, update four WordPress plugins and Hestia Control Panel, and upgrade the CircleCI MCP server to 0.19.2.",
+            url: "https://fittoprompt.com/security/issues/2026-12-12.html",
+            pressure: "high",
+            itemCount: 15
+        },
         {
             date: "2026-12-11",
             issueNumber: 38,

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attackers are hitting exposed Vite dev servers, and CISA now tracks it | Fit to Patch No. 39, December 12, 2026</title>
+  <meta name="description" content="Upgrade Vite, update four WordPress plugins, patch Hestia Control Panel, and check your GitHub Enterprise Server signing key and CircleCI MCP setup.">
+  <meta property="og:title" content="Fit to Patch No. 39: Attackers are hitting exposed Vite dev servers, and CISA now tracks it">
+  <meta property="og:description" content="Upgrade Vite, update four WordPress plugins, patch Hestia Control Panel, and check your GitHub Enterprise Server signing key and CircleCI MCP setup.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-12.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Saturday, December 12, 2026</span>
+        <span>No. 39</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Attackers are breaking into exposed Vite dev servers, and CISA has told U.S. agencies to patch by December 14.</li>
+            <li>Four WordPress plugins have critical bugs, and fixed versions are already out.</li>
+            <li>GitHub now says about 4,300 internal repositories were copied in May, including a key that signs GitHub Enterprise Server updates.</li>
+            <li>The CircleCI MCP server can let anyone on your network run code in your CI, and a Convex dev tool can be tricked by a website.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.1</span><span class="tag mono">CVE-2026-140097</span><span class="tag ">Vite</span><span class="tag ">npm</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html">Attackers are breaking into Vite dev servers that are open to the network</a></h3>
+              <p>Vite is the build tool and local test server behind a lot of front-end projects. A flaw in the dev server lets a stranger send a crafted web request, read files on the machine and run commands. It only matters when the dev server can be reached from the network, which happens when it is started with the --host option or the server.host setting. NVD lists versions from 4.0.0 as affected.</p>
+              <p>VulnCheck, quoted by The Hacker News, says attacks began on December 1, less than a day after the CVE was published, and went straight for environment variables. Targets included keys for OpenAI, Anthropic and Gemini, Claude and Codex credential files, and AWS, Google Cloud, Kubernetes and GitHub tokens. Unit 42 saw the flaw used to install the Havoc remote-control tool. CISA added it to its exploited list on December 11 with a December 14 deadline for U.S. federal agencies.</p>
+              <p class="do"><strong>Do</strong>Upgrade Vite to 8.3.7, 8.2.5, 8.1.7, 7.3.8 or 6.4.6 (vite-plus to 1.5.1). Stop starting dev servers with --host on shared networks. If one was reachable, treat the keys on that machine as exposed and rotate them.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html">The Hacker News</a> (quoting Unit 42 and VulnCheck) · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097">CVE-2026-140097</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag wp">WordPress</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-144010</span><span class="tag mono">CVE-2026-141082</span><span class="tag mono">CVE-2026-143984</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144010">Three WordPress plugins can be tricked into unpacking untrusted data</a></h3>
+              <p>CartBounty (abandoned carts for WooCommerce), AutomatorWP and PDF for WPForms each have an object injection bug. That means the plugin unpacks data it should not trust, and an attacker can sometimes turn that into running code if another plugin or theme on the site provides the right pieces. NVD scores all three 9.8. The entries are short and do not say what access an attacker needs, so treat them as urgent until you know. None is listed as exploited.</p>
+              <p>The fixed versions are CartBounty 8.12, AutomatorWP 6.1.6 and PDF for WPForms 7.2.1. WordPress.org currently lists 8.12.1, 6.1.7 and 7.2.2.</p>
+              <p class="do"><strong>Do</strong>Update CartBounty to 8.12 or newer, AutomatorWP to 6.1.6 or newer, and PDF for WPForms to 7.2.1 or newer.</p>
+              <div class="sources">Sources: <a href="https://wordpress.org/plugins/woo-save-abandoned-carts/">CartBounty</a> · <a href="https://wordpress.org/plugins/automatorwp/">AutomatorWP</a> · <a href="https://wordpress.org/plugins/pdf-for-wpforms/">PDF for WPForms</a> · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144010">CVE-2026-144010</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141082">CVE-2026-141082</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143984">CVE-2026-143984</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag wp">WordPress</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-143989</span></div>
+              <h3><a href="https://wordpress.org/plugins/daggerhart-openid-connect-generic/">The OpenID Connect Generic Client login plugin has a privilege escalation bug</a></h3>
+              <p>This plugin lets WordPress sign users in through an outside login provider. NVD lists a privilege escalation flaw in every version before 3.11.7 and scores it 9.8. The entry gives no steps, and no vendor write-up was available when this was published, so check how your login setup uses the plugin.</p>
+              <p class="do"><strong>Do</strong>Update to 3.11.7 or newer, which is the current release on WordPress.org.</p>
+              <div class="sources">Sources: <a href="https://wordpress.org/plugins/daggerhart-openid-connect-generic/">WordPress.org plugin page</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143989">CVE-2026-143989</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag ">PHP</span><span class="tag mono">CVE-2026-84976</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-84976">Hestia Control Panel can give a stranger a root shell when its web terminal is on</a></h3>
+              <p>Hestia is a web hosting control panel. In versions 1.9.0 up to 1.9.6, with the optional web terminal switched on, someone with no login can plant text in a web request header that the terminal service later reads as the root user. The result is a root shell on the server.</p>
+              <p class="do"><strong>Do</strong>Update Hestia to the newest release and turn the web terminal off until you have. This bug is fixed in 1.9.6, but NVD lists other critical Hestia bugs from the same day that are only fixed in later versions.</p>
+              <div class="sources">Sources: NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-84976">CVE-2026-84976</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag ">Node.js</span><span class="tag ">SQL Server</span><span class="tag mono">CVE-2026-150443</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150443">The tedious SQL Server driver lets column names from users run their own SQL</a></h3>
+              <p>tedious is the SQL Server driver for Node.js. In versions 1.3.0 up to 20.4.2, a closing bracket in a column name passed to the bulk insert helper ends the name early, so an attacker can run their own statements with the app's database permissions. It only matters if your app builds those column names from user input.</p>
+              <p class="do"><strong>Do</strong>Upgrade tedious to 20.4.2 or newer, and never build column names from user input.</p>
+              <div class="sources">Sources: NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150443">CVE-2026-150443</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 7.4</span><span class="tag ">npm</span><span class="tag ">Express</span><span class="tag mono">CVE-2026-85710</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-qh3v-q696-68m4">A route cache mix-up in middleware-if-unless can skip your login check</a></h3>
+              <p>This small package decides when Express-style middleware runs. In version 1.6.0, two route lists with the same length and the same first and last entries share one cache entry. The second list then reuses the first one's rules, and a protected route can run without its authentication step.</p>
+              <p class="do"><strong>Do</strong>Upgrade middleware-if-unless to 1.6.1, and test that your protected routes still ask for a login.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-qh3v-q696-68m4">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85710">CVE-2026-85710</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 8.7</span><span class="tag ">Node.js</span><span class="tag mono">CVE-2026-150002</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150002">tinyhttp's sendFile can crash a server with one request</a></h3>
+              <p>Asking <code>res.sendFile()</code> for a directory name such as a single dot triggers an unhandled error that stops the whole Node.js process. Versions of @tinyhttp/send before 2.2.13 are affected, so upgrade to 2.2.13 or newer. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150002">CVE-2026-150002</a></p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 8.7</span><span class="tag ">Node.js</span><span class="tag mono">CVE-2026-150447</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150447">parse-nested-form-data can be made to freeze the event loop</a></h3>
+              <p>A form field name with a very large array index forces slow array cleanup that stalls the server for every visitor. Versions 1.0.0 up to 1.1.0 are affected, so upgrade to 1.1.0 or newer. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150447">CVE-2026-150447</a></p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag ">Node.js</span><span class="tag low">Nothing new</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability">Node.js: no new security release today</a></h3>
+              <p>The latest release flagged as a security release on nodejs.org is 26.15.0, and the Node.js blog's most recent security post is dated December 9. If you have not upgraded since that release, do it soon.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag ">React</span><span class="tag ">Apache</span><span class="tag low">Nothing new</span></div>
+              <h3><a href="https://httpd.apache.org/security/vulnerabilities_24.html">React, Next.js and Apache: nothing new today</a></h3>
+              <p>The React and Next.js blogs had no security posts and the feeds showed no new Apache advisories. Apache httpd 2.4.72, covered earlier this week, is still the version to be on.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag high">Supply chain</span><span class="tag ">GitHub</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html">GitHub says about 4,300 internal repositories were copied in May, some with customer information</a></h3>
+              <p>GitHub finished its review of the May attack and says the count is about 500 higher than first reported. The exposed material is mostly account setup, support and configuration records, sometimes with names and business contact details. GitHub says nothing hosted in customer organizations or repositories was touched. One copied repository held the private key that signs GitHub Enterprise Server update packages. GitHub replaced it in May and reports no misuse. The attack started with stolen npm tokens, led to a poisoned Nx Console extension build, and ended on a GitHub employee's laptop.</p>
+              <p class="do"><strong>Do</strong>If you run GitHub Enterprise Server, confirm you finished the signing key swap from the May 26 instructions. Check your organization's security contact mailbox for a notice.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html">The Hacker News</a> (summarizing GitHub's incident update) · <a href="https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/">SecurityWeek</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">Critical</span><span class="tag ">npm</span><span class="tag ">GitHub advisory</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-hmvv-g278-4x95">Convex Auth email and phone codes can be brute-forced to take over accounts</a></h3>
+              <p>@convex-dev/auth from 0.0.25 up to 0.0.98 has a weakness in its email and phone verification codes. A stranger can guess codes and sign in as another user. Apps that use codes for one-time sign-in, email checks or password resets should update, and the maintainers say not to try to work out whether your setup is exposed. Full details are due 30 days after the advisory. No CVE number has been assigned yet.</p>
+              <p class="do"><strong>Do</strong>Update @convex-dev/auth to 0.0.98 or newer.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-hmvv-g278-4x95">GitHub advisory</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.0</span><span class="tag ">MCP</span><span class="tag ">npm</span><span class="tag mono">CVE-2026-95858</span><span class="tag mono">CVE-2026-95857</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-xv5j-cwgj-22r4">The CircleCI MCP server can hand your CI to anyone on the network, and to a prompt injection</a></h3>
+              <p>The CircleCI MCP server lets AI assistants work with CI pipelines. In its remote mode with request tokens turned off, it keeps one organization-wide CircleCI token on the server and listens on all network interfaces by default. The host check it uses only stops browsers, so anyone on the network can call its tools. That includes starting a pipeline with any configuration, which runs code with your CI secrets. Versions 0.16.1 up to 0.19.2 are affected.</p>
+              <p>A separate bug in versions before 0.19.1 lets tool input read or write files anywhere the server can, including when the input comes from a prompt injection against the AI client. NVD scores it 8.8.</p>
+              <p class="do"><strong>Do</strong>Upgrade @circleci/mcp-server-circleci to 0.19.2, which refuses to start in the unsafe setup. Keep it bound to localhost unless request tokens are on.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-xv5j-cwgj-22r4">GitHub advisory (remote access)</a> · <a href="https://github.com/advisories/GHSA-4pxc-9x5p-39fc">GitHub advisory (file access)</a> · NVD <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95858">CVE-2026-95858</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95857">CVE-2026-95857</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">Dev tooling</span><span class="tag ">AI agents</span><span class="tag ">npm</span><span class="tag ">GitHub advisory</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-qw8j-4xj7-6f28">A malicious website can take over Convex's local dev server, including in agent mode</a></h3>
+              <p>In convex 1.41.0 up to 1.48.0, the local dashboard that <code>npx convex dev</code> starts in anonymous mode answers any hostname. A web page can use DNS rebinding to read the deployment's admin key, then deploy code that runs on the developer's computer. Convex cloud, self-hosted and logged-in local deployments are not affected.</p>
+              <p class="do"><strong>Do</strong>Upgrade convex to 1.48.0 or newer and restart npx convex dev.</p>
+              <div class="sources">Sources: <a href="https://github.com/advisories/GHSA-qw8j-4xj7-6f28">GitHub advisory</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag ">Worth reading</span><span class="tag ">Research</span></div>
+              <h3><a href="https://portswigger.net/research/dom-invader-v3">PortSwigger rewrites DOM Invader, and an AI agent can now drive it</a></h3>
+              <p>DOM Invader is the Burp browser tool for finding DOM-based XSS. Version 3 adds scans for DOM clobbering and URL parameters, checks whether an exploit really runs, shows what a page's Content Security Policy and Trusted Types will block, and exposes a command API for AI agents. It ships in Burp 2026.12.2.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 12, 2026 04:32 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
