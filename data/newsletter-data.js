@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-11",
-        lastPuzzleType: "crossword",
+        lastUpdated: "2026-12-12",
+        lastPuzzleType: "cryptogram",
         puzzleHistory: []
     },
     issues: [
+        {
+            date: "2026-12-12",
+            volume: 1,
+            issueNumber: 172,
+            title: "OpenAI Says GPT-6.3 Astra Now Natively Understands Video and Audio",
+            description: "Daily AI news roundup - December 12, 2026. GPT-6.3 Astra goes native on video and audio, Elizabeth Warren readies an AI crackdown, OpenAI pushes its Jony Ive device to 2027, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-12.html",
+            storyCount: 19,
+            puzzleType: "cryptogram"
+        },
         {
             date: "2026-12-11",
             volume: 1,
