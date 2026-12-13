@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-12"
+        lastUpdated: "2026-12-13"
     },
     issues: [
+        {
+            date: "2026-12-13",
+            issueNumber: 40,
+            title: "A better-auth bug lets strangers reset passwords; a Fortinet flaw is exploited",
+            summary: "A critical better-auth flaw can hand a stranger someone else's account, CISA's Fortinet FortiAnalyzer and FortiManager deadline is today, and two WordPress plugins allow uploads or admin sign-ups without a login.",
+            url: "https://fittoprompt.com/security/issues/2026-12-13.html",
+            pressure: "high",
+            itemCount: 15
+        },
         {
             date: "2026-12-12",
             issueNumber: 39,

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A better-auth bug lets strangers reset passwords; a Fortinet flaw is exploited | Fit to Patch No. 40, December 13, 2026</title>
+  <meta name="description" content="A critical better-auth flaw can hand a stranger someone else's account, CISA's Fortinet deadline is today, and two WordPress plugins allow uploads or admin sign-ups without a login.">
+  <meta property="og:title" content="Fit to Patch No. 40: A better-auth bug lets strangers reset passwords; a Fortinet flaw is exploited">
+  <meta property="og:description" content="A critical better-auth flaw can hand a stranger someone else's account, CISA's Fortinet deadline is today, and two WordPress plugins allow uploads or admin sign-ups without a login.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-13.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Sunday, December 13, 2026</span>
+        <span>No. 40</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+                        <li>A critical bug in the better-auth login library for Node.js lets a stranger reset another user's password, and the fix is version 1.7.16.</li>
+            <li>Fortinet FortiAnalyzer and FortiManager have a 9.8 flaw that CISA says is being exploited, with a federal deadline of today.</li>
+            <li>Two WordPress plugins, Zombify and Simple User Registration, can let visitors with no login upload files or create administrator accounts.</li>
+            <li>HashiCorp says some HCP Terraform customers were affected by its breach, and an AI attack tool is now hunting for secrets on unpatched IIS servers.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.1</span><span class="tag mono">CVE-2026-150674</span><span class="tag mono">CVE-2026-150675</span><span class="tag ">better-auth</span><span class="tag ">npm</span></div>
+              <h3><a href="https://github.com/better-auth/better-auth/security/advisories">The better-auth login library can let a stranger reset someone else's password</a></h3>
+              <p>better-auth is a login library for JavaScript and TypeScript apps. In versions 1.3.7 up to 1.7.16, its email one-time-code feature can be fooled by an email address that differs only by an accented letter. On a database that ignores accents when it matches text, the attacker asks for a reset, the code goes to the victim's account, and the attacker gets it. The result is a full account takeover with no password needed.</p>
+              <p>A second flaw, in the separate @better-auth/electron package, lets someone who already knows a user's password skip two-factor login in the desktop sign-in flow. Both are rated 9.1 under CVSS 4.0, and neither is listed as exploited yet.</p>
+              <p class="do"><strong>Do</strong>Upgrade better-auth and @better-auth/electron to 1.7.16, or to 1.8.0-beta.5 if you are on the 1.8 beta line. Check whether your database matches email addresses without regard to accents.</p>
+              <div class="sources">Sources: <a href="https://github.com/better-auth/better-auth/security/advisories">better-auth advisories</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150674">CVE-2026-150674</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150675">CVE-2026-150675</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2025-8387</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-8387">The Zombify plugin lets visitors upload any file to the server</a></h3>
+              <p>Zombify's upload handler does not check file types, so someone with no login can put a PHP file on the server, which can lead to full control of the site. NVD lists every version up to and including 1.7.5 as affected.</p>
+              <p class="do"><strong>Do</strong>Update Zombify to a release newer than 1.7.5. If the plugin page shows no newer release, deactivate and delete it.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-8387">CVE-2025-8387</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 8.8</span><span class="tag mono">CVE-2026-9020</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-9020">The Simple User Registration plugin lets anyone sign up as an administrator</a></h3>
+              <p>The sign-up form passes the visitor's chosen role straight to WordPress without checking it. A stranger can register an account with the administrator role and take over the site. NVD lists every version up to and including 6.8.</p>
+              <p class="do"><strong>Do</strong>Update Simple User Registration to a release newer than 6.8, or remove the plugin. Review the Users screen for administrators you do not recognize.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-9020">CVE-2026-9020</a></div>
+            </article>
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-147577</span><span class="tag ">Fortinet</span></div>
+              <h3><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Fortinet FortiAnalyzer and FortiManager have an exploited login bypass that can run code</a></h3>
+              <p>These are management consoles for Fortinet network gear, so they matter most to teams that run their own network. A request to the web interface can skip authentication and run code. NVD lists FortiAnalyzer and FortiManager 7.6.8 and 8.0.1 through 8.0.2, including the Cloud editions.</p>
+              <p>CISA added it to its exploited list on December 10 and set a December 13 deadline for U.S. federal agencies, which is today. The ransomware field in the CISA entry says Unknown.</p>
+              <p class="do"><strong>Do</strong>Follow Fortinet's advisory for your version today. Keep the management interface off the public internet, and check it for signs of a break-in before and after you patch.</p>
+              <div class="sources">Sources: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147577">CVE-2026-147577</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">CVSS 8.1</span><span class="tag mono">CVE-2026-121654</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://plugins.trac.wordpress.org/changeset/3822615/complianz-gdpr/trunk/functions.php">Complianz cookie consent can leak files from the server to a visitor with no login</a></h3>
+              <p>Complianz is a widely used cookie consent plugin. A visitor can post a comment whose author name carries a crafted image address. The plugin fetches what is at that address, converts it to an image, and the result shows the text of a file from the server. NVD lists versions up to and including 7.5.8.</p>
+              <p>NVD says the file read needs a server that uses ImageMagick 6 with its SVG support turned on, so not every site is exposed. NVD's references include a WordPress.org code change to the plugin that touches the affected code.</p>
+              <p class="do"><strong>Do</strong>Update Complianz to a release newer than 7.5.8. If you cannot update yet, ask your host whether ImageMagick 6 SVG support is on.</p>
+              <div class="sources">Sources: <a href="https://plugins.trac.wordpress.org/changeset/3822615/complianz-gdpr/trunk/functions.php">WordPress.org plugin code</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121654">CVE-2026-121654</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 7.5</span><span class="tag mono">CVE-2026-92614</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-92614">Events Manager can be used to trick an admin into handing over a site key</a></h3>
+              <p>The plugin includes a sign-in feature that lets an attacker register a fake app and show a consent screen on the real site. If a logged-in administrator approves it, WordPress issues a long-lived application password to the attacker. NVD lists versions up to and including 7.4.3.</p>
+              <p class="do"><strong>Do</strong>Update Events Manager to a release newer than 7.4.3. Open Users, then your profile, and revoke application passwords you do not recognize.</p>
+              <div class="sources">Sources: <a href="https://plugins.trac.wordpress.org/browser/events-manager/tags/7.4.3/classes/lib/wp-oauth-app-passwords/src/Endpoints/Register.php#L15">WordPress.org plugin code</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-92614">CVE-2026-92614</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag med">CVSS 6.4</span><span class="tag mono">CVE-2026-76575</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76575">Jetpack has a stored script flaw reachable by contributors</a></h3>
+              <p>A shortcode setting in Jetpack is not cleaned properly, so a user with contributor access can plant script that runs when someone opens the page. NVD lists versions up to and including 16.2, so update to a newer release. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76575">CVE-2026-76575</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">CVSS 7.5</span><span class="tag mono">CVE-2026-150603</span><span class="tag mono">CVE-2026-150602</span><span class="tag mono">CVE-2026-150608</span><span class="tag ">nvm</span><span class="tag ">Node.js</span></div>
+              <h3><a href="https://github.com/nvm-sh/nvm/releases/tag/v0.42.0">nvm 0.42.0 fixes three ways an untrusted project or download could run code on your machine</a></h3>
+              <p>nvm is the tool many developers use to switch between Node.js versions. Three flaws affect versions through 0.41.0. Running nvm commands inside a folder that has a hostile .npmrc file can change how npm behaves. The installer can pick up a hostile copy of itself from the folder you run it in. And two overlapping installs of the same Node.js version can swap the downloaded file after its checksum passes.</p>
+              <p>The download problem needs an attacker who controls a mirror that serves files separately from their checksums. The other two need you to work inside an untrusted checkout. The 0.42.0 release also now refuses a file whose checksum cannot be verified, which can break installs from a mirror that does not publish checksums.</p>
+              <p class="do"><strong>Do</strong>Upgrade nvm to 0.42.0 on developer machines and CI images. Until then, avoid running nvm commands inside repositories or archives you do not trust.</p>
+              <div class="sources">Sources: <a href="https://github.com/nvm-sh/nvm/releases/tag/v0.42.0">nvm v0.42.0 release</a> · <a href="https://github.com/nvm-sh/nvm/security/advisories/GHSA-4gjg-3xjc-m52h">advisory</a> · <a href="https://github.com/nvm-sh/nvm/security/advisories/GHSA-54hj-mm25-7846">advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150602">CVE-2026-150602</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150603">CVE-2026-150603</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150608">CVE-2026-150608</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag ">Node.js</span><span class="tag low">Nothing new</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability">Node.js: no new security release today</a></h3>
+              <p>The Node.js security feed had no new post in the last day. If you have not applied the most recent security release listed on that page, do it soon.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag ">React</span><span class="tag ">Next.js</span><span class="tag ">Apache</span><span class="tag low">Nothing new</span></div>
+              <h3><a href="https://nextjs.org/blog">React, Next.js and Apache: nothing new today</a></h3>
+              <p>The React and Next.js blogs had no new security post in the last day, and none of today's candidate advisories hit Apache httpd, Tomcat or Struts.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag high">Breach</span><span class="tag ">Terraform</span><span class="tag ">CI</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html">HashiCorp says some HCP Terraform customers were affected, and the service is still offline</a></h3>
+              <p>HashiCorp's hosted Terraform service has been down since Wednesday after unauthorized access. Yesterday the company said a small group of customers were affected and that it has told them directly. It has not said whether any stored secrets were taken. HCP Terraform can hold state files, variables, cloud credentials and access tokens.</p>
+              <p>Separately, an earlier attack on the company's build systems pushed secret-stealing code to 12 of its GitHub repositories, according to Aikido. HashiCorp says it found no sign of its signing key being stolen, and software that customers run themselves is not affected.</p>
+              <p class="do"><strong>Do</strong>If you use HCP Terraform, check for a direct notice from HashiCorp, list the credentials stored in your workspaces, and be ready to rotate them. Pin Terraform dependencies with lock files and pause automatic upgrades for now.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html">The Hacker News</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag med">Research</span><span class="tag ">S3</span><span class="tag ">CDN</span></div>
+              <h3><a href="https://portswigger.net/research/pwned-as-intended">A proxy that signs S3 requests can let attackers rewrite how your files are served</a></h3>
+              <p>PortSwigger's new research shows that some sites sit a proxy in front of Amazon S3 that signs requests with its own credentials. Then a visitor can add a query parameter such as response-content-type and change how the file is delivered. A harmless JavaScript file can be served as a web page, and a shared cache can store the changed copy for everyone.</p>
+              <p>The same write-up covers header mistakes in Envoy and several Akamai setups. It is research on common configuration mistakes, not a single product bug.</p>
+              <p class="do"><strong>Do</strong>Check whether your S3 proxy or CDN passes through query parameters that start with response-. Strip them, or allow only the ones you need, and keep them out of your cache key.</p>
+              <div class="sources">Sources: <a href="https://portswigger.net/research/pwned-as-intended">PortSwigger Research</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-142748</span><span class="tag ">ASP.NET</span><span class="tag ">IIS</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html">Attackers are using an AI tool to hunt for secrets on servers hit by the NemesIIS flaw</a></h3>
+              <p>This is a follow-up to the IIS flaw we covered earlier this week. Microsoft says it saw an AI attack framework called ARTEX in many of the break-ins. On one server the first command ran about a second after the attacker's code was compiled, and the search for machine keys, database passwords and cloud credentials ran for the next 21 minutes. Microsoft does not say whether the searches worked.</p>
+              <p>The flaw affects classic ASP.NET on the .NET Framework, not ASP.NET Core or .NET 5 and later. CISA lists it as exploited, with ransomware use marked Known. The point for defenders is that patching does not remove access an attacker already got by stealing machine keys.</p>
+              <p class="do"><strong>Do</strong>Install Tuesday's .NET Framework update and Thursday's separate IIS update, then reboot. On any server you suspect was reached, replace the ASP.NET machine keys and rotate credentials stored on it.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html">The Hacker News</a> (quoting Microsoft) · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag med">AI bug hunting</span><span class="tag mono">CVE-2026-3854</span></div>
+              <h3><a href="https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/">AI-assisted hunting pushed GitHub bug bounty payouts near $1 million this year</a></h3>
+              <p>GitHub says it paid $967,280 from January through November, up from $756,278 for all of 2025, on 4,100 reports. It credits AI-assisted researchers in part and now asks for a working proof of concept. Its record $100,000 award went to Wiz for CVE-2026-3854, a code-execution bug in GitHub Enterprise Server fixed in releases such as 3.14.25, 3.15.20, 3.16.16 and 3.17.13. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3854">CVE-2026-3854</a></p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag low">Worth reading</span><span class="tag ">AI agents</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/">Video-game lures slowed AI attack agents in a vendor experiment</a></h3>
+              <p>Tracebit, which sells deception tools, planted games such as Tetris and NetHack in a test AWS environment with a fake credential as the prize. Agents that played took 74.2 minutes on average to finish instead of 27.6, and they hit 21% fewer goals. Stronger models often skipped the games, and the figures come from the vendor about its own approach.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+                        <li>Upgrade better-auth and @better-auth/electron to 1.7.16 or newer.</li>
+            <li>Apply Fortinet's fix for FortiAnalyzer and FortiManager, since today is CISA's deadline.</li>
+            <li>Update or remove Zombify and Simple User Registration on every WordPress site you run.</li>
+            <li>Update Complianz, Events Manager and Jetpack past the versions listed above.</li>
+            <li>Upgrade nvm to 0.42.0 on developer machines and CI images.</li>
+            <li>If you run classic ASP.NET on IIS, confirm both Microsoft updates are installed and replace machine keys where you suspect a break-in.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+                        <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147577">CVE-2026-147577</a> <span class="kev-yes">KEV 12-10</span><span class="meta">FortiAnalyzer and FortiManager 7.6.8, 8.0.1 to 8.0.2 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a> <span class="kev-yes">KEV 12-09</span><span class="meta">Microsoft .NET Framework (classic ASP.NET on IIS) · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150674">CVE-2026-150674</a> <span class="meta">better-auth 1.3.7 before 1.7.16 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150675">CVE-2026-150675</a> <span class="meta">@better-auth/electron before 1.7.16 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-8387">CVE-2025-8387</a> <span class="meta">Zombify up to 1.7.5 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-9020">CVE-2026-9020</a> <span class="meta">Simple User Registration up to 6.8 · 8.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121654">CVE-2026-121654</a> <span class="meta">Complianz up to 7.5.8 · 8.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-3854">CVE-2026-3854</a> <span class="meta">GitHub Enterprise Server, fixed in 3.14.25 and later lines · 8.7 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-92614">CVE-2026-92614</a> <span class="meta">Events Manager up to 7.4.3 · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150603">CVE-2026-150603</a> <span class="meta">nvm 0.2.0 to 0.41.0 · 7.5 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150602">CVE-2026-150602</a> <span class="meta">nvm 0.14.0 to 0.41.0 · 7.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150608">CVE-2026-150608</a> <span class="meta">nvm 0.2.0 to 0.41.0 · 7.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76575">CVE-2026-76575</a> <span class="meta">Jetpack up to 16.2 · 6.4 v3.1</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 13, 2026 04:33 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
