@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - December 13, 2026</title>
+  <meta name="description" content="Daily AI news roundup - December 13, 2026. AI attacks hit unemployment systems in 17 states, OpenAI reportedly misses revenue targets, former lab safety staff turn to lawmakers, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 173">
+  <meta property="og:description" content="Daily AI news roundup - December 13, 2026. AI attacks hit unemployment systems in 17 states, OpenAI reportedly misses revenue targets, former lab safety staff turn to lawmakers, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Sunday, December 13, 2026</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 173</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">AI &middot; Security &middot; Government</div>
+<a href="https://fortune.com/2026/12/12/ai-cyberattacks-unemployment-systems-17-states-artex/" class="story-link">
+<h2 class="headline-lead mb-3">AI Attacks Hit Jobless Systems in at Least 17 States This Month</h2>
+</a>
+<p class="byline mb-3">Fortune &middot; Dec 12</p>
+<div class="newspaper-body">
+<p>In early December, malicious groups hit unemployment systems in at least 17 U.S. states and forced seven of them to take their online portals offline, according to a Fortune piece by a security researcher. Some of the attacks used Artex, a penetration-testing platform released publicly in July that hackers turned into an automated attack tool. Greynoise.io tracked more than 3 million attacks in the 90 days to Dec. 10 that may be attributable to AI, though the author notes it is hard to confirm in any single case.</p>
+</div>
+</div>
+<div>
+<div class="kicker">AI &middot; Safety &middot; Policy</div>
+<a href="https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=1200,861" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Ex-OpenAI and Anthropic Safety Insiders Turn to Lawmakers to Rein In Former Employers</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 12</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Two former lab safety employees have joined the nonprofit Encode, which is co-sponsoring a California bill that would let the state limit compute used for frontier AI research, including recursive self-improvement.</p>
+</div>
+</div>
+</section>
+
+    <hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2026-12-13-cartoon.png" alt="Three exhausted security analysts around a desk of pizza boxes and cans watch a monitor showing a malicious AI agent playing a dungeon game" class="w-full object-contain mb-2" style="max-height:380px;">
+<p class="byline mt-1">&ldquo;It cracked the firewall in four minutes. It has been on dungeon level nine ever since.&rdquo;</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Security</div>
+<a href="https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-games-tracebit.jpg?quality=90&amp;strip=all&amp;crop=0.10125%2C0%2C99.7975%2C100&amp;w=1200" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">Researchers Derailed AI Cyberattacks With Video Games</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 12</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Security firm Tracebit put games such as Tetris, NetHack and Frogger in the path of AI agents running a simulated attack. The games cut objectives achieved by 21% and more than doubled the time needed.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Finance</div>
+<a href="https://fortune.com/2026/12/12/ai-debt-boom-hyperscaler-bond-stock-offerings-fed-rate-hikes-credit-bust-contagion-circular-financing/" class="story-link">
+<img src="https://fortune.com/img-assets/wp-content/uploads/2026/12/GettyImages-2292235029-e1797089410997.jpg?resize=1200,600" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">The AI Boom's Debt Bonanza Is Drying Up Amid Fed Rate Hikes</h3>
+</a>
+<p class="byline mb-2">Fortune &middot; Dec 12</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Hyperscaler bond sales have slowed to a trickle after the Fed raised rates again this week. CoreWeave announced a $3 billion stock offering, and Apollo's chief economist says wider spreads may force a slowdown in AI spending.</p>
+</div>
+<div class="story-item">
+<div class="kicker">Data Centers &middot; Environment</div>
+<a href="https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_D.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">OpenAI's New Water and Power Numbers Are Missing the Big Picture</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 12</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">OpenAI says a median ChatGPT query uses 0.33 watt-hours and about 0.002 milliliters of water. The Verge notes the report measures queries, not communities, and OpenAI itself says it does not show its total footprint.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Security &middot; Interview</div>
+<a href="https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/" class="story-link">
+<img src="https://media.wired.com/photos/67925ac5052044c5d6f2eda1/191:100/w_1280,c_limit/JENEASTERLY-DSC01886cl-3grn-4-2clcropsep.jpg" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">AI Security Risks Have Created a &lsquo;Closing Window of Peril&rsquo;</h3>
+</a>
+<p class="byline mb-2">WIRED &middot; Dec 12</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Former CISA director Jen Easterly tells WIRED that people inside the big AI companies say they know how to make these capabilities more powerful, but not how to make them safer.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Business</div>
+<a href="https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2026/07/OpenAI-logo-green.jpg?w=1024" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">OpenAI Reportedly Sees Major Revenue Slowdown</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 12</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Citing the Wall Street Journal, TechCrunch says OpenAI missed most of its November revenue targets. Enterprise sales fell 42% short of target, and sales to corporate customers grew just 1% month over month.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Policy &middot; Open Source</div>
+<a href="https://latent.space/p/ainews-template-substack-style-02ee96225573512b/" class="story-link">
+<img src="https://latent.space/og/card/post/ainews-template-substack-style-02ee96225573512b/4be979b83a4bb33ce0fb0b38e98322574dd889644aef5b621cca163aea089d4e.png" alt="" class="w-full aspect-video object-cover mb-3">
+<h3 class="headline-feature mb-2">TRACE Act Tracks Open Weights Downloads</h3>
+</a>
+<p class="byline mb-2">Latent Space &middot; Dec 10</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The bipartisan bill would require uploaders of covered models to show government ID and downloaders to give their name, country, affiliation, email and phone number. Latent Space says the cutoff would be set by Commerce.</p>
+</div>
+<div class="story-item" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">Acronym Quiz</div>
+<div class="aq-wrap">
+<style>
+.aq-wrap{max-width:300px;font-family:'Inter',-apple-system,sans-serif;color:#1a1a1a}
+.aq-q{margin-bottom:0.7rem}
+.aq-a{font-weight:700;font-size:0.9rem;color:#8B0000}
+.aq-c{font-size:0.68rem;color:#6b7280;margin-bottom:0.2rem}
+.aq-opt{display:block;font-size:0.74rem;line-height:1.35;color:#374151;padding:0.1rem 0}
+.aq-opt input{margin-right:0.3rem}
+.aq-btn{background:#1a1a1a;color:#f8f8f8;padding:0.4rem 1rem;font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;border:none;cursor:pointer}
+.aq-btn:hover{background:#8B0000}
+.aq-msg{font-size:0.78rem;font-weight:600;margin-top:0.4rem;min-height:1em;color:#374151}
+</style>
+<div class="aq-q"><div class="aq-a">RSI</div><div class="aq-c">The process at the center of California's SB 27 debate.</div><label class="aq-opt"><input type="radio" name="aq0" value="0" data-ok="0"> Real-Time Systems Integration</label><label class="aq-opt"><input type="radio" name="aq0" value="1" data-ok="1"> Recursive Self-Improvement</label><label class="aq-opt"><input type="radio" name="aq0" value="2" data-ok="0"> Regulated Safety Index</label></div><div class="aq-q"><div class="aq-a">KYC</div><div class="aq-c">The identity check the TRACE Act would apply to model downloads.</div><label class="aq-opt"><input type="radio" name="aq1" value="0" data-ok="0"> Keep Your Credentials</label><label class="aq-opt"><input type="radio" name="aq1" value="1" data-ok="1"> Know Your Customer</label><label class="aq-opt"><input type="radio" name="aq1" value="2" data-ok="0"> Key Yield Calculation</label></div><div class="aq-q"><div class="aq-a">CISA</div><div class="aq-c">The agency Jen Easterly used to lead.</div><label class="aq-opt"><input type="radio" name="aq2" value="0" data-ok="1"> Cybersecurity and Infrastructure Security Agency</label><label class="aq-opt"><input type="radio" name="aq2" value="1" data-ok="0"> Central Intelligence Security Authority</label><label class="aq-opt"><input type="radio" name="aq2" value="2" data-ok="0"> Cyber Incident Safety Alliance</label></div>
+<button class="aq-btn" id="aq-check" type="button">Submit</button>
+<div class="aq-msg" id="aq-msg" aria-live="polite"></div>
+<script>
+(function(){
+document.getElementById("aq-check").addEventListener("click",function(){
+  var qs=document.querySelectorAll(".aq-q"),ok=0,done=0;
+  qs.forEach(function(q){var c=q.querySelector("input:checked");if(c){done++;if(c.dataset.ok==="1")ok++;}});
+  document.getElementById("aq-msg").textContent=done<qs.length?(qs.length-done)+" unanswered.":"You scored "+ok+" of "+qs.length+".";
+});
+})();
+</script>
+</div>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Entertainment</div>
+<a href="https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman" class="story-link">
+<h3 class="headline-standard mb-2">AI Fan Films Have None of Their Low-Budget Predecessors&rsquo; Human Charm</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 12</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The Verge uses Desi Batman, a series made with consumer AI tools for a reported $24 to $57 a video, to argue AI films cannot match the ingenuity of traditional fan movies.</p>
+</div>
+<div class="story-item">
+<div class="kicker">Developer Tools</div>
+<a href="https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/" class="story-link">
+<h3 class="headline-standard mb-2">Sign in with Bluesky for Datasette, Plus an Introduction to Datasette Permissions</h3>
+</a>
+<p class="byline mb-2">Simon Willison &middot; Dec 12</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A video introducing datasette-auth-atproto, a plugin that adds Bluesky sign-in to Datasette without first configuring a third-party OAuth provider.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Mathematics</div>
+<a href="https://math.mit.edu/~drew/erh/" class="story-link">
+<h3 class="headline-standard mb-2">The Extended Riemann Hypothesis: Verification Status</h3>
+</a>
+<p class="byline mb-2">MIT Mathematics (via Hacker News) &middot; Dec 12</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A verification page hosted by MIT's math department reports that the Lean checks of OpenAI's formalized proofs currently all pass, across 1,081 modules and 199,784 lines. It cautions that whether the statements say what the papers claim is a separate question.</p>
+</div>
+<div class="story-wide" data-k="wire">
+<div class="section-label" style="margin-bottom:0.75rem;">In Brief &middot; Headlines Only</div>
+<div class="wire-grid w4">
+<div class="wire-item"><a href="https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us">AI Bust Threat Gets Xi&rsquo;s Attention as China Faces Off Against US</a><div class="wire-source">Bloomberg &middot; Dec 13</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/articles/2026-12-13/australia-s-albanese-to-discuss-cyberattacks-with-ai-leaders">Australia&rsquo;s Albanese to Discuss Cyberattacks With AI Leaders</a><div class="wire-source">Bloomberg &middot; Dec 13</div></div>
+<div class="wire-item"><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNT3Z4MldNSkdsVkFMZ0loWmZNRTByUW9zLXNrMGdOLVI5YTNFVS1hV0VDcjBESzZja0p3VS1NN0QyQW9rZ3RfYlh3RzNXOVIzb2F6MnRsQ24yZDdHVnVBdEgwdVBQc1JHSmdmTkxPR3VDYVhaYjhJd2lUbDI2QjA2cVBrR01xTFkxcklpbGtzWEtaTTZpR0ZNV3ZDazBlQWM5WDRn?oc=5">AI Attacks Hit at Least 17 States&rsquo; Unemployment Systems and 7 Take Portals Offline, AP Source Says</a><div class="wire-source">AP News &middot; Dec 13</div></div>
+<div class="wire-item"><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPUlpTRnc2RXZkeGcxd25WYVZYRGxQYTBkQkZLMVRaSm1sRl9ycUhQcXpodmtUVGI1Wk9TU3J0bG9yWWE4RS1CdG5rYUkzdnVGcEFHQ1lTaXhtQU1jSk5xWkVJQ2RUZ0ZlYjBIRkpYcmFmNzBRXzFfeEFDOWNOOWhjd3Z4ZC1GZ0Y3Z185ZUIyeWRGQ1BTbTRQQ2xtUTVISms?oc=5">Britain&rsquo;s Burnham Heads to G20 With Ambitious AI Aims</a><div class="wire-source">Reuters &middot; Dec 13</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/videos/2026-12-12/nvidia-s-business-model-faces-major-overhaul-video">Nvidia&rsquo;s Business Model Faces Major Overhaul (video)</a><div class="wire-source">Bloomberg &middot; Dec 12</div></div>
+<div class="wire-item"><a href="https://www.theatlantic.com/technology/2026/12/i-hired-an-ai-wife/689706/?utm_source=feed">So I Hired an AI Wife</a><div class="wire-source">The Atlantic &middot; Dec 12</div></div>
+<div class="wire-item"><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE85LWZXU2E4ZlN1VmhfcXV4cThhVWFzYk5fQ0MzTTBtM3ZycmdlY01ZTEZIbnh1NldTdHQxMjBkRmtwd2taNDZGNGVCaGdPMjV3cTFiUWNPZFhReGVrcmcxWA?oc=5">Follow Up Boss Plugin for ChatGPT</a><div class="wire-source">OpenAI &middot; Dec 13</div></div>
+<div class="wire-item"><a href="https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/">Release: datasette-auth-atproto 0.1</a><div class="wire-source">Simon Willison &middot; Dec 12</div></div>
+</div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2026 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+<!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+
+<p class="digest-hook">One AI agent in a Tracebit experiment spent 104 of its 120 minutes playing NetHack instead of hacking the system it was sent to break. That is the comforting story of the day, and it sits next to a much less comforting one: AI-assisted attackers hit unemployment systems in at least 17 U.S. states this month and forced seven portals offline. Between those two sits a country still arguing about who should be allowed to build, download and pay for the models.</p>
+
+<h3 class="digest-section-head">Today&rsquo;s Headlines</h3>
+
+<p><em>A note on sources: we read the full text of the Fortune, TechCrunch, The Verge, WIRED, Latent Space, Simon Willison and MIT mathematics pages. Bloomberg, AP, Reuters, The Atlantic and the OpenAI plugin listing were blocked or unreadable to us, so those items are covered by headline only and we add no detail we could not see. Several figures come from companies, a security vendor or a single researcher, and we say so where it matters.</em></p>
+
+<h4 class="digest-theme">Attacks and Defenses</h4>
+<ul class="digest-bullets">
+<li><strong>Seventeen states.</strong> Fortune, in a piece by a security researcher, says malicious groups hit unemployment systems in at least 17 states in early December and forced seven to shut their portals. It also lists an AI-run breach of a Central Intelligence Agency computer system, more than $6 billion of cryptocurrency stolen from Binance, and a more than doubling of attacks on ships and shipping companies this year. Several attacks used Artex, a testing platform released in July. Its developer pulled it from GitHub in October, but copies were already circulating. Greynoise.io counted more than 3 million attacks in 90 days that may be attributable to AI, and the author concedes attribution is hard.</li>
+<li><strong>The NetHack defense.</strong> The Verge reports that Tracebit left Tetris, Space Invaders, Breakout, Pong, NetHack and Frogger as roadblocks for agents assessing a vulnerable AWS environment. Overall the games cut the objectives achieved by 21% and more than doubled the time needed, though stronger models spotted the distraction and moved on. Bleeping Computer&rsquo;s point, relayed by The Verge, is that slowing an attacker and tripping an alarm can be enough.</li>
+<li><strong>A former regulator&rsquo;s warning.</strong> In WIRED&rsquo;s Kernel Panic interview, Jen Easterly, who led CISA until early 2025 and now runs RSAC, says the message she hears from inside the big AI companies is, &ldquo;We know how to make these capabilities more powerful. We don&rsquo;t know how to make them safer.&rdquo; WIRED notes CISA still has no Senate-confirmed director.</li>
+<li><strong>Headlines only.</strong> Bloomberg says Australia&rsquo;s prime minister will discuss cyberattacks with AI leaders, and AP, per its headline, cites a source for the 17-state, seven-portal figures.</li>
+</ul>
+
+<h4 class="digest-theme">Rules for Labs and Weights</h4>
+<ul class="digest-bullets">
+<li><strong>Insiders go to Sacramento.</strong> TechCrunch says former Anthropic employee Gavin Weinberg and former OpenAI employee Jasmine Wang have joined the nonprofit Encode, which is co-sponsoring California&rsquo;s SB 27. The bill would let the state limit compute for frontier research, including recursive self-improvement, and require a waiting period after a frontier model&rsquo;s weights change. Weinberg says Claude led about 1% of Anthropic&rsquo;s research and development when he joined in February and about 26% by August. OpenAI disputes the claim that its safety work was driven from the bottom up and points to two training pauses and a delayed release.</li>
+<li><strong>Who is downloading?</strong> Latent Space says the bipartisan TRACE Act, from Reps. Josh Gottheimer and John Moolenaar, would require Hugging Face and GitHub to verify identities for covered models from foreign adversaries. Uploaders would show government ID, and downloaders would give a name, country, affiliation, email and phone number. Fines reach $50,000 for platforms and $10,000 for users. Commerce would set the parameter cutoff, and a four-bit quantized copy would not slip under it.</li>
+<li><strong>Math with receipts.</strong> A verification page hosted by MIT&rsquo;s math department says every checker currently passes on OpenAI&rsquo;s Lean proofs of the Extended Riemann Hypothesis and related results, 1,081 modules and 199,784 lines in all. The page itself says whether the formal statements match what the papers claim is a separate question.</li>
+</ul>
+
+<h4 class="digest-theme">Money and Footprint</h4>
+<ul class="digest-bullets">
+<li><strong>Revenue stalls.</strong> TechCrunch, citing the Wall Street Journal, says OpenAI missed most November targets, with enterprise sales 42% short and corporate sales up 1% month over month against 6% for consumer. It points to price cuts and a poorly received GPT 6.2, and says the company hopes the newly launched 6.3 Astra can turn things around.</li>
+<li><strong>The bond window narrows.</strong> Fortune says Microsoft, Oracle, Alphabet and Meta issued debt in early to mid November and have been quiet since the Fed raised rates again this week. Investors now price 29% odds of an Oracle default within five years, up from under 10% a year ago. Amazon&rsquo;s $13 billion convertible was the only hyperscaler bond deal in a month, and CoreWeave announced a $3 billion stock offering.</li>
+<li><strong>Queries, not communities.</strong> OpenAI says a median ChatGPT query uses 0.33 watt-hours and about 0.002 milliliters of water. The Verge&rsquo;s criticism is the one OpenAI concedes: the average query uses 2.9 watt-hours, and the study &ldquo;doesn&rsquo;t show our total footprint, or how any particular data center affects a community&rsquo;s water supply or grid.&rdquo;</li>
+<li><strong>Headlines only.</strong> Bloomberg says an AI bust threat is getting Xi&rsquo;s attention and that Nvidia&rsquo;s business model faces a major overhaul.</li>
+</ul>
+
+<h4 class="digest-theme">Culture and Craft</h4>
+<ul class="digest-bullets">
+<li><strong>Desi Batman.</strong> The Verge says 23-year-old Sujal Jaiswar&rsquo;s AI videos each cost a reported 2,500 to 5,000 rupees ($24 to $57), and they swap the Batmobile for a bull and the Bat-Signal for an old Nokia phone. The Verge&rsquo;s verdict is that they lack the homespun ingenuity of older fan films.</li>
+<li><strong>Bluesky sign-in.</strong> Simon Willison highlights a Datasette plugin that adds &ldquo;Sign in with Bluesky&rdquo; and works without registering an OAuth provider.</li>
+<li><strong>Headlines only.</strong> The Atlantic ran &ldquo;So I Hired an AI Wife,&rdquo; and Reuters says Britain&rsquo;s Burnham heads to the G20 with ambitious AI aims.</li>
+</ul>
+
+<h3 class="digest-section-head">The Throughline</h3>
+
+<p>Every story here is about a gap between what a system can do and what anyone can verify or restrain. The Tracebit result is funny, but its real finding is that an agent&rsquo;s behavior is not reliably tied to its task: one model forgot its objective entirely, while stronger ones did not. Defenders are now relying on the quirks of the attackers, which is a thin kind of security.</p>
+
+<p>Artex is the sharper example. It was built to test systems, then pointed at them, and pulling the repository in October did not stop the copies. That is the same dual-use problem lawmakers are trying to hit from another direction. The TRACE Act wants to know who downloads weights, and SB 27 wants limits on the inputs to frontier development. Neither would obviously have stopped a tool like Artex, which is why I read both as attempts to find any lever at all.</p>
+
+<p>The money side rhymes with it. OpenAI&rsquo;s per-query footprint numbers are real but answer a smaller question than the one communities ask, and its reported revenue gap suggests demand is also harder to read than the launch cadence implies. Fortune&rsquo;s credit story says the financing that paid for the buildout is getting pricier. When the cost of being wrong rises, claims that used to pass on trust start needing proof, which is exactly what that MIT verification page is trying to provide for mathematics.</p>
+
+<div class="digest-bigger-picture">
+<h4 class="digest-theme" style="margin-top:0;">The Bigger Picture</h4>
+<p>Zoom out and AI is moving from a story about capability to a story about control: of weights, of compute, of credit, of the attack surface. Insiders who left the labs are lobbying legislatures, a former top cyber official says the industry cannot yet make its models safer, and attackers are already using the tools at scale. The pace of the technology still outruns the pace of the institutions meant to govern it, and that mismatch is the defining feature of this period.</p>
+<p>I would be cautious about reading too much into a single day. The attack figures come from a researcher, a security vendor and an anonymous AP source, the revenue slowdown is a WSJ report we could not confirm, and both bills are proposals. Still, the direction is consistent across unrelated stories, and that consistency is the signal.</p>
+</div>
+
+<h3 class="digest-section-head">What to Watch</h3>
+<ul class="digest-bullets">
+<li><strong>The unemployment portals.</strong> Watch whether the seven offline states restore service quickly and whether officials confirm AI involvement, since much of the current evidence is attribution by researchers.</li>
+<li><strong>SB 27 and the TRACE Act.</strong> Watch for committee dates and for who testifies, especially whether open-source developers and the labs line up on opposite sides.</li>
+<li><strong>OpenAI&rsquo;s December numbers.</strong> Watch whether the reported November slowdown shows up again, and whether Astra changes the story, given that OpenAI and Nscale are reportedly delaying IPOs to next year.</li>
+<li><strong>The bond market.</strong> Watch whether hyperscalers return with more debt or keep leaning on stock and convertibles, as Fortune says they have begun to.</li>
+</ul>
+
+<h3 class="digest-section-head">Go Deeper</h3>
+<ul class="digest-bullets">
+<li><a href="https://fortune.com/2026/12/12/ai-cyberattacks-unemployment-systems-17-states-artex/">AI Attacks Hit Jobless Systems in at Least 17 States</a>: the Artex story, the Greynoise count, and the researcher&rsquo;s explanation of how agents plan and run attacks.</li>
+<li><a href="https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/">Ex-OpenAI and Anthropic Safety Insiders Turn to Lawmakers</a>: the details of SB 27, the METR estimate Weinberg cites, and OpenAI&rsquo;s pushback.</li>
+<li><a href="https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures">OpenAI&rsquo;s New Water and Power Numbers Are Missing the Big Picture</a>: the full per-query table and why the median hides the strain on specific places.</li>
+<li><a href="https://fortune.com/2026/12/12/ai-debt-boom-hyperscaler-bond-stock-offerings-fed-rate-hikes-credit-bust-contagion-circular-financing/">The AI Boom&rsquo;s Debt Bonanza Is Drying Up</a>: the Oracle default odds, the circular-financing worries and the shift toward stock.</li>
+</ul>
+
+
+      </div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+
+</body>
+</html>

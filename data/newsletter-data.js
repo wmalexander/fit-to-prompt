@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-12",
-        lastPuzzleType: "cryptogram",
-        puzzleHistory: []
+        lastUpdated: "2026-12-13",
+        lastPuzzleType: "acronym",
+        puzzleHistory: ["acronym"]
     },
     issues: [
+        {
+            date: "2026-12-13",
+            volume: 1,
+            issueNumber: 173,
+            title: "AI Attacks Hit Jobless Systems in at Least 17 States This Month",
+            description: "Daily AI news roundup - December 13, 2026. AI attacks hit unemployment systems in 17 states, OpenAI reportedly misses revenue targets, former lab safety staff turn to lawmakers, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-13.html",
+            storyCount: 19,
+            puzzleType: "acronym"
+        },
         {
             date: "2026-12-12",
             volume: 1,
