@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-13",
-        lastPuzzleType: "acronym",
-        puzzleHistory: ["acronym"]
+        lastUpdated: "2026-12-14",
+        lastPuzzleType: "crossword",
+        puzzleHistory: ["acronym", "crossword"]
     },
     issues: [
+        {
+            date: "2026-12-14",
+            volume: 1,
+            issueNumber: 174,
+            title: "OpenAI Astra 6.3 Off to Strong Start After Prior Model\u2019s Stumble",
+            description: "Daily AI news roundup - December 14, 2026. OpenAI's Astra 6.3 gets a strong start, Anthropic's CEO says none of its models is too dangerous to release, a U.N. report on AI and child harm, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-14.html",
+            storyCount: 9,
+            puzzleType: "crossword"
+        },
         {
             date: "2026-12-13",
             volume: 1,
