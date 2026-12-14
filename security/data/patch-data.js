@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-13"
+        lastUpdated: "2026-12-14"
     },
     issues: [
+        {
+            date: "2026-12-14",
+            issueNumber: 41,
+            title: "Attackers are planting a backdoor through Vite dev servers, and Popup Maker is compromised",
+            summary: "Attackers are using the Vite dev server bug to steal AI coding tool logins, Wordfence reports a supply chain compromise in the Popup Maker plugin, and the AI Hulud worm is poisoning agent settings files in GitHub repositories.",
+            url: "https://fittoprompt.com/security/issues/2026-12-14.html",
+            pressure: "high",
+            itemCount: 9
+        },
         {
             date: "2026-12-13",
             issueNumber: 40,

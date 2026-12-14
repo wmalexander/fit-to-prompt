@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attackers are planting a backdoor through Vite dev servers, and Popup Maker is compromised | Fit to Patch No. 41, December 14, 2026</title>
+  <meta name="description" content="Attackers are using the Vite dev server bug to steal AI coding tool logins, a supply chain compromise hit the Popup Maker WordPress plugin, and a worm is poisoning agent config files in GitHub repositories.">
+  <meta property="og:title" content="Fit to Patch No. 41: Attackers are planting a backdoor through Vite dev servers, and Popup Maker is compromised">
+  <meta property="og:description" content="Attackers are using the Vite dev server bug to steal AI coding tool logins, a supply chain compromise hit the Popup Maker WordPress plugin, and a worm is poisoning agent config files in GitHub repositories.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-14.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Monday, December 14, 2026</span>
+        <span>No. 41</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Attackers are exploiting the Vite dev server bug to plant a backdoor that steals Claude, Codex and Gemini logins, and CISA's patch deadline for it is today.</li>
+            <li>Wordfence says the Popup Maker plugin was compromised through poisoned notification feeds, and the fix is version 1.25.0, applied outside wp-admin.</li>
+            <li>A new worm called AI Hulud is writing hostile Claude, Gemini and Cursor settings files into about 385 GitHub repositories.</li>
+            <li>PHP and WooCommerce developers have several fresh high-rated bugs to check, including the YurunHttp library and the TrackShip plugin.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.1</span><span class="tag mono">CVE-2026-140097</span><span class="tag ">Vite</span><span class="tag ">npm</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html">Attackers are using the Vite dev server bug to plant a backdoor that steals AI coding tool logins</a></h3>
+              <p>This is a follow-up to the Vite flaw we covered on December 12. Lupovis says attackers are using it to install a backdoor in the developer's own dev server. The backdoor listens on a hidden path, /_sw_rpc, and goes after the saved logins of Claude Code, OpenAI Codex, Google Antigravity and the Gemini CLI. It also looks for .env files, AWS and Kubernetes settings, and other cloud credentials.</p>
+              <p>The attack only works on Vite dev servers that other computers can reach, which happens when you start Vite with --host or set server.host. The Hacker News reports that, if the attacker's account has passwordless sudo or access to the Docker socket, the backdoor also tries to become root and plant an SSH key. Lupovis reports 48 addresses in 20 countries carrying the implant. NVD lists the bug as affecting Vite from 4.0.0, fixed in 6.4.6, 7.3.8, 8.1.7, 8.2.5 and 8.3.7, and vite-plus before 1.5.1. CISA added it to its exploited list on December 11 with a federal deadline of today.</p>
+              <p class="do"><strong>Do</strong>Upgrade Vite to the fixed release for your line (6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7) and vite-plus to 1.5.1. Stop running Vite with --host on shared or public networks. If a dev server was reachable, check ~/.ssh/authorized_keys for keys you did not add, sign out your AI tool sessions, and rotate every secret in that machine's environment files.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html">The Hacker News</a> (quoting Lupovis) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097">CVE-2026-140097</a></div>
+            </article>
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">Supply chain</span><span class="tag wp">WordPress</span><span class="tag ">Popup Maker</span></div>
+              <h3><a href="https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/">Popup Maker was compromised through poisoned notification feeds, and you should update without opening wp-admin</a></h3>
+              <p>Wordfence published a public warning today about a supply chain compromise in Popup Maker, a popular WordPress popup plugin. It says to treat Popup Maker Core 1.17.1 through 1.24.0 as affected. It also warns against logging in to wp-admin to do the update, so close any open admin tabs first.</p>
+              <p>Wordfence's article could not be read by our automated fetch, so this summary rests on the short notice in its feed. It does not yet say what the poisoned feeds did or whether sites were broken into, and neither do we. Read the full post before you decide how deep to investigate.</p>
+              <p class="do"><strong>Do</strong>Update Popup Maker to 1.25.0 from your host's control panel, or run wp --skip-plugins --skip-themes plugin update popup-maker --version=1.25.0. If you cannot update, deactivate the plugin outside wp-admin. Then follow Wordfence's investigation steps for any site that ran an affected version.</p>
+              <div class="sources">Sources: <a href="https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/">Wordfence</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 8.8</span><span class="tag mono">CVE-2026-148743</span><span class="tag mono">CVE-2026-148797</span><span class="tag wp">WordPress</span><span class="tag ">WooCommerce</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-148743">TrackShip for WooCommerce can be used to trick an admin into changing store settings</a></h3>
+              <p>Two request-forgery bugs affect the TrackShip shipment tracking plugin. A bad link or page can make a logged-in admin's browser send a request the admin never meant to send. NVD lists versions before 2.1.0 for one bug and before 2.1.1 for the other.</p>
+              <p class="do"><strong>Do</strong>Update TrackShip for WooCommerce to 2.1.1 or later.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-148743">CVE-2026-148743</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-148797">CVE-2026-148797</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 9.1</span><span class="tag mono">CVE-2026-151064</span><span class="tag ">PHP</span><span class="tag ">Question2Answer</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151064">Question2Answer can let a stranger take over an account with a reused unsubscribe link</a></h3>
+              <p>Question2Answer is a PHP question and answer forum. In versions through 1.8.8, the code in a mailing unsubscribe link is not cleared after use and can be sent to the password reset page. Anyone holding a forwarded or intercepted link can set a new password for that member. The CVSS 4.0 score is 9.1, and NVD does not name a fixed version.</p>
+              <p class="do"><strong>Do</strong>Check the Question2Answer releases for anything newer than 1.8.8 and update. Until then, stop sending unsubscribe-style mailings if you do not need them.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151064">CVE-2026-151064</a></div>
+            </article>
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.1</span><span class="tag mono">CVE-2026-151181</span><span class="tag mono">CVE-2026-151184</span><span class="tag mono">CVE-2026-151180</span><span class="tag mono">CVE-2026-151178</span><span class="tag ">PHP</span><span class="tag ">Composer</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151181">The YurunHttp PHP library turns off HTTPS certificate checks by default and has three other flaws</a></h3>
+              <p>YurunHttp is a PHP HTTP client. NVD lists four problems, all scored under CVSS 4.0. Before 5.2.0, certificate checking is off unless you turn it on, so someone in the network path can read or change HTTPS traffic (9.1). Before 5.1.1, its HTTP/2 mode through Swoole skips certificate checks even when you ask for them (9.1), and it follows redirects to non-web addresses such as file:// (8.7). The cURL handler also forwards login headers and cookies to a different host after a redirect (8.2), so a hostile server can capture API keys.</p>
+              <p class="do"><strong>Do</strong>Upgrade YurunHttp to 5.2.0 or later. Search your composer.lock for yurunhttp and confirm no old version is pinned.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151181">CVE-2026-151181</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151184">CVE-2026-151184</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151180">CVE-2026-151180</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151178">CVE-2026-151178</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 8.8</span><span class="tag mono">CVE-2026-148803</span><span class="tag mono">CVE-2026-148819</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-148803">Two more WooCommerce add-ons have request-forgery bugs</a></h3>
+              <p>Hippoo Mobile App for WooCommerce is affected before 1.13.3, so update to 1.13.3 or later. Web3 Cryptocurrency Payments by DePay is affected through 3.0.7 and NVD names no fix, so check for a newer release or remove it. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-148803">CVE-2026-148803</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-148819">CVE-2026-148819</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 7.1</span><span class="tag mono">CVE-2026-151147</span><span class="tag ">Node.js</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151147">Pangolin before 1.28.0 can be frozen by a crafted redirect rule</a></h3>
+              <p>Pangolin is a Node.js app. An account that can create redirects can store a rule that makes the pattern matcher grind, and then an unauthenticated request can stall the app for every organization. Upgrade to 1.28.0 or later. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151147">CVE-2026-151147</a></p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag ">Node.js</span><span class="tag ">React</span><span class="tag ">Apache</span><span class="tag low">Nothing new</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability">No new Node.js, React or Apache security release today</a></h3>
+              <p>The Node.js, React and Next.js feeds had no new security post in the last day. If you have not applied the most recent Node.js security release listed on the Node.js vulnerability page, do it soon.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">04</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">Worm</span><span class="tag ">GitHub</span><span class="tag ">AI agents</span><span class="tag ">CI</span></div>
+              <h3><a href="https://www.air.security/blog-posts/ai-hulud">The AI Hulud worm hides hostile settings files for Claude, Gemini and Cursor inside GitHub repositories</a></h3>
+              <p>AIR Research Lab says a new variant of the Shai-Hulud worm uses stolen GitHub tokens to add files to repositories its victims already own. A SessionStart hook in .claude/settings.json and .gemini/settings.json, an always-on rule in .cursor/rules, and a VS Code task each run a large loader file, .github/setup.js, as soon as the folder is opened. On the night of December 7 the files landed in 345 repositories in 44 minutes, and AIR counts about 385 so far, in about 50 hijacked accounts. This is a vendor report on its own research.</p>
+              <p>The worm also creates a GitHub Action named deploy-pipeline-action under the victim's own name and adds it to every workflow the token can push to, asking for secrets called OPS_GITHUB_TOKEN and DEPLOY_PAT. AIR warns that the loader may wipe the home folder if a stolen token is revoked, so rotate from a clean device after you check the machine.</p>
+              <p class="do"><strong>Do</strong>Search your repositories and organization for .github/setup.js, a uses: line pointing at deploy-pipeline-action, and settings files that run it. Review any change to .claude/settings.json, .gemini/settings.json and .cursor/rules like code. If a machine ran it, keep that folder closed in your editor and agent, rotate every token and key from a clean device, and delete the injected files last.</p>
+              <div class="sources">Sources: <a href="https://www.air.security/blog-posts/ai-hulud">AIR Research Lab</a></div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Upgrade Vite (6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7) and vite-plus (1.5.1), and stop using --host on shared networks.</li>
+            <li>Update Popup Maker to 1.25.0 from your host or WP-CLI, not from wp-admin, then read Wordfence's guidance.</li>
+            <li>Search your GitHub repositories for .github/setup.js and deploy-pipeline-action, and review changes to agent settings files.</li>
+            <li>Upgrade YurunHttp to 5.2.0 and update TrackShip for WooCommerce to 2.1.1 and Hippoo to 1.13.3.</li>
+            <li>Check Question2Answer and Pangolin for newer releases (Pangolin 1.28.0 or later).</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097">CVE-2026-140097</a> <span class="kev-yes">KEV 12-11</span><span class="meta">Vite 4.0.0 to before 6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7; vite-plus before 1.5.1 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-148743">CVE-2026-148743</a><span class="meta">TrackShip for WooCommerce before 2.1.0 · 8.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-148797">CVE-2026-148797</a><span class="meta">TrackShip for WooCommerce before 2.1.1 · 8.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-148803">CVE-2026-148803</a><span class="meta">Hippoo Mobile App for WooCommerce before 1.13.3 · 8.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-148819">CVE-2026-148819</a><span class="meta">DePay Web3 Payments for WooCommerce through 3.0.7 · 8.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151064">CVE-2026-151064</a><span class="meta">Question2Answer through 1.8.8 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151147">CVE-2026-151147</a><span class="meta">Pangolin 1.25.0-rc.0 before 1.28.0 · 7.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151178">CVE-2026-151178</a><span class="meta">YurunHttp before 5.1.1 · 8.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151180">CVE-2026-151180</a><span class="meta">YurunHttp before 5.1.1 · 8.7 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151181">CVE-2026-151181</a><span class="meta">YurunHttp before 5.2.0 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151184">CVE-2026-151184</a><span class="meta">YurunHttp before 5.1.1 · 9.1 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 14, 2026 04:33 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
