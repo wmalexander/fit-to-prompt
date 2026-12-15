@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-14",
-        lastPuzzleType: "crossword",
-        puzzleHistory: ["acronym", "crossword"]
+        lastUpdated: "2026-12-15",
+        lastPuzzleType: "scramble",
+        puzzleHistory: ["acronym", "crossword", "scramble"]
     },
     issues: [
+        {
+            date: "2026-12-15",
+            volume: 1,
+            issueNumber: 175,
+            title: "Oracle Thumbs Its Nose at AI Bears, Says It\u2019s \u2018Fully Funded\u2019 Through 2030 for Its AI Build Out",
+            description: "Daily AI news roundup - December 15, 2026. Oracle says it is fully funded through 2030 and resold Microsoft's abandoned GPUs, GPT-6.3 Astra shows off video and 3D skills, China's humanoid robot lead, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-15.html",
+            storyCount: 20,
+            puzzleType: "scramble"
+        },
         {
             date: "2026-12-14",
             volume: 1,
