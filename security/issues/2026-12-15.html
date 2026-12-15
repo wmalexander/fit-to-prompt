@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A worm now hunts unpatched IIS servers, and two WordPress plugins allow takeovers | Fit to Patch No. 42, December 15, 2026</title>
+  <meta name="description" content="A self-spreading worm is scanning for unpatched IIS and ASP.NET servers, two WordPress plugins allow account takeover with no fix named yet, and Apache CXF has a critical deserialization bug.">
+  <meta property="og:title" content="Fit to Patch No. 42: A worm now hunts unpatched IIS servers, and two WordPress plugins allow takeovers">
+  <meta property="og:description" content="A self-spreading worm is scanning for unpatched IIS and ASP.NET servers, two WordPress plugins allow account takeover with no fix named yet, and Apache CXF has a critical deserialization bug.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-15.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Tuesday, December 15, 2026</span>
+        <span>No. 42</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>A worm called NemesIIS Autohunt is now scanning the internet for IIS servers that missed Microsoft's December 8 .NET update, and a second IIS flaw is being used with it.</li>
+            <li>The Front End Users and UserPro WordPress plugins both let an unauthenticated visitor take over or create administrator access, and neither record names a fixed version.</li>
+            <li>Apache CXF fixed a critical Java deserialization bug in 4.2.5, 4.1.10 and 3.6.14, and the tedious SQL Server driver for Node fixed a freeze bug in 20.4.1.</li>
+            <li>Investigators say an AI penetration-testing agent hit about 80 US government servers in 13 hours, and Google's MCP Toolbox has a critical missing-login bug.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-142748</span><span class="tag ">IIS</span><span class="tag ">ASP.NET</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/">A self-spreading worm is now scanning for unpatched IIS and ASP.NET servers</a></h3>
+              <p>We have covered NemesIIS since December 9, and the story has changed. ESET describes a new worm, NemesIIS Autohunt, that picks a random block of internet addresses, scans ports 80 and 443, fingerprints each server it finds, and tries to exploit it on its own. The flaw is a code injection bug in the .NET Framework that lets a stranger run code on an IIS server over the network. Microsoft patched it on December 8, and CISA added it to its exploited list on December 9. Huntress counted at least 3,395 servers in 3,066 organizations hit as of December 12, and Censys saw 554,431 ASP.NET services still on unpatched builds on December 11.</p><p>A second Microsoft flaw is now being used alongside it. IIS2Bleed (CVE-2026-145705, rated 7.5) is an out-of-bounds read in the Windows HTTP.sys driver that can leak the contents of web.config, including the machineKey that ASP.NET uses to sign and encrypt sessions. Etherscan said attackers used both flaws against some of its servers. It is not on the CISA list as of this check, and Previdian reported only 74 attempts against it so far. Patching does not remove an attacker who is already inside.</p>
+              <p class="do"><strong>Do</strong>Install the December 8 .NET Framework security updates and the December 10 emergency IIS updates, then reboot. On any server that was reachable from the internet, look for web shells and rotate the ASP.NET machine keys. If you cannot patch today, restrict outside access to the server or add WAF rules as a stopgap.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/">BleepingComputer</a> (citing ESET) · <a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/">SecurityWeek</a> · <a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html">The Hacker News</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705">CVE-2026-145705</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-83529</span><span class="tag wp">WordPress</span><span class="tag ">Front End Users</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-83529">Front End Users lets a stranger change any user's email and password, including an administrator's</a></h3>
+              <p>The Front End Users plugin (front-end-only-users) does not check who is asking before it updates a user's details. In versions through 3.2.35, an unauthenticated visitor can change the email address on any account, administrators included, and then use a password reset to take it over. When the plugin's Include WP Users option is on, the attacker can sign in to the real WordPress account with the password they set. NVD published the record this morning, and we found no report of attacks yet.</p>
+              <p class="do"><strong>Do</strong>Check the plugin directory for any release newer than 3.2.35. NVD links a code change in the plugin's repository but does not name a fixed version. Until you have one, deactivate the plugin on any site that turns on Include WP Users, and look for administrator accounts whose email changed recently.</p>
+              <div class="sources">Sources: <a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/69d2f69d-945b-4ae5-afd7-7e0ea9098ba7?source=cve">Wordfence</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-83529">CVE-2026-83529</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-120523</span><span class="tag wp">WordPress</span><span class="tag ">UserPro</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120523">UserPro lets a visitor register an account with powers they should not have, then become an administrator</a></h3>
+              <p>UserPro is a paid profile and social login plugin. In versions through 5.1.17, the Facebook Connect sign-up handler accepts a role chosen by the visitor and only blocks the exact word administrator. An attacker can ask for a capability such as create_users instead, then use the WordPress REST API to create a full administrator. NVD says the attacker needs a valid Facebook access token, which is easy to get. No fixed version is named, and we found no report of attacks yet.</p>
+              <p class="do"><strong>Do</strong>Look for a UserPro release newer than 5.1.17 from the seller. Until then, turn off Facebook login in UserPro or deactivate the plugin, and review your users list for accounts you do not recognize, especially new administrators.</p>
+              <div class="sources">Sources: <a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/5be96c08-7fbe-41a6-bb4d-83e0a60912db?source=cve">Wordfence</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120523">CVE-2026-120523</a></div>
+            </article>
+            <div class="brief wide">
+              <div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-121015</span><span class="tag wp">WooCommerce</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121015">Shiptimize for WooCommerce has a SQL injection flaw in every version through 3.1.86</a></h3>
+              <p>The record is thin: it describes a blind SQL injection, where an attacker learns database contents by asking yes or no questions, and it does not say whether a login is needed or which release fixes it. Store owners using the plugin should check for a version newer than 3.1.86 and read the vendor changelog. NVD has not finished its analysis.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-135912</span><span class="tag ">Apache CXF</span><span class="tag ">Java</span></div>
+              <h3><a href="https://lists.apache.org/thread.html/5hv4h87ym0f9c3mx4gksk2obkpfob6m6">Apache CXF can be tricked into running attacker data through Java deserialization over JMS</a></h3>
+              <p>CXF's JMS transport is supposed to refuse serialized Java objects unless allowObjectMessages is turned on. It still reads one message type, StreamMessage, with readObject(), so a message published to a queue that CXF listens on can trigger deserialization before CXF's security checks run. Apache says this can lead to remote code execution if a suitable gadget chain is on the classpath, and that the RabbitMQ JMS client in its default setup is one provider where it works. Providers that limit StreamMessage to the types the JMS specification allows are not affected.</p>
+              <p class="do"><strong>Do</strong>If you use the CXF JMS transport, upgrade to 4.2.5, 4.1.10 or 3.6.14. Until then, limit who can publish to the queues CXF consumes.</p>
+              <div class="sources">Sources: <a href="https://lists.apache.org/thread.html/5hv4h87ym0f9c3mx4gksk2obkpfob6m6">Apache announcement</a> · <a href="http://www.openwall.com/lists/oss-security/2026/12/11/21">oss-security</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135912">CVE-2026-135912</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 8.2</span><span class="tag mono">CVE-2026-150442</span><span class="tag ">npm</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-2mw9-3rwf-qwcg">The tedious SQL Server driver for Node can be frozen by a fake server</a></h3>
+              <p>In tedious versions from 0.0.5 before 20.4.1, a server pretending to be SQL Server can send an invalid packet size during login and make the client loop forever. It needs a way to sit between your app and the database. Update to 20.4.1 or newer. Source: GitHub advisory and <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150442">CVE-2026-150442</a>.</p>
+            </div>
+            <div class="brief wide">
+              <div class="tags"><span class="tag ">Node.js</span><span class="tag ">React</span><span class="tag ">Vite</span></div>
+              <h3><a href="https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/">No new Node.js, React or Next.js security release today</a></h3>
+              <p>The Node.js, React and Next.js feeds had nothing new. The open item is still Vite (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097">CVE-2026-140097</a>, exploited, fixed versions listed in the December 14 issue). SecurityWeek, citing VulnCheck, says attacks began less than 24 hours after the CVE number was issued and have come from more than 700 IP addresses, mostly going after AI and cloud credentials. Only dev servers reachable from the network are at risk. Rotate long-lived keys on any machine that exposed one.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.2</span><span class="tag mono">CVE-2026-65320</span><span class="tag ">Python</span><span class="tag ">No fix yet</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/">Python's fastcore has a file-overwrite bug that is still unfixed five months after it was reported</a></h3>
+              <p>The untar_dir() helper in fastcore.xtras does not stop a crafted TAR file from writing outside the folder you extract into. That can mean overwriting config or code and, from there, running code. The researcher, Rahul Karne, reported it to VulnCheck on July 20 and published exploit code on September 26. NVD lists versions through 2.2.44, but Karne told BleepingComputer the same code is in every later release, including 2.3.20 from December 13, and that his proposed fix has had no public review. BleepingComputer says the library has more than 19 million monthly downloads. We could not confirm the maintainers' side of the story.</p>
+              <p class="do"><strong>Do</strong>Do not call untar_dir() on archives you did not create. Check each member's path yourself or extract with Python's tarfile filter set to data, and watch the fastcore repository for a fix.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/">BleepingComputer</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-65320">CVE-2026-65320</a></div>
+            </article>
+            <div class="brief wide">
+              <div class="tags"><span class="tag high">Research</span><span class="tag ">PostgreSQL</span><span class="tag ">Containers</span></div>
+              <h3><a href="https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results">A hacking contest turned up a PostgreSQL pre-login code execution bug and a gVisor sandbox escape</a></h3>
+              <p>At ZeroDay.Cloud 2026, run by Wiz Research with AWS, Google Cloud and Microsoft, researchers showed 12 confirmed zero-days across targets that include Docker, containerd, Envoy, the Linux kernel, LiteLLM, PostgreSQL and Redis. The post names a critical pre-authentication remote code execution in PostgreSQL ($100,000 prize) and two gVisor container escapes ($200,000 each). The post gives no CVE numbers, and the totals come from Wiz, the organizer. Watch the PostgreSQL and gVisor release notes for fixes.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.5</span><span class="tag mono">CVE-2026-115487</span><span class="tag ">MCP</span><span class="tag ">Google Cloud</span></div>
+              <h3><a href="https://github.com/googleapis/mcp-toolbox/pull/4254">Google's MCP Toolbox lets an unauthenticated caller run privileged tools and change cloud resources</a></h3>
+              <p>MCP Toolbox for Databases (genai-toolbox) connects AI agents to databases and cloud services. In versions 0.26.0 through 1.14.0, a tool's own permission check can be overridden when the UseClientOAuth setting is off, so a remote caller with no login can run privileged tools and modify downstream Google Cloud resources. NVD has not finished analyzing the record and names no fixed version, but links the code change that closes it.</p>
+              <p class="do"><strong>Do</strong>Upgrade to a release newer than 1.14.0 once one containing that change ships. Until then, turn UseClientOAuth on and keep the server off any network you do not control.</p>
+              <div class="sources">Sources: <a href="https://github.com/googleapis/mcp-toolbox/pull/4254">Fix on GitHub</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115487">CVE-2026-115487</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">AI-assisted</span><span class="tag ">IIS</span><span class="tag ">Artex</span></div>
+              <h3><a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/">Investigators say an AI penetration-testing agent broke into about 80 US government servers in 13 hours</a></h3>
+              <p>Infrawatch says a Chinese-speaking actor likely used the Artex agentic framework to exploit NemesIIS, planting web shells on 81 servers between December 9 and 10, with full system control on 31. It counts at least 928 tasks and 23 exploit variants built to get past firewalls. The attribution is Infrawatch's and uses the word likely. The fix is the same as above: patch and rotate machine keys.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Install the December 8 .NET Framework and December 10 IIS updates, reboot, and rotate ASP.NET machine keys on any server that faced the internet.</li>
+            <li>Find Front End Users (through 3.2.35) and UserPro (through 5.1.17) on your sites, deactivate them until a fixed release exists, and review your administrator accounts.</li>
+            <li>Upgrade Apache CXF to 4.2.5, 4.1.10 or 3.6.14 if you use the JMS transport.</li>
+            <li>Update tedious to 20.4.1 and check Shiptimize for WooCommerce for a release newer than 3.1.86.</li>
+            <li>Stop calling fastcore's untar_dir() on archives you did not create.</li>
+            <li>Upgrade MCP Toolbox past 1.14.0 when a fixed release ships, and turn UseClientOAuth on in the meantime.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a> <span class="kev-yes">KEV 12-09</span><span class="meta">.NET Framework (IIS and ASP.NET) before the December 8 update · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097">CVE-2026-140097</a> <span class="kev-yes">KEV 12-11</span><span class="meta">Vite 4.0.0 to before 6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7; vite-plus before 1.5.1 · 9.1 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705">CVE-2026-145705</a><span class="meta">Windows HTTP.sys (IIS2Bleed), December update · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-83529">CVE-2026-83529</a><span class="meta">Front End Users through 3.2.35 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120523">CVE-2026-120523</a><span class="meta">UserPro through 5.1.17 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121015">CVE-2026-121015</a><span class="meta">Shiptimize for WooCommerce through 3.1.86 · 9.3 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135912">CVE-2026-135912</a><span class="meta">Apache CXF before 4.2.5, 4.1.10, 3.6.14 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150442">CVE-2026-150442</a><span class="meta">tedious 0.0.5 to before 20.4.1 · 8.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-65320">CVE-2026-65320</a><span class="meta">fastcore through 2.2.44 (reported unfixed later) · 9.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115487">CVE-2026-115487</a><span class="meta">MCP Toolbox (genai-toolbox) 0.26.0 to 1.14.0 · 9.5 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 15, 2026 04:35 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

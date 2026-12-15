@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-14"
+        lastUpdated: "2026-12-15"
     },
     issues: [
+        {
+            date: "2026-12-15",
+            issueNumber: 42,
+            title: "A worm now hunts unpatched IIS servers, and two WordPress plugins allow takeovers",
+            summary: "A self-spreading worm is scanning for IIS and ASP.NET servers missing the NemesIIS patch, the Front End Users and UserPro WordPress plugins allow account takeover, and Apache CXF fixed a critical deserialization bug.",
+            url: "https://fittoprompt.com/security/issues/2026-12-15.html",
+            pressure: "high",
+            itemCount: 11
+        },
         {
             date: "2026-12-14",
             issueNumber: 41,
