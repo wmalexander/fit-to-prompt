@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-15",
-        lastPuzzleType: "scramble",
-        puzzleHistory: ["acronym", "crossword", "scramble"]
+        lastUpdated: "2026-12-16",
+        lastPuzzleType: "wordsearch",
+        puzzleHistory: ["acronym", "crossword", "scramble", "wordsearch"]
     },
     issues: [
+        {
+            date: "2026-12-16",
+            volume: 1,
+            issueNumber: 176,
+            title: "States Sue AI Giants to Halt \u2018Ultrahazardous\u2019 AI Development",
+            description: "Daily AI news roundup - December 16, 2026. Four states sue OpenAI, Anthropic, Google, Meta and SpaceX over \u2018ultrahazardous\u2019 AI, Google pays $1 billion to let schools switch off AI in Search, Adobe adds a generative AI off switch, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-16.html",
+            storyCount: 20,
+            puzzleType: "wordsearch"
+        },
         {
             date: "2026-12-15",
             volume: 1,
