@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two exploited server flaws hit ONLYOFFICE and vCenter, and Gravity Forms has a critical bug | Fit to Patch No. 43, December 16, 2026</title>
+  <meta name="description" content="CISA says attackers are exploiting ONLYOFFICE Workspace and VMware vCenter, Gravity Forms and two more WordPress plugins have critical bugs, and Next.js fixed eight security issues.">
+  <meta property="og:title" content="Fit to Patch No. 43: Two exploited server flaws hit ONLYOFFICE and vCenter, and Gravity Forms has a critical bug">
+  <meta property="og:description" content="CISA says attackers are exploiting ONLYOFFICE Workspace and VMware vCenter, Gravity Forms and two more WordPress plugins have critical bugs, and Next.js fixed eight security issues.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-16.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Wednesday, December 16, 2026</span>
+        <span>No. 43</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>CISA says attackers are exploiting ONLYOFFICE Workspace (fixed in 12.9.0) and VMware vCenter, and both let a stranger run commands or take over admin access with no login.</li>
+            <li>Gravity Forms, User Frontend and Master Addons for Elementor all have critical WordPress bugs, and the fixed versions are 3.3.0, 4.3.16 and 3.2.9.</li>
+            <li>Next.js released 16.5.2 and 15.5.31 to fix eight security issues, and GitLab and PgBouncer both shipped critical fixes.</li>
+            <li>Attackers pushed secret-stealing workflows into Redis and bex repositories on GitHub, and an AI agent attacked Citrix NetScaler for six hours.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-142119</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/">Attackers are taking over ONLYOFFICE Workspace servers with no login</a></h3>
+              <p>ONLYOFFICE Workspace 12.8 and earlier on Linux (running on Mono) does not check that the login page&rsquo;s ViewState data is genuine, so a stranger can run commands as the ONLYOFFICE service account. CISA added it to its exploited list on December 15. A researcher at Barricadecyber reports attacks since at least early October, with web shells and a reverse SSH tool recovered from hacked servers.</p>
+              <p class="do"><strong>Do</strong>Upgrade to ONLYOFFICE Workspace 12.9.0 now. If the server was exposed, look for web shells and unknown SSH tools, and rotate any secrets stored on it.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/">BleepingComputer</a> · <a href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142119">NVD</a></div>
+            </article>
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-123903</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/">VMware vCenter has a login bypass that attackers are using</a></h3>
+              <p>A flaw in the vCenter directory service lets someone with network access skip authentication and act as an administrator. Hive Pro says an attacker used it five days after disclosure, created a hidden admin account and copied the key that signs single sign-on tokens. CISA added it to its exploited list on December 15 and set a December 18 deadline for federal agencies. If you host sites on VMware, this is your management layer.</p>
+              <p class="do"><strong>Do</strong>Update vCenter to 8.0 U3m, 9.0.2.0300 or 9.1.2 (Cloud Foundation 5.x to 5.2.5). Keep vCenter off the internet. Because a signing key may have been copied, patching alone may not end an intrusion.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/">BleepingComputer</a> · <a href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123903">NVD</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-121566</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/1974dabf-d8e4-48e5-a52a-4c98cc77c53e?source=cve">Gravity Forms can be taken over by a stranger when its old REST API is on</a></h3>
+              <p>Gravity Forms 3.2.2 and earlier can let an unauthenticated visitor run code on the server. The attack needs two things: the legacy v1 REST API turned on with its automatically generated default keys left unchanged, and a Gravity Form embedded on a public page. Sites that never enabled that old API are far less exposed. There is no report of attacks yet, and the changelog entries for 3.2.3 and 3.3.0 only say &ldquo;added security enhancements&rdquo; without naming this bug.</p>
+              <p class="do"><strong>Do</strong>Update Gravity Forms to 3.3.0, released December 15. If you use the legacy v1 REST API, turn it off or generate new keys.</p>
+              <div class="sources">Sources: <a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/1974dabf-d8e4-48e5-a52a-4c98cc77c53e?source=cve">Wordfence</a> · <a href="https://docs.gravityforms.com/gravityforms-change-log/">Gravity Forms changelog</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121566">NVD</a></div>
+            </article>
+            <article class="card ">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-135648</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://wordpress.org/plugins/wp-user-frontend/">User Frontend lets a visitor create an editor account</a></h3>
+              <p>In User Frontend through 4.3.15, a crafted post submission slips past the check that blocks registration shortcodes, so an unauthenticated visitor can take over an account or create a privileged one, such as an editor. NVD has not finished its analysis.</p>
+              <p class="do"><strong>Do</strong>Update User Frontend to 4.3.16, which WordPress.org lists as released December 15. Review your editor and administrator accounts.</p>
+              <div class="sources">Sources: <a href="https://wordpress.org/plugins/wp-user-frontend/">WordPress.org plugin page</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135648">NVD</a></div>
+            </article>
+            <article class="card ">
+              <div class="tags"><span class="tag crit">CVSS 9.9</span><span class="tag mono">CVE-2026-150559</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://wordpress.org/plugins/master-addons/">Master Addons for Elementor allows a web shell upload</a></h3>
+              <p>Versions before 3.2.9 of Master Addons for Elementor let an attacker upload a web shell, which is a file that gives remote control of the site. The record does not say whether a login is needed.</p>
+              <p class="do"><strong>Do</strong>Update Master Addons for Elementor to 3.2.9 or newer.</p>
+              <div class="sources">Sources: <a href="https://wordpress.org/plugins/master-addons/">WordPress.org plugin page</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150559">NVD</a></div>
+            </article>
+            <div class="brief wide">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-145201</span><span class="tag mono">CVE-2026-141463</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145201">VikAppointments and LocalFonts both allow file uploads without a login</a></h3>
+              <p>VikAppointments Services Booking Calendar through 1.2.24 lets an unauthenticated visitor upload files that may run as code, using a nonce shown on any page with its employee list. LocalFonts through 2.0.1 accepts files from any web address that merely contains &ldquo;fonts.googleapis.com/css&rdquo;. The records do not name fixed versions, so check each plugin&rsquo;s changelog, and deactivate either one until a newer release exists. Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145201">CVE-2026-145201</a> and <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141463">CVE-2026-141463</a>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">High severity</span><span class="tag">Next.js</span><span class="tag mono">8 advisories</span></div>
+              <h3><a href="https://nextjs.org/blog/december-2026-security-release">Next.js 16.5.2 and 15.5.31 fix eight security issues</a></h3>
+              <p>Five of the issues are rated high. Two are crashes: a bare HEAD request to a streaming route handler can use unlimited memory, and a crafted TIFF or PNG image can crash the image optimizer. One can leak platform credentials through a chain of Server Action redirects. One can expose Server Action encryption keys if your build folder (distDir) overlaps a served static folder. Three more are medium, including cross-site scripting through link prefetching. Next.js also said that bypassing Proxy (middleware) is no longer treated as a vulnerability, and that Proxy should not be your only authorization check.</p>
+              <p class="do"><strong>Do</strong>Run <code>npm install next@16.5.2</code> or <code>npm install next@15.5.31</code>. Move authorization checks into Server Components, Server Actions, Route Handlers or your data layer, not just middleware.</p>
+              <div class="sources">Sources: <a href="https://nextjs.org/blog/december-2026-security-release">Next.js security release</a> · GitHub advisories <a href="https://github.com/advisories/GHSA-4f2j-f7g9-g3gf">GHSA-4f2j-f7g9-g3gf</a>, <a href="https://github.com/advisories/GHSA-rq6j-fh97-5944">GHSA-rq6j-fh97-5944</a>, <a href="https://github.com/advisories/GHSA-88fg-wmqf-r2vf">GHSA-88fg-wmqf-r2vf</a></div>
+            </article>
+            <div class="brief wide">
+              <div class="tags"><span class="tag">Standing watch</span></div>
+              <h3><a href="https://nextjs.org/blog/december-2026-security-release">Nothing new from Node.js, React or Apache httpd today</a></h3>
+              <p>The Node.js security feed and the React blog had no new posts today, so the Next.js release above is the only item in this section. The Apache httpd 2.4.72 upgrade from a recent issue still stands.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">Supply chain</span><span class="tag">GitHub Actions</span></div>
+              <h3><a href="https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline">Attackers added secret-stealing steps to Redis and bex repositories on GitHub</a></h3>
+              <p>On December 14, someone using two Redis engineers&rsquo; GitHub accounts pushed 27 workflows to nine Redis repositories that dump the build&rsquo;s secrets. StepSecurity found that two of them ran in an environment with no protection that, according to an earlier release log, had been used to sign packages for packages.redis.io. Redis had published no statement as of the morning of December 16, and StepSecurity found no new Redis release since the attack. A day later, seven commits to the public bex-co/bex repository planted hooks that print the secrets into world-readable build logs, after editing the project&rsquo;s own log filter to let them through. The two attacks use similar steps, which StepSecurity says suggests a shared template rather than proving one attacker.</p>
+              <p class="do"><strong>Do</strong>Treat any secret a Redis or bex workflow could read as exposed and rotate it. If you install Redis from packages.redis.io, pin package versions and checksums or use your own mirror, and watch for a change to the signing key ending 5F43 49D6 BF53 AA0C. In your own repos, put publishing secrets in protected environments with required reviewers, and enforce branch protection on the server.</p>
+              <div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline">StepSecurity on Redis</a> · <a href="https://socket.dev/blog/bex-compromise">Socket on bex</a></div>
+            </article>
+            <article class="card ">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-151084</span><span class="tag">GitLab</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html">GitLab fixes a critical bug that runs code from a crafted image</a></h3>
+              <p>The ExifTool library that GitLab uses to strip metadata from uploads will run Perl code hidden in an image&rsquo;s metadata. GitLab says that under certain conditions this could lead to code execution. It affects ExifTool 13.20 up to but not including 13.68, and GitLab 18.7.0 up to the fixed releases.</p>
+              <p class="do"><strong>Do</strong>Upgrade GitLab to 19.6.4, 19.5.11 or 19.4.13. On a self-compiled install, also make sure ExifTool is 13.68 or newer.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151084">NVD</a></div>
+            </article>
+            <article class="card ">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-145680</span><span class="tag mono">CVE-2026-145679</span><span class="tag mono">CVE-2026-145683</span><span class="tag">PgBouncer</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145680">PgBouncer 1.26.2 fixes three critical database login and pooling bugs</a></h3>
+              <p>PgBouncer is the connection pooler many PHP and Node apps put in front of Postgres. Before 1.26.2, a SCRAM login with an empty password is accepted for users whose stored password is empty. In 1.25.0 through 1.26.1, a setup that combines HBA rules with LDAP can check the wrong rule. In pooling mode, a connection can be reused while a packet is still arriving, so SQL can run as another user. NVD has not finished analysis of any of the three.</p>
+              <p class="do"><strong>Do</strong>Upgrade PgBouncer to 1.26.2. Until then, make sure no user in auth_file has an empty password.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145680">CVE-2026-145680</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145679">CVE-2026-145679</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145683">CVE-2026-145683</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card ">
+              <div class="tags"><span class="tag crit">CVSS 9.4</span><span class="tag mono">CVE-2026-141110</span><span class="tag">Reported attack</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html">An AI agent attacked Citrix NetScaler for six hours, researchers say</a></h3>
+              <p>Defused Cyber says a single AI penetration-testing agent used a public exploit on a patched-last-week NetScaler SVM bug, then spent six hours on reconnaissance, stealing configuration files and planting bind shells. The bug lets an attacker skip authentication on the SVM management interface. This is one security firm&rsquo;s report; it is not on CISA&rsquo;s exploited list.</p>
+              <p class="do"><strong>Do</strong>Upgrade NetScaler ADC, Gateway and SVM to 14.1-73.64 or 13.1-64.43 (or later in each line), and keep the SVM management interface off untrusted networks.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141110">NVD</a></div>
+            </article>
+            <div class="brief ">
+              <div class="tags"><span class="tag crit">Supply chain</span><span class="tag">AI agent</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/">An AI-driven attack poisoned the update channel of DEUTZ engine software</a></h3>
+              <p>Microsoft says attackers using an agentic hacking framework broke into the host of DEUTZ SerDia&rsquo;s update service and pushed seven versions of a credential stealer in under two hours, reaching more than 1,000 devices. The stealer goes after browser data, SSH keys, cloud and npm credentials. Developers on affected machines should rotate those secrets.</p>
+            </div>
+            <div class="brief wide">
+              <div class="tags"><span class="tag">Worth reading</span></div>
+              <h3><a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/">Krebs: AI attack tools are collecting on old technical debt</a></h3>
+              <p>Krebs describes how tools like ARTEX, an autonomous penetration-testing tool whose developer pulled it offline in October after it spread into dozens of copies, succeed by chaining small misconfigurations and leaked keys rather than zero-days. The FBI says they do best against forgotten systems like partner portals, legacy services and third-party integrations. For a web team, that means retiring or patching the old things nobody watches.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Upgrade ONLYOFFICE Workspace to 12.9.0 and vCenter to a fixed build, and check exposed servers for signs of a break-in.</li>
+            <li>Update Gravity Forms to 3.3.0, User Frontend to 4.3.16 and Master Addons for Elementor to 3.2.9, and deactivate VikAppointments and LocalFonts until fixed releases exist.</li>
+            <li>Run <code>npm install next@16.5.2</code> or <code>next@15.5.31</code>, and move authorization out of middleware.</li>
+            <li>Upgrade GitLab to 19.6.4, 19.5.11 or 19.4.13, and PgBouncer to 1.26.2.</li>
+            <li>Rotate any secret a Redis or bex GitHub workflow could read, and put your own publishing secrets behind protected environments.</li>
+            <li>Update NetScaler to 14.1-73.64 or 13.1-64.43 and keep the SVM interface private.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142119">CVE-2026-142119</a> <span class="kev-yes">KEV 12-15</span><span class="meta">ONLYOFFICE Workspace 12.8 and earlier (Mono on Linux), fixed in 12.9.0 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123903">CVE-2026-123903</a> <span class="kev-yes">KEV 12-15</span><span class="meta">VMware vCenter before 8.0 U3m, 9.0.2.0300 and 9.1.2 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121566">CVE-2026-121566</a><span class="meta">Gravity Forms through 3.2.2 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135648">CVE-2026-135648</a><span class="meta">User Frontend through 4.3.15 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150559">CVE-2026-150559</a><span class="meta">Master Addons for Elementor before 3.2.9 · 9.9 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145201">CVE-2026-145201</a><span class="meta">VikAppointments through 1.2.24 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141463">CVE-2026-141463</a><span class="meta">LocalFonts through 2.0.1 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151084">CVE-2026-151084</a><span class="meta">ExifTool 13.20 before 13.68; GitLab fixed in 19.6.4, 19.5.11, 19.4.13 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145680">CVE-2026-145680</a><span class="meta">PgBouncer before 1.26.2 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145679">CVE-2026-145679</a><span class="meta">PgBouncer 1.25.0 through 1.26.1 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145683">CVE-2026-145683</a><span class="meta">PgBouncer before 1.26.2 · 9.9 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141110">CVE-2026-141110</a><span class="meta">Citrix NetScaler SVM before 14.1-73.64 and 13.1-64.43 · 9.4 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 16, 2026 13:04 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

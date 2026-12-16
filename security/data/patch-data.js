@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-15"
+        lastUpdated: "2026-12-16"
     },
     issues: [
+        {
+            date: "2026-12-16",
+            issueNumber: 43,
+            title: "Two exploited server flaws hit ONLYOFFICE and vCenter, and Gravity Forms has a critical bug",
+            summary: "CISA says attackers are exploiting ONLYOFFICE Workspace and VMware vCenter, Gravity Forms, User Frontend and Master Addons have critical WordPress bugs, and Next.js fixed eight security issues.",
+            url: "https://fittoprompt.com/security/issues/2026-12-16.html",
+            pressure: "high",
+            itemCount: 15
+        },
         {
             date: "2026-12-15",
             issueNumber: 42,
