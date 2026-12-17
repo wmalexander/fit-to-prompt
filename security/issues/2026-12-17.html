@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next.js, Apache and Cisco flaws are under attack, and PHP ships a critical fix today | Fit to Patch No. 44, December 17, 2026</title>
+  <meta name="description" content="CISA says attackers are exploiting Next.js, Apache httpd, Tomcat and Cisco firewalls, PHP releases a critical fix today, and Redis confirmed a CI breach.">
+  <meta property="og:title" content="Fit to Patch No. 44: Next.js, Apache and Cisco flaws are under attack, and PHP ships a critical fix today">
+  <meta property="og:description" content="CISA says attackers are exploiting Next.js, Apache httpd, Tomcat and Cisco firewalls, PHP releases a critical fix today, and Redis confirmed a CI breach.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-17.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Thursday, December 17, 2026</span>
+        <span>No. 44</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Next.js (before 15.2.3, 14.2.25, 13.5.9 and 12.3.5), Apache httpd (before 2.4.60) and Tomcat are all on CISA&rsquo;s exploited list, and a maximum-severity Cisco firewall flaw is being attacked too.</li>
+            <li>PHP ships a critical security release today between 14:00 and 14:30 UTC, and ADOdb (fixed in 5.22.9) and Drupal both have exploited bugs.</li>
+            <li>Redis confirmed that stolen GitHub keys exposed its build secrets, so stay pinned to versions from before December 14.</li>
+            <li>Attackers used AI tools against a Justice Department alert system, and AI is shortening the time from public exploit code to real attacks.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.1</span><span class="tag mono">CVE-2025-29927</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-29927">Next.js apps that check logins in middleware can be walked past with one request header</a></h3>
+              <p>CISA added this March 2025 Next.js flaw to its exploited list on December 16. If your app relies on Next.js middleware to decide who may see a page, an attacker can add a <code>x-middleware-subrequest</code> header and skip that check. It affects versions before 12.3.5, 13.5.9, 14.2.25 and 15.2.3. The NVD record gives no detail on the attacks CISA is seeing.</p>
+              <p class="do"><strong>Do</strong>Upgrade to Next.js 12.3.5, 13.5.9, 14.2.25 or 15.2.3 (or any newer release). If you cannot upgrade today, strip the <code>x-middleware-subrequest</code> header at your proxy or CDN before requests reach the app.</p>
+              <div class="sources">Sources: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-29927">NVD</a></div>
+            </article>
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 10.0</span><span class="tag mono">CVE-2026-131524</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/">Cisco firewalls with VPN turned on can be taken over by one web request</a></h3>
+              <p>Cisco says a flaw in the VPN web server of Secure Firewall ASA and FTD lets an unauthenticated attacker send crafted HTTP requests and run code as root. Only devices with IKEv2 remote access (with client services) or SSL VPN enabled are affected. Cisco says it was exploited in attacks in November, and CISA added it to its exploited list on December 16. Cisco has not shared who is behind the attacks or how many devices were hit. If your sites sit behind these firewalls, this is your front door.</p>
+              <p class="do"><strong>Do</strong>Run <code>show running-config</code> and look for <code>webvpn enable</code> or <code>crypto ikev2 enable ... client-services</code>. Install a fixed release from the Cisco advisory (Cisco says its September 2026 hardening releases include the fix), and treat any exposed device as possibly compromised.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/">BleepingComputer</a> · <a href="https://thehackernews.com/2026/12/cisco-discloses-actively-exploited.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131524">NVD</a></div>
+            </article>
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2024-38474</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-38474">Apache httpd rewrite rules can expose scripts that were meant to stay hidden</a></h3>
+              <p>A flaw in <code>mod_rewrite</code> in Apache HTTP Server 2.4.59 and earlier lets an attacker run scripts in directories the server allows but that no URL should reach, or read the source of CGI scripts. Whether a site is open to it depends on how its rewrite rules are written. CISA added it to its exploited list on December 16.</p>
+              <p class="do"><strong>Do</strong>Upgrade to httpd 2.4.60 or later. After upgrading, test your rewrite rules, because some unsafe patterns now fail unless the <code>UnsafeAllow3F</code> flag is set.</p>
+              <div class="sources">Sources: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-38474">NVD</a></div>
+            </article>
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag med">CVSS 5.3</span><span class="tag mono">CVE-2023-45648</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-45648">Tomcat can be tricked into splitting one request into two behind a proxy</a></h3>
+              <p>Tomcat 8.5 through 8.5.93, 9.0 through 9.0.81, 10.1 through 10.1.13 and 11.0.0-M1 through M11 misread a bad HTTP trailer header. Behind a reverse proxy, that lets an attacker smuggle a second request past the proxy&rsquo;s checks. The score is moderate, but CISA added it to its exploited list on December 16.</p>
+              <p class="do"><strong>Do</strong>Upgrade to Tomcat 8.5.94, 10.1.14, 11.0.0-M12, or a 9.0 release newer than 9.0.81.</p>
+              <div class="sources">Sources: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2023-45648">NVD</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag mono">PHP release today</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html">PHP ships a critical security release today, between 14:00 and 14:30 UTC</a></h3>
+              <p>The PHP Foundation says the fixes cover every supported PHP version and the top severity is critical, but that the critical bugs need a non-default setting or an uncommon setup. No CVE numbers or fixed versions had been published when this was written. Last month&rsquo;s PHP release fixed two critical bugs that could lead to remote code execution: a session-serializer mismatch (CVE-2026-115560, 9.2 under CVSS 4.0) and PHP-FPM request smuggling (CVE-2026-129289, 9.2 under CVSS 4.0).</p>
+              <p class="do"><strong>Do</strong>Plan to upgrade PHP as soon as the release lands this morning. Check the php.net release page for the exact fixed versions before you bump anything, and if you run PHP in containers, rebuild from the new base image.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html">The Hacker News</a> · <a href="https://www.aikido.dev/blog/php-security-release-17-december-2026">Aikido</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115560">NVD</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129289">NVD</a></div>
+            </article>
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 10.0</span><span class="tag mono">CVE-2025-46337</span><span class="tag">PHP</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-46337">ADOdb, a PHP database library, can be made to run an attacker&rsquo;s SQL on PostgreSQL</a></h3>
+              <p>ADOdb before 5.22.9 does not escape a value properly in <code>pg_insert_id()</code>. If your code connects to PostgreSQL and passes user-supplied data to that method, an attacker can run their own SQL. CISA added it to its exploited list on December 16. Many PHP apps bundle ADOdb without saying so.</p>
+              <p class="do"><strong>Do</strong>Upgrade ADOdb to 5.22.9 or later, including any copy bundled inside an app or plugin. Search your code for <code>pg_insert_id</code>.</p>
+              <div class="sources">Sources: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-46337">NVD</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag high">Critical</span><span class="tag">Drupal</span></div>
+              <h3><a href="https://www.drupal.org/sa-core-2026-020">Drupal&rsquo;s JSON:API module is being attacked and can leak private content</a></h3>
+              <p>The Drupal security team says a critical flaw in the core JSON:API module, which has insufficient access checks, is exploited in the wild. An attacker needs no login and can read some data that should not be public. The advisory records no way to change data or run code. Only sites with JSON:API installed are affected.</p>
+              <p class="do"><strong>Do</strong>Update to Drupal 12.0.1, 11.5.1 or 11.4.15. Drupal 10 sites should install the one-off 10.6.24 and then move to 11.4 or newer. If you cannot update now, uninstall JSON:API, after checking that no decoupled front end depends on it.</p>
+              <div class="sources">Sources: <a href="https://www.drupal.org/sa-core-2026-020">Drupal advisory</a> · <a href="https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html">The Hacker News</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-125284</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125284">VikAppointments has a second file-upload bug, this one needing a particular setting</a></h3>
+              <p>VikAppointments Services Booking Calendar up to 1.2.23 saves uploaded files without checking for executable extensions, so an attacker could upload code. NVD says it can be exploited only when an administrator has enabled Editable Fields and set up a File custom field. This is a different bug from the one in yesterday&rsquo;s briefing. The NVD record names no fixed version.</p>
+              <p class="do"><strong>Do</strong>Check the plugin changelog for a release newer than 1.2.23. Until one exists, switch off the File custom field, or deactivate the plugin.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125284">NVD</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-133427</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133427">WP Steam Auth lets a stranger log in as the first user who linked Steam</a></h3>
+              <p>WP Steam Auth up to 0.6.4 accepts a login response from any OpenID provider the request names. When the answer is not a Steam identity, the plugin&rsquo;s user lookup drops its filter and logs in the first user who has linked a Steam account, which is an administrator if an administrator linked one. It works only when at least one user has linked Steam. NVD names no fixed version.</p>
+              <p class="do"><strong>Do</strong>Deactivate WP Steam Auth unless a newer release than 0.6.4 exists. If it was active, review your administrator accounts and recent logins.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133427">NVD</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <div class="brief wide">
+              <div class="tags"><span class="tag low">Quiet day</span></div>
+              <h3><a href="https://nodejs.org/en/blog/vulnerability">Nothing new from Node.js, React or Next.js feeds today</a></h3>
+              <p>The Node.js security feed and the React and Next.js blogs published nothing new in the last day. The one item for this stack is the Next.js middleware bug in Patch now. Check the Node.js security page for the next pre-announcement.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag mono">Supply chain</span><span class="tag high">GitHub</span></div>
+              <h3><a href="https://www.aikido.dev/blog/redis-github-accounts-compromised">Redis confirms attackers used stolen GitHub keys to read secrets, and says to stay pinned</a></h3>
+              <p>Yesterday&rsquo;s briefing covered the first reports. Redis has now confirmed that on December 13 an attacker got into a service it uses to manage test results and read stored credentials. On December 14 they used stolen GitHub tokens to add secret-dumping workflows to internal repositories and at least nine public ones, including RediSearch and RedisJSON. Redis says it disabled GitHub Actions across 208 repositories, replaced three GitHub App keys, and that the attacker took 8.4 MB of backup data from 26 entry-level databases. Redis has not confirmed any tampered packages or images, and its release review and APT signing key rotation are still going.</p>
+              <p class="do"><strong>Do</strong>Keep automatic Redis upgrades paused and stay on versions released before December 14. Keep APT signature checking on, and contact Redis Support before you change a pinned version.</p>
+              <div class="sources">Sources: <a href="https://www.aikido.dev/blog/redis-github-accounts-compromised">Aikido</a> · <a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html">The Hacker News</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CI secrets</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hackers-breach-julia-programming.html">Julia&rsquo;s build systems were breached for the second time this year</a></h3>
+              <p>Attackers took four AWS keys, two PyPI publishing tokens and other secrets because a CI sealing key from a May incident was reused and leaked again. The project says it found no tampered artifacts, and its package files are checked against hashes before use. The lesson for any team: one key shared across projects turns one leak into many.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.6</span><span class="tag mono">CVE-2024-3157</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3157">Chromium sandbox escape from 2024 joins the exploited list</a></h3>
+              <p>CISA added this Chromium compositing bug on December 16. It needs an attacker who already controls the GPU process, then lets them escape the browser sandbox. It is fixed in Chrome 123.0.6312.122, so current browsers are fine. Old Electron apps and embedded Chromium builds are where it can still matter.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag high">AI-assisted</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html">Attackers used an AI toolkit to break into a Justice Department alert system</a></h3>
+              <p>Gambit Security found the intrusion after the attackers left logs on a server running ARTEX, a tool that uses several AI models to carry out attacks. Files were copied on December 10, and the data is believed to include phone numbers and text messages. The department says it was a legacy system being retired and has taken it offline. The severity is not yet clear.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">AI-assisted</span></div>
+              <h3><a href="https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/">An attacker used AI to turn a public VMware vCenter exploit into attacks within days</a></h3>
+              <p>SecurityWeek reports that a threat actor cloned public proof-of-concept code and began exploiting the bug on November 29, five days after disclosure. I could not open the full article, so this rests on the feed summary. The practical point is that the window between disclosure and attack keeps shrinking.</p>
+            </div>
+            <div class="brief wide">
+              <div class="tags"><span class="tag low">Worth reading</span></div>
+              <h3><a href="https://www.wordfence.com/blog/2026/12/building-custom-wordpress-plugins-and-themes-what-to-test-and-why/">Wordfence on testing the custom plugins and themes that AI now helps write</a></h3>
+              <p>Wordfence&rsquo;s response team says it is seeing more custom plugins on customer sites, some built with AI help, and lays out what to test and why before they ship. I read only the feed summary, so check the post for its specific test list.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Upgrade Next.js to 15.2.3, 14.2.25, 13.5.9 or 12.3.5, or newer, and upgrade Apache httpd to 2.4.60 and Tomcat to a fixed release.</li>
+            <li>Check any Cisco ASA or FTD for VPN settings and install the fixed release.</li>
+            <li>Watch php.net this morning, then upgrade PHP as soon as the fixed versions appear.</li>
+            <li>Update Drupal (12.0.1, 11.5.1, 11.4.15 or 10.6.24) and ADOdb (5.22.9).</li>
+            <li>Deactivate WP Steam Auth, and switch off VikAppointments&rsquo; File field or the plugin, until fixes exist.</li>
+            <li>Keep Redis upgrades paused and pinned to pre-December 14 versions.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-29927">CVE-2025-29927</a> <span class="kev-yes">KEV 12-16</span><span class="meta">Next.js before 12.3.5, 13.5.9, 14.2.25 and 15.2.3 · 9.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131524">CVE-2026-131524</a> <span class="kev-yes">KEV 12-16</span><span class="meta">Cisco Secure Firewall ASA and FTD with SSL VPN or IKEv2 client services · 10.0 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-38474">CVE-2024-38474</a> <span class="kev-yes">KEV 12-16</span><span class="meta">Apache HTTP Server 2.4.59 and earlier, fixed in 2.4.60 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-45648">CVE-2023-45648</a> <span class="kev-yes">KEV 12-16</span><span class="meta">Apache Tomcat 8.5.0 to 8.5.93, 9.0 to 9.0.81, 10.1.0 to 10.1.13, 11.0.0-M1 to M11 · 5.3 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-46337">CVE-2025-46337</a> <span class="kev-yes">KEV 12-16</span><span class="meta">ADOdb before 5.22.9 (PostgreSQL pg_insert_id) · 10.0 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3157">CVE-2024-3157</a> <span class="kev-yes">KEV 12-16</span><span class="meta">Chrome before 123.0.6312.122 · 9.6 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125284">CVE-2026-125284</a><span class="meta">VikAppointments through 1.2.23 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133427">CVE-2026-133427</a><span class="meta">WP Steam Auth through 0.6.4 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115560">CVE-2026-115560</a><span class="meta">PHP before 8.2, session upload progress · 9.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129289">CVE-2026-129289</a><span class="meta">PHP-FPM request smuggling · 9.2 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 17, 2026 04:32 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-16"
+        lastUpdated: "2026-12-17"
     },
     issues: [
+        {
+            date: "2026-12-17",
+            issueNumber: 44,
+            title: "Next.js, Apache and Cisco flaws are under attack, and PHP ships a critical fix today",
+            summary: "CISA says attackers are exploiting Next.js, Apache httpd, Tomcat and Cisco firewalls, PHP releases a critical security fix today, and Redis confirmed a CI breach.",
+            url: "https://fittoprompt.com/security/issues/2026-12-17.html",
+            pressure: "high",
+            itemCount: 16
+        },
         {
             date: "2026-12-16",
             issueNumber: 43,
