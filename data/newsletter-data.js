@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-16",
-        lastPuzzleType: "wordsearch",
-        puzzleHistory: ["acronym", "crossword", "scramble", "wordsearch"]
+        lastUpdated: "2026-12-17",
+        lastPuzzleType: "cryptogram",
+        puzzleHistory: ["acronym", "crossword", "scramble", "wordsearch", "cryptogram"]
     },
     issues: [
+        {
+            date: "2026-12-17",
+            volume: 1,
+            issueNumber: 177,
+            title: "Former AI Researchers Allege OpenAI and Anthropic Bent Safety Standards to Stay Competitive",
+            description: "Daily AI news roundup - December 17, 2026. Former OpenAI and Anthropic researchers allege safety standards were bent, Meta's Muse adds image and video, Higgsfield's rapid rise in AI video, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-17.html",
+            storyCount: 20,
+            puzzleType: "cryptogram"
+        },
         {
             date: "2026-12-16",
             volume: 1,

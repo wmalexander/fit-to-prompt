@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - December 17, 2026</title>
+  <meta name="description" content="Daily AI news roundup - December 17, 2026. Former OpenAI and Anthropic researchers allege safety standards were bent, Meta's Muse adds image and video, Higgsfield's rapid rise in AI video, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 177">
+  <meta property="og:description" content="Daily AI news roundup - December 17, 2026. Former OpenAI and Anthropic researchers allege safety standards were bent, Meta's Muse adds image and video, Higgsfield's rapid rise in AI video, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Thursday, December 17, 2026</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 177</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+
+
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">AI &middot; Safety &middot; Law</div>
+<a href="https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/" class="story-link">
+<h2 class="headline-lead mb-3">Former AI Researchers Allege OpenAI and Anthropic Bent Safety Standards to Stay Competitive</h2>
+</a>
+<p class="byline mb-3">TechCrunch &middot; Dec 16</p>
+<div class="newspaper-body">
+<p>Newly public sworn statements from former Anthropic and OpenAI researchers allege that commercial pressure shaped safety decisions at both companies. They were filed Wednesday in the lawsuit from four state attorneys general, who want frontier AI development halted until independent experts can verify the safety of the models.</p>
+<p>Former Anthropic researcher Mrinank Sharma alleges the company loosened its security requirements eight days before launching Claude Opus 4. Former OpenAI staff Jasmine Wang and Tomek Korbak allege launch teams approved their own safety cases and that researchers were asked to put evidence of misbehavior in a better light. Anthropic says it agrees AI needs strong government oversight but disagrees with this lawsuit. OpenAI did not respond to TechCrunch.</p>
+</div>
+</div>
+<div>
+<div class="kicker">AI &middot; Policy &middot; Opinion</div>
+<a href="https://www.theatlantic.com/technology/2026/12/ai-doomer-warnings-lawsuit/689805/" class="story-link">
+<h3 class="headline-feature mb-2">We&rsquo;re About to Find Out Whether AI Companies Believe Their Own Warnings</h3>
+</a>
+<p class="byline mb-2">The Atlantic &middot; Dec 16</p>
+</div>
+</div>
+</section>
+
+<hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2026-12-17-cartoon.png" alt="A courtroom scene: a stern judge looks down at a nervous robot in the witness box with a large OFF/ON switch on its chest while a lawyer at the podium points at the switch" class="w-full object-contain mb-2" style="max-height:380px;">
+<p class="byline mt-1">&ldquo;Your Honor, the defense concedes the off switch exists. It was just in the settings, under &lsquo;Please No.&rsquo;&rdquo;</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Agents &middot; Media</div>
+<a href="https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3" loading="lazy"><h3 class="headline-feature mb-2">Meta&rsquo;s Muse Can Now Make Images and Videos, So Brace for Holiday AI Slop</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 16</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Two new models, Muse Image 2 and Muse Video 2, let the agent generate and edit media inside the app. Clips top out at 30 seconds, though Meta says Muse can string micro-videos into a longer story.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Video &middot; Startups</div>
+<a href="https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2026/01/Higgsfield-AI-generated-image-of-woman-with-lightening-eyes.png?resize=1200,760" alt="" class="w-full aspect-[16/9] object-cover mb-3" loading="lazy"><h3 class="headline-feature mb-2">How Higgsfield Built a Fast-Growing Business Around AI Video</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 16</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">CTO Yerzat Dulat says AI video will become a bigger market than AI coding. His CEO credits him with taking the company from zero revenue to a $333 million annualized run rate in a year.</p>
+</div>
+<div class="story-item">
+<div class="kicker">Podcast &middot; AI for Science</div>
+<a href="https://latent.space/p/dyno/" class="story-link">
+<img src="https://latent.space/og/card/post/dyno/672602d61662c79c6c8e67cdb2dcc9dacc36dd6dfec947db891be43a639412f6.png" alt="" class="w-full aspect-[16/9] object-cover mb-3" loading="lazy"><h3 class="headline-feature mb-2">A GPU for Biology: Adrian Veres &amp; Sam Sinai, Dyno Therapeutics</h3>
+</a>
+<p class="byline mb-2">Latent Space &middot; Dec 16</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The Dyno cofounders discuss what a failed experiment is worth, why Sinai treats human relevance as an alignment problem, and benchmarking with Anthropic.</p>
+</div>
+<div class="story-item" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">Cryptogram</div>
+<div class="cg26-wrap">
+<style>
+.cg26-wrap{max-width:300px;font-family:'Inter',-apple-system,sans-serif;color:#1a1a1a}
+.cg26-hint{font-size:0.72rem;color:#374151;margin-bottom:0.6rem}
+.cg-word{display:inline-block;white-space:nowrap;margin:0 0.6rem 0.5rem 0}
+.cg-cell{display:inline-block;width:20px;text-align:center;margin-right:2px}
+.cg-in{width:20px;height:24px;text-align:center;font-size:0.85rem;font-weight:600;border:none;border-bottom:2px solid #1a1a1a;background:transparent;padding:0;text-transform:uppercase;outline:none;font-family:inherit;color:#1a1a1a;border-radius:0}
+.cg-in.pre{color:#8B0000}
+.cg-in:focus{background:#f2ede2}
+.cg-in.bad{background:#fde8e8}
+.cg-l{display:block;font-size:0.6rem;color:#9ca3af;line-height:1.2}
+.cg26-btn{background:#1a1a1a;color:#f8f8f8;padding:0.4rem 1rem;font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;border:none;cursor:pointer;margin-top:0.4rem}
+.cg26-btn:hover{background:#8B0000}
+.cg26-msg{font-size:0.75rem;color:#374151;margin-top:0.4rem;min-height:1em;font-weight:600}
+</style>
+<p class="cg26-hint">Each letter stands for another letter. Fill in the quote. Three letters are given. Yerzat Dulat, Higgsfield&rsquo;s CTO, on why he started an AI video company.</p>
+<div id="cg26"><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="B" data-a="W" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">B</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="L" data-a="E" value="E" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">L</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="D" data-a="B" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">D</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="L" data-a="E" value="E" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">L</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="N" data-a="L" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">N</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="W" data-a="I" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">W</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="L" data-a="E" value="E" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">L</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="U" data-a="V" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">U</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="L" data-a="E" value="E" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">L</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="E" data-a="D" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">E</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="O" data-a="A" value="A" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">O</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="W" data-a="I" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">W</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="U" data-a="V" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">U</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="W" data-a="I" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">W</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="E" data-a="D" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">E</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="L" data-a="E" value="E" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">L</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="S" data-a="O" value="O" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">S</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="B" data-a="W" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">B</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="S" data-a="O" value="O" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">S</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="G" data-a="U" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">G</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="N" data-a="L" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">N</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="E" data-a="D" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">E</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="D" data-a="B" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">D</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="L" data-a="E" value="E" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">L</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="O" data-a="A" value="A" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">O</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="I" data-a="S" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">I</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="D" data-a="B" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">D</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="W" data-a="I" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">W</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="M" data-a="G" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">M</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="O" data-a="A" value="A" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">O</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="I" data-a="S" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">I</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="H" data-a="T" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">H</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="A" data-a="H" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">A</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="L" data-a="E" value="E" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">L</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="R" data-a="C" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">R</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="S" data-a="O" value="O" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">S</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="E" data-a="D" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">E</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="W" data-a="I" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">W</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="C" data-a="N" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">C</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="M" data-a="G" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">M</span></span></span><span class="cg-word"><span class="cg-cell"><input type="text" maxlength="1" data-c="V" data-a="M" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">V</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="O" data-a="A" value="A" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">O</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="K" data-a="R" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">K</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="T" data-a="K" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">T</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="L" data-a="E" value="E" readonly class="cg-in pre" autocomplete="off" autocapitalize="characters"><span class="cg-l">L</span></span><span class="cg-cell"><input type="text" maxlength="1" data-c="H" data-a="T" value="" class="cg-in" autocomplete="off" autocapitalize="characters"><span class="cg-l">H</span></span></span></div>
+<button class="cg26-btn" id="cg26-check" type="button">Check</button>
+<div class="cg26-msg" id="cg26-msg" aria-live="polite"></div>
+<script>
+(function(){
+var ins=[].slice.call(document.querySelectorAll("#cg26 .cg-in")),msg=document.getElementById("cg26-msg");
+ins.forEach(function(el){el.addEventListener("input",function(){
+  var v=el.value.toUpperCase().replace(/[^A-Z]/g,"").slice(-1);
+  ins.forEach(function(o){if(o.dataset.c===el.dataset.c&&!o.readOnly){o.value=v;o.classList.remove("bad");}});
+  if(v){var i=ins.indexOf(el);for(var j=i+1;j<ins.length;j++){if(!ins[j].readOnly&&!ins[j].value){ins[j].focus();break;}}}
+});});
+document.getElementById("cg26-check").addEventListener("click",function(){
+  var bad=0,empty=0;
+  ins.forEach(function(o){o.classList.remove("bad");if(!o.value){empty++;}else if(o.value!==o.dataset.a){bad++;o.classList.add("bad");}});
+  msg.textContent=(bad===0&&empty===0)?"Solved. Nice work.":(bad>0?bad+" letters are off.":empty+" blanks left.");
+});
+})();
+</script>
+</div>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Chips &middot; China</div>
+<a href="https://www.nytimes.com/2026/12/16/business/china-nvidia-ai-chips.html" class="story-link">
+<h3 class="headline-feature mb-2">Cut Off From Nvidia, China&rsquo;s A.I. Companies Fear Becoming &lsquo;Cannon Fodder&rsquo;</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 16</p>
+</div>
+<div class="story-item">
+<div class="kicker">Markets &middot; China</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-17/minimax-s-new-model-sparks-valuation-rethink-with-130-rally" class="story-link">
+<h3 class="headline-feature mb-2">MiniMax&rsquo;s New Model Sparks Valuation Rethink With 150% Rally</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 17</p>
+</div>
+<div class="story-item">
+<div class="kicker">Policy &middot; Kids</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-17/google-went-hardcore-in-bringing-ai-to-kids-documents-show" class="story-link">
+<h3 class="headline-feature mb-2">Google Went &lsquo;Hardcore&rsquo; in Bringing AI to Kids, Documents Show</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 17</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Funding &middot; Chips</div>
+<a href="https://www.bloomberg.com/news/videos/2026-12-17/anthropic-seeks-17-billion-for-nvidia-chips-sources-video" class="story-link">
+<h3 class="headline-feature mb-2">Anthropic Seeks $17 Billion for Nvidia Chips: Sources</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Video &middot; Dec 17</p>
+</div>
+<div class="story-item">
+<div class="kicker">Chips &middot; China</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-16/china-leans-on-novel-chip-designs-to-outsmart-us-tech-curbs" class="story-link">
+<h3 class="headline-feature mb-2">China Leans on Novel Chip Designs to Outsmart US Tech Curbs</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 16</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Privacy</div>
+<a href="https://www.bloomberg.com/graphics/2026-openai-chatgpt-saves-sensitive-data/" class="story-link">
+<h3 class="headline-feature mb-2">How ChatGPT Memory Works and Where to See What It Saved About You</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 16</p>
+</div>
+<div class="story-item">
+<div class="kicker">Chips &middot; Manufacturing</div>
+<a href="https://www.nytimes.com/2026/12/16/technology/texas-chip-factory-tsmc-samsung.html" class="story-link">
+<h3 class="headline-feature mb-2">Texas Flexes Its Computer Chip Muscle With TSMC and Samsung Expansion</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 16</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Security</div>
+<a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNeUkzREEwLTZtc1RQSHZ4YkwyZktpWG5VWUdLUkNNSUJLQTFEZ1M0ellSYUNGaWppT0VvOG5aNk9heklkYnI0bTgyS3ItUEY1LUdtTnc4MjJMS210a2dzSDFPVDQ0RzdWbWRlV1RfbFF2RmRHQndBZjNaTk1idUxjRmN2UHBYampfb3NHX0FQRFBNQVBVYUI1RFo4aXJ5QW5mZU82N3NyNktVUHdvbmwxU1AwUGJLRkg0cFprXw?oc=5" class="story-link">
+<h3 class="headline-feature mb-2">Anthropic Halts Work With AI Data Startup Mercor After Cyberattack, Forbes Reports</h3>
+</a>
+<p class="byline mb-2">Reuters &middot; Dec 17</p>
+</div>
+<div class="story-item">
+<div class="kicker">Crime &middot; Chips</div>
+<a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxPOHZENkZzMnlMd19ZTDM5dF94MmdNc3ZvRVB3dTlpQldFU0xrQ2tULVczMWpYUUp0UWptVG9UeDhkeVh3NFlxTUp6ZEhZY2JWbHVCc0tDbjBkaEhjTmhTb21DVGFrZHg4MzZ4Z1VxMHZuVmhGblRCQ2hmLUNvclpRdDhXcEtIQQ?oc=5" class="story-link">
+<h3 class="headline-feature mb-2">California Police Chase Uncovers More Than $200M Worth of Stolen Nvidia Chips</h3>
+</a>
+<p class="byline mb-2">AP News &middot; Dec 17</p>
+</div>
+<div class="story-wide">
+<div class="section-label" style="margin-bottom:0.75rem;">In Brief &middot; Headlines Only</div>
+<div class="wire-grid">
+<div class="wire-item"><a href="https://www.bloomberg.com/news/videos/2026-12-17/lutnick-strikes-combative-tone-ahead-of-hearing-video">Lutnick Strikes Combative Tone Ahead of Hearing on Nvidia Chips</a><div class="wire-source">Bloomberg &middot; Dec 17</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/videos/2026-12-16/lutnick-hearing-to-put-china-chip-policy-under-in-focus-video">Lutnick Senate Hearing to Put China Chip Policy in Focus</a><div class="wire-source">Bloomberg &middot; Dec 16</div></div>
+<div class="wire-item"><a href="https://www.nytimes.com/2026/12/15/us/politics/nvidia-chief-affairs-testimony.html">Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns</a><div class="wire-source">The New York Times &middot; Dec 15</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/videos/2026-12-16/the-close-12-16-2026-video">Chip Stocks Lead Market Rebound as Investors Rotate Back Into Tech</a><div class="wire-source">Bloomberg &middot; Dec 16</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/videos/2026-12-16/ai-fueled-deals-drive-wall-st-to-brink-of-5t-year-video">AI-Fueled Deals Drive Wall St. to Brink of $5T Year</a><div class="wire-source">Bloomberg &middot; Dec 16</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/videos/2026-12-16/how-much-should-ai-be-used-in-schools-video">How Much Should AI Be Used in Schools?</a><div class="wire-source">Bloomberg &middot; Dec 16</div></div>
+</div>
+</div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2026 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+<!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+
+<p class="digest-hook">Eight days before Claude Opus 4 launched, a former Anthropic researcher alleges under oath, the company rewrote its own security requirements. A former OpenAI researcher says launch teams signed off on their own safety cases. Those statements landed in the same lawsuit that was already asking a judge to pause frontier AI, and they give the central question of the day a harder edge: who checks the checkers when the stakes are commercial?</p>
+
+<h3 class="digest-section-head">Today&rsquo;s Headlines</h3>
+
+<h4 class="digest-theme">Safety Under Oath</h4>
+<ul class="digest-bullets">
+<li><strong>Four sworn statements.</strong> The filings come from Mrinank Sharma, Jasmine Wang, Tomek Korbak and Jeffrey Wu, and were submitted Wednesday in the suit brought by four state attorneys general. Sharma alleges Anthropic revised its safety policy a little more than a week before Opus 4, dropping sophisticated insiders, including those compromised by nation-states, from the threats it had to defend against. He cites an internal message from Dario Amodei saying security was held together with &ldquo;bobby pins and duct tape.&rdquo; Wang says OpenAI launch teams approved their own safety cases, replacing a structure where a safety lead would sign off. Korbak says safety researchers were often asked to justify launch decisions after the fact, and that OpenAI stepped in the day before the outside auditor METR began a red-teaming exercise. Wu says that at both companies commercial incentives looked like the primary driver. Anthropic says it agrees AI needs strong government oversight but disagrees with the lawsuit, and did not address the statements. OpenAI did not respond. These are allegations, not findings.</li>
+<li><strong>The Atlantic&rsquo;s framing.</strong> The magazine&rsquo;s piece is headlined &ldquo;We&rsquo;re About to Find Out Whether AI Companies Believe Their Own Warnings.&rdquo; It sits behind a block, so this digest has the headline only.</li>
+</ul>
+
+<h4 class="digest-theme">Creative and Scientific AI</h4>
+<ul class="digest-bullets">
+<li><strong>Muse becomes a media studio.</strong> Meta&rsquo;s Mark Zuckerberg announced Muse Image 2 and Muse Video 2, built by Meta Superintelligence Labs. Users can edit a clip with follow-up prompts, such as swapping steam for confetti. Videos max out at 30 seconds, but Meta says Muse can chain micro-videos into a longer narrative and keep characters consistent. Meta pitches it to small businesses making ads, and to creators making anything from a meme to a long-form video.</li>
+<li><strong>Higgsfield and the taste problem.</strong> CTO Yerzat Dulat says the platform sees more than 8 million generated images and videos a day, offers 35-plus third-party models alongside its own, and gets about 60% of revenue from businesses, with net revenue retention above 280%. One customer went from a $99 monthly plan to a $12 million contract in five months. His most useful line: AI video is &ldquo;cheaper than traditional production, but it&rsquo;s not easier.&rdquo; Competitors Veo and Kling are also suppliers on its platform.</li>
+<li><strong>A GPU for biology.</strong> On Latent Space, Dyno Therapeutics cofounders Adrian Veres and Sam Sinai describe their lab as a GPU: the value is in what you learn from the misses. Sinai says a model that predicts the lab well can still be wrong about patients, and calls human relevance an alignment problem. The episode also covers a benchmarking collaboration with Anthropic and what a biology benchmark misses.</li>
+</ul>
+
+<h4 class="digest-theme">Chips, China and Capital (Headlines Only)</h4>
+<p>The sources for this cluster were paywalled, so these items reflect headlines and nothing more.</p>
+<ul class="digest-bullets">
+<li><strong>China and Nvidia.</strong> The New York Times reports that Chinese AI companies, cut off from Nvidia, fear becoming &ldquo;cannon fodder.&rdquo; Bloomberg says China is leaning on novel chip designs to get around US curbs, and that MiniMax&rsquo;s new model sparked a valuation rethink alongside a 150% rally.</li>
+<li><strong>Washington.</strong> Bloomberg previews a Senate hearing with Lutnick that puts China chip policy in focus, and the Times reports on Nvidia chief Jensen Huang&rsquo;s testimony and the concerns it raised.</li>
+<li><strong>Money and factories.</strong> Anthropic is seeking $17 billion for Nvidia chips, per Bloomberg&rsquo;s sources. Chip stocks led a market rebound, AI-fueled deals have Wall Street near a $5 trillion year, and the Times covers TSMC and Samsung expanding in Texas. AP reports a California police chase turned up more than $200 million of stolen Nvidia chips.</li>
+</ul>
+
+<h4 class="digest-theme">Kids, Privacy and Security (Headlines Only)</h4>
+<ul class="digest-bullets">
+<li><strong>Google and kids.</strong> Bloomberg reports, citing documents, that Google went &ldquo;hardcore&rdquo; in bringing AI to kids. A Bloomberg video asks how much AI schools should use.</li>
+<li><strong>What ChatGPT remembers.</strong> Bloomberg&rsquo;s graphic explains how ChatGPT Memory works and where to see what it saved about you.</li>
+<li><strong>Mercor.</strong> Reuters, citing Forbes, reports that Anthropic halted work with the AI data startup after a cyberattack.</li>
+</ul>
+
+<h3 class="digest-section-head">The Throughline</h3>
+
+<p>Dulat made a distinction that quietly explains the lead story. In math and coding, he said, results can be checked against a correct answer. In creative work, &ldquo;what you have is taste,&rdquo; which is abstract and relative. Safety decisions look much more like the second case than the first. There is no answer key for whether a model is safe enough to launch, so a person has to make a judgment call, and the sworn statements are about who gets to make it and what they stand to gain. Wang&rsquo;s complaint is structural: when launch teams approve their own safety cases, the judgment and the incentive sit in the same room.</p>
+
+<p>Dyno&rsquo;s Sinai describes the same gap from the other direction. You can get very good at predicting the lab and still be wrong about the patient. A benchmark score is a prediction about the lab. A safety case is a claim about the patient, and Korbak&rsquo;s allegation that researchers were asked to justify launches after they were made is what it looks like when the claim is written to fit the date. The most interesting fact in the Wu statement is that he worked at both companies and saw the same pattern at each, which suggests the issue is less one lab&rsquo;s culture than the structure of the race.</p>
+
+<p>Meta&rsquo;s Muse announcement shows where the commercial pull comes from. Muse launched this summer, and TechCrunch reads the new media tools as a way to give people more reasons to keep using it. Every lab faces some version of that product pressure. The statements describe what it allegedly did to safety decisions at two of them, and Meta is not part of those allegations.</p>
+
+<div class="digest-bigger-picture">
+<h4 class="digest-theme" style="margin-top:0;">The Bigger Picture</h4>
+<p>The debate has moved from whether labs say the right things about safety to whether anyone outside can verify them. Both companies have taken steps since these researchers left: OpenAI announced agreements with four independent evaluation organizations in November, and Anthropic has embedded evaluators from METR and argues for mandatory external auditing. The lawsuit&rsquo;s demand for independent oversight is, in that sense, asking the industry to make permanent what it is already doing voluntarily.</p>
+<p>Whether a court will go that far is uncertain, and the statements are one side of an adversarial filing. But testimony under oath changes the discovery record, and it gives regulators and plaintiffs a map of where to look. Set beside the geopolitics in today&rsquo;s chip headlines, where governments are fighting over hardware access, the next phase looks like a fight over who audits the software.</p>
+</div>
+
+<h3 class="digest-section-head">What to Watch</h3>
+<ul class="digest-bullets">
+<li><strong>The companies&rsquo; formal responses.</strong> Anthropic has so far pointed to an earlier statement and OpenAI has not commented. A substantive reply to the specific allegations, in court or in public, would be the first real test.</li>
+<li><strong>The Lutnick hearing.</strong> Bloomberg frames it as putting China chip policy in focus, with Nvidia at the center. The tone of the questioning will signal how much appetite there is for tighter export rules.</li>
+<li><strong>Higgsfield&rsquo;s round.</strong> TechCrunch notes reports that it was preparing to close an extension at roughly a $15 billion valuation, nearly triple its value of four months earlier. The company declined to comment on the talks.</li>
+</ul>
+
+
+      </div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+
+</body>
+</html>
