@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-17",
-        lastPuzzleType: "cryptogram",
-        puzzleHistory: ["acronym", "crossword", "scramble", "wordsearch", "cryptogram"]
+        lastUpdated: "2026-12-18",
+        lastPuzzleType: "acronym",
+        puzzleHistory: ["acronym"]
     },
     issues: [
+        {
+            date: "2026-12-18",
+            volume: 1,
+            issueNumber: 178,
+            title: "Lutnick Says He Will Require Tech to \u2018Brick\u2019 Chips and GPUs Smuggled Into China",
+            description: "Daily AI news roundup - December 18, 2026. Lutnick says he will require tech to 'brick' chips smuggled into China, Mistral's two new open-weight models, Thinking Machines' real-time model, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-18.html",
+            storyCount: 20,
+            puzzleType: "acronym"
+        },
         {
             date: "2026-12-17",
             volume: 1,
