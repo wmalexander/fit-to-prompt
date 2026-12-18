@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Node.js 26 JSON.parse can run attacker code, and a WordPress plugin is under attack | Fit to Patch No. 45, December 18, 2026</title>
+  <meta name="description" content="Node.js 26 has a critical JSON.parse flaw, PHP ships fixes for 15 bugs, a Meta Box WordPress plugin is being attacked, and Drupal JSON:API is on CISA's exploited list.">
+  <meta property="og:title" content="Fit to Patch No. 45: Node.js 26 JSON.parse can run attacker code, and a WordPress plugin is under attack">
+  <meta property="og:description" content="Node.js 26 has a critical JSON.parse flaw, PHP ships fixes for 15 bugs, a Meta Box WordPress plugin is being attacked, and Drupal JSON:API is on CISA's exploited list.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-18.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Friday, December 18, 2026</span>
+        <span>No. 45</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+    <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Node.js 26 before 26.15.1 has a critical bug in <code>JSON.parse()</code> that a stranger can trigger with one bad request, and the Node.js project showed it can run code on the server.</li>
+            <li>The Meta Box AIO WordPress plugin (3.11.0 and older) lets a visitor create an administrator account, and Patchstack saw attack attempts starting December 17.</li>
+            <li>PHP 8.6.1 and four older releases fix 15 bugs, five of them critical, but a standard WordPress site on PHP-FPM is not exposed to those five.</li>
+            <li>Drupal&rsquo;s JSON:API flaw joined CISA&rsquo;s exploited list, and attackers are also using two Acronis flaws on cPanel servers.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-143945</span><span class="tag">Node.js</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html">Node.js 26 can be crashed, and possibly taken over, by one malformed JSON request</a></h3>
+              <p>A bug in V8, the engine inside Node.js, frees memory too early when <code>JSON.parse()</code> rejects certain deeply nested, broken documents. The app still gets an ordinary <code>SyntaxError</code>, but the process keeps running with damaged memory, and catching the error does not help. Any app that parses JSON from a request, including through <code>express.json()</code>, is in the path. The Node.js security team reproduced remote code execution against a plain 26.15.0 app, and says a reverse proxy in front should not be assumed to protect you. Node.js 22 and 24 are not affected. This is a runtime bug, so updating npm packages does not fix it.</p>
+              <p class="do"><strong>Do</strong>Upgrade Node.js 26 to 26.15.1 or later (27 alpha users: 27.0.0-alpha.0.4.0), rebuild your container images, and restart every service. Run <code>node --version</code> in production to confirm.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html">The Hacker News</a> · <a href="https://socket.dev/blog/nodejs-json-parse-rce">Socket</a> · <a href="https://www.aikido.dev/blog/nodejs-json-parse-rce-cve-2026-143945">Aikido</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143945">NVD</a></div>
+            </article>
+            <article class="card wide">
+              <div class="tags"><span class="tag kev">Attacks seen</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-13355</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://patchstack.com/articles/exploitation-attempts-observed-against-meta-box-aio-privilege-escalation-cve-2026-13355/">Meta Box AIO lets a visitor turn any page into a form that creates administrators</a></h3>
+              <p>Two Meta Box extensions, MB Frontend Submission and MB User Profile, can be chained by someone who is not logged in. The attacker rewrites any page on the site so it becomes a registration form that creates Administrator accounts. It affects sites running both extensions, including through the premium Meta Box AIO bundle (3.11.0 and older); the free Meta Box plugin is not affected. Patchstack says its telemetry recorded the first attack attempts on December 17 at 04:11 UTC.</p>
+              <p class="do"><strong>Do</strong>Update Meta Box AIO to 3.12.0, or MB Frontend Submission to 4.6.1 and MB User Profile to 2.7.0. Then review the Administrator list and recently edited pages for anything you did not make.</p>
+              <div class="sources">Sources: <a href="https://patchstack.com/articles/exploitation-attempts-observed-against-meta-box-aio-privilege-escalation-cve-2026-13355/">Patchstack</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13355">NVD</a></div>
+            </article>
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag med">CVSS 5.3</span><span class="tag mono">CVE-2026-154269</span><span class="tag">Drupal</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html">Drupal&rsquo;s JSON:API flaw is now on CISA&rsquo;s exploited list</a></h3>
+              <p>CISA added the Drupal core missing-authorization bug on December 17, quoting Drupal that it is being exploited. An unauthenticated attacker can read data in JSON:API responses that should be restricted. The score is moderate because nothing in the record shows data changes or code execution. Drupal also says sites using another web-services module, such as GraphQL, should install the latest updates for that module. Yesterday&rsquo;s briefing listed the fixed releases from Drupal&rsquo;s advisory, but NVD words its version ranges as running up to those same numbers, so confirm against the advisory.</p>
+              <p class="do"><strong>Do</strong>Update Drupal to the newest release on your branch and compare it with advisory SA-CORE-2026-020. If you cannot update today, uninstall JSON:API after checking that no decoupled front end depends on it.</p>
+              <div class="sources">Sources: <a href="https://www.drupal.org/sa-core-2026-020">Drupal advisory</a> · <a href="https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154269">NVD</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">Five critical</span><span class="tag mono">CVE-2026-151113</span><span class="tag mono">CVE-2026-150630</span><span class="tag mono">CVE-2026-151070</span><span class="tag">PHP</span></div>
+              <h3><a href="https://patchstack.com/articles/php-8-6-1-security-release-15-vulnerabilities-default-wordpress-sites-not-exposed/">PHP fixes 15 bugs, but a standard WordPress site is not exposed to the five critical ones</a></h3>
+              <p>PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 shipped December 17 with 15 fixes, and every supported branch is affected. Each critical bug needs something unusual. Two Apache module bugs (CVE-2026-151113 and CVE-2026-150630, both 9.2) affect only PHP running as <code>mod_php</code>, and the first needs PHP-handled error pages; PHP-FPM and CGI are not affected. A SQL injection (CVE-2026-151070, 9.3) needs a database connection set to the <code>gb18030</code> charset, and a shell-escaping bypass (CVE-2026-128988, 9.2) needs a legacy East Asian locale. A JIT bug (CVE-2026-150691, 9.2) needs the JIT turned on, which is not the default. Patchstack checked each against WordPress core and found a default install not exposed. Custom apps and other setups may be.</p>
+              <p class="do"><strong>Do</strong>Upgrade to PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 and rebuild containers. Run Apache with <code>mod_php</code>, a GBK/Big5/Shift_JIS locale, <code>gb18030</code> connections or JIT? Treat the upgrade as urgent, not routine.</p>
+              <div class="sources">Sources: <a href="https://patchstack.com/articles/php-8-6-1-security-release-15-vulnerabilities-default-wordpress-sites-not-exposed/">Patchstack</a> · <a href="https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/">BleepingComputer</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151113">NVD 151113</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150630">NVD 150630</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151070">NVD 151070</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-128988">NVD 128988</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150691">NVD 150691</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-154729</span><span class="tag">Composer</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154729">Nette php-generator can be tricked into writing attacker code</a></h3>
+              <p>Versions before 4.2.5 of <code>nette/php-generator</code> let array keys that an attacker controls become PHP code in the generated source, which runs when that source runs. It matters only if untrusted input reaches the generator. Fixed in 4.2.5. Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154729">NVD</a>.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">High</span><span class="tag">Composer</span></div>
+              <h3><a href="https://github.com/advisories/GHSA-w8m6-r35w-9xrq">baserCMS 5.0.0 to 5.2.9 has a SQL injection in its admin API</a></h3>
+              <p>The uploader files endpoint passes request query conditions straight to the database layer without checking them. Fixed in 5.2.10 (<code>baserproject/basercms</code>). This advisory has no CVE number in NVD yet, so none is printed here. Sources: <a href="https://github.com/advisories/GHSA-w8m6-r35w-9xrq">GitHub advisory</a>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-154719</span><span class="tag">Remix</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154719">Remix data-table lets a crafted JSON body become SQL</a></h3>
+              <p>In <code>@remix-run/data-table</code> before 1.1.0, the <code>sql</code> template helper trusts any object with <code>text</code> and <code>values</code> properties as safe SQL. If a JSON request body is interpolated into it or passed to <code>db.exec()</code>, an attacker can read, change or delete data. Upgrade to 1.1.0. Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154719">NVD</a>.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.2</span><span class="tag mono">CVE-2026-150523</span><span class="tag mono">CVE-2026-150531</span><span class="tag">Apache</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150531">Apache Traffic Server has two critical memory bugs</a></h3>
+              <p>One is in the experimental wasm plugin (10.0.0 to 10.1.5 and 10.2.0 to 10.2.1). The other is a stack overflow when caching an oversized OCSP response with stapling enabled (9.0.0 to 9.2.16, plus the same 10.x ranges). Upgrade to 10.2.2, or 9.2.17 on the 9.x line. Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150523">NVD</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150531">NVD</a>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag high">CVSS 8.8</span><span class="tag mono">CVE-2026-152070</span><span class="tag mono">CVE-2026-152079</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html">Attackers are using two Acronis backup plugin flaws on cPanel servers</a></h3>
+              <p>Acronis says two flaws in its Backup plugin for cPanel &amp; WHM were used in limited, targeted attacks. Both let someone who already has a low-privileged account on the server gain more access, which matters most on shared hosting. All builds before 1.9.3.1039 are affected. Acronis also fixed separate, not-exploited flaws in its Plesk extension (1.8.13.666).</p>
+              <p class="do"><strong>Do</strong>Update the plugin to build 1.9.3.1039. Then look for unexpected pre- or post-commands in backup options, and replace the plugin&rsquo;s API client credentials if you suspect a compromise.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070">NVD</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152079">NVD</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">Skimmer</span><span class="tag">CDN</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html">A card skimmer is hiding in files that look like Vue, jQuery and Bootstrap on jsDelivr</a></h3>
+              <p>Reflectiz found a WebRTC skimmer loaded from the real jsDelivr CDN on eight sites, disguised as common libraries. The loader opens a WebRTC data channel on UDP port 40000 and runs whatever code it receives. Guardio says the same operator ran last month&rsquo;s PaperCut campaign against about 80 newspaper sites. jsDelivr statistics show 240,383 requests in 30 days across nine files.</p>
+              <p class="do"><strong>Do</strong>On checkout and payment pages, list every script and confirm you added it. Pin third-party scripts with Subresource Integrity hashes and a strict <code>script-src</code> policy.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html">The Hacker News</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag high">Agents</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html">AI agents followed old skill instructions and downloaded a researcher&rsquo;s packages</a></h3>
+              <p>Bloom Security says agent &ldquo;skills&rdquo; often name packages or repositories that no longer exist. It registered unclaimed names and published harmless placeholders, and says agents at several large companies installed them, with over 200,000 downloads in 48 hours. The firm ran the test, so treat the figure as its own. A real attacker could publish code instead.</p>
+              <p class="do"><strong>Do</strong>Review the skills your agents load. Check that each package or repository a skill tells the agent to install still exists and is owned by who you expect.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html">The Hacker News</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag">AI-found</span></div>
+              <h3><a href="https://socket.dev/blog/nodejs-json-parse-rce">The Node.js bug was reported with help from Claude, and the window between finders is shrinking</a></h3>
+              <p>Socket says researcher Tyler Nighswander reported the <code>JSON.parse()</code> flaw together with Claude and Anthropic Research. Node.js contributor Matteo Collina warned that the gap between AI labs and independent researchers finding the same bug is down to about 24 hours. The Node.js project shipped the fix on a Thursday near the holidays because the bug was critical. Sources: <a href="https://socket.dev/blog/nodejs-json-parse-rce">Socket</a>.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag">Scanning</span></div>
+              <h3><a href="https://isc.sans.edu/diary/rss/33596">Honeypots saw 2,969 requests probing for MCP servers in under three months</a></h3>
+              <p>A SANS guest diary logged the requests from 877 addresses between August 21 and November 11 on two honeypots that run no MCP server. If you run one, keep it off public addresses or behind authentication, since an exposed MCP server lists everything an agent can do. Sources: <a href="https://isc.sans.edu/diary/rss/33596">SANS ISC</a>.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag">Worth reading</span></div>
+              <h3><a href="https://portswigger.net/research/response-header-injection">A &ldquo;low-impact&rdquo; header injection can lead to cache poisoning and XSS</a></h3>
+              <p>PortSwigger research shows what one injected response header can do. One detail is practical: Firefox splits header lines on a bare newline, so a filter that only blocks carriage return plus newline still lets an injection through. Strip both characters from any value that goes into a header. Sources: <a href="https://portswigger.net/research/response-header-injection">PortSwigger</a>.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Upgrade Node.js 26 to 26.15.1, rebuild images and restart services.</li>
+            <li>Update Meta Box AIO to 3.12.0, then check your Administrator users.</li>
+            <li>Update Drupal and compare with advisory SA-CORE-2026-020.</li>
+            <li>Upgrade PHP to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1.</li>
+            <li>cPanel hosts: update the Acronis Backup plugin to 1.9.3.1039.</li>
+            <li>Search your lockfiles for <code>@remix-run/data-table</code> and <code>nette/php-generator</code>.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154269">CVE-2026-154269</a> <span class="kev-yes">KEV 12-17</span><span class="meta">Drupal core JSON:API, update per advisory · 5.3 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143945">CVE-2026-143945</a> <span class="meta">Node.js 26 before 26.15.1 · 9.8 v3.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13355">CVE-2026-13355</a> <span class="meta">Meta Box AIO up to 3.11.0 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151113">CVE-2026-151113</a> <span class="meta">PHP mod_php, fixed in 8.2.37 to 8.6.1 · 9.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150630">CVE-2026-150630</a> <span class="meta">PHP mod_php, fixed in 8.2.37 to 8.6.1 · 9.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151070">CVE-2026-151070</a> <span class="meta">PHP gb18030 SQL injection · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-128988">CVE-2026-128988</a> <span class="meta">PHP shell escaping, legacy locales · 9.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150691">CVE-2026-150691</a> <span class="meta">PHP OPcache JIT · 9.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070">CVE-2026-152070</a> <span class="meta">Acronis cPanel plugin before 1.9.3.1039 · 8.8 v3.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152079">CVE-2026-152079</a> <span class="meta">Acronis cPanel plugin before 1.9.3.1039 · 8.8 v3.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154729">CVE-2026-154729</a> <span class="meta">nette/php-generator before 4.2.5 · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154719">CVE-2026-154719</a> <span class="meta">@remix-run/data-table before 1.1.0 · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150523">CVE-2026-150523</a> <span class="meta">Apache Traffic Server before 10.2.2 · 9.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150531">CVE-2026-150531</a> <span class="meta">Apache Traffic Server before 9.2.17 or 10.2.2 · 9.2 v4.0</span></li>
+            </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 18, 2026 04:50 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

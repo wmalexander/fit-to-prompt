@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-17"
+        lastUpdated: "2026-12-18"
     },
     issues: [
+        {
+            date: "2026-12-18",
+            issueNumber: 45,
+            title: "Node.js 26 JSON.parse can run attacker code, and a WordPress plugin is under attack",
+            summary: "Node.js 26 has a critical JSON.parse flaw fixed in 26.15.1, Meta Box AIO lets visitors create administrators and is being attacked, PHP fixes 15 bugs, and Drupal JSON:API joins CISA's exploited list.",
+            url: "https://fittoprompt.com/security/issues/2026-12-18.html",
+            pressure: "high",
+            itemCount: 14
+        },
         {
             date: "2026-12-17",
             issueNumber: 44,
