@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-18",
-        lastPuzzleType: "acronym",
-        puzzleHistory: ["acronym"]
+        lastUpdated: "2026-12-19",
+        lastPuzzleType: "scramble",
+        puzzleHistory: ["acronym", "scramble"]
     },
     issues: [
+        {
+            date: "2026-12-19",
+            volume: 1,
+            issueNumber: 179,
+            title: "Anthropic Will Block Pretraining Research on Its Next Opus Model",
+            description: "Daily AI news roundup - December 19, 2026. Anthropic blocks pretraining research on its next Opus model, a Wired look at the chip kill switch, Gemini Helium, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-19.html",
+            storyCount: 16,
+            puzzleType: "scramble"
+        },
         {
             date: "2026-12-18",
             volume: 1,
