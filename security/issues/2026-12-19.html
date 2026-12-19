@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FortiWeb firewalls are being taken over, and hacked WordPress sites push a backdoor | Fit to Patch No. 46, December 19, 2026</title>
+  <meta name="description" content="FortiWeb has an exploited login bypass, CISA flags Grafana and Argo CD, hacked WordPress sites spread the SUOMIRAT backdoor, and 1Password explains how a fake job interview led to its breach.">
+  <meta property="og:title" content="Fit to Patch No. 46: FortiWeb firewalls are being taken over, and hacked WordPress sites push a backdoor">
+  <meta property="og:description" content="FortiWeb has an exploited login bypass, CISA flags Grafana and Argo CD, hacked WordPress sites spread the SUOMIRAT backdoor, and 1Password explains how a fake job interview led to its breach.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-19.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Saturday, December 19, 2026</span>
+        <span>No. 46</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>FortiWeb has an unauthenticated administrator bypass that attackers are using; fixed in 8.0.6, 7.6.10, 7.4.14 and 7.2.13, but upgrading does not remove planted accounts.</li>
+            <li>CISA added older Grafana and Argo CD bugs to its exploited list, so check those versions on anything reachable from the internet.</li>
+            <li>Compromised WordPress sites are serving a fake prompt that installs the SUOMIRAT backdoor, and four WordPress plugins have critical flaws through the versions named below.</li>
+            <li>1Password&rsquo;s breach began with a fake job interview and a release tag that nobody reviewed, and LiteLLM fixed flaws that let any valid key take over the proxy.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-142383</span><span class="tag high">FortiWeb</span></div>
+              <h3><a href="https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild">Attackers are logging in to Fortinet FortiWeb firewalls without a password</a></h3>
+              <p>FortiWeb is a web application firewall. A flaw in its management page lets someone with no account act as an administrator, and CISA added it to its exploited list on December 16. The security firm Lava saw attackers use it to create hidden administrator accounts, copy the device configuration and recover the passwords stored in it. Upgrading closes the hole but does not remove an account that was already planted. Affected versions are 8.0.2 to 8.0.5, 7.6.5 to 7.6.9, 7.4.10 to 7.4.13 and 7.2.12. Lava reports the fixes as Fortinet advisory FG-IR-26-280.</p>
+              <p class="do"><strong>Do</strong>Upgrade to 8.0.6, 7.6.10, 7.4.14 or 7.2.13, then review the list of administrator accounts and change every password stored on the device.</p>
+              <div class="sources">Sources: <a href="https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild">Lava analysis</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383">CISA KEV</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142383">NVD</a></div>
+            </article>
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag high">CVSS 7.6</span><span class="tag mono">CVE-2025-4123</span><span class="tag high">Grafana</span></div>
+              <h3><a href="https://grafana.com/security/security-advisories/cve-2025-4123/">Grafana cross-site scripting bug from 2025 is now on the exploited list</a></h3>
+              <p>CISA added this older Grafana bug on December 16. A crafted link can send a user to a site that loads a malicious front-end plugin and runs script in the Grafana page. It works against anonymous visitors if anonymous access is on, and with the Image Renderer plugin it can also read internal URLs. Grafana says its default content security policy blocks the script part.</p>
+              <p class="do"><strong>Do</strong>Run a fixed build: 12.0.0+security-01, 11.6.1+security-01, 11.5.4+security-01, 11.4.4+security-01, 11.3.6+security-01, 11.2.9+security-01 or 10.4.18+security-01, or anything newer.</p>
+              <div class="sources">Sources: <a href="https://grafana.com/security/security-advisories/cve-2025-4123/">Grafana advisory</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4123">CISA KEV</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-4123">NVD</a></div>
+            </article>
+            <article class="card kev">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag med">CVSS 5.3</span><span class="tag mono">CVE-2024-37152</span><span class="tag high">Argo CD</span></div>
+              <h3><a href="https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2">Argo CD shows its settings to anyone, and CISA says it is being used</a></h3>
+              <p>Argo CD is a deploy tool for Kubernetes. Its settings endpoint answers without a login and returns configuration an outsider should not see. The score is only medium, but CISA added it to the exploited list on December 16, so treat any internet-facing Argo CD as a target.</p>
+              <p class="do"><strong>Do</strong>Upgrade to 2.11.3, 2.10.12 or 2.9.17 or later, and confirm the Argo CD address is not open to the whole internet.</p>
+              <div class="sources">Sources: <a href="https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2">Argo CD advisory</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-37152">CISA KEV</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-37152">NVD</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">Active campaign</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke">Hacked WordPress sites are showing visitors a fake "fix this" prompt that installs a backdoor</a></h3>
+              <p>Elastic Security Labs describes a new Windows backdoor called SUOMIRAT that is delivered through compromised WordPress sites. A visitor sees a ClickFix overlay that tells them to paste a command, and that command downloads the malware. Research from KKAA Solutions, cited by The Hacker News, says the sites were compromised when attackers altered JavaScript served by a trusted widget provider. If a logged-in administrator then visits, the script installs a plugin called <code>wmedia-optimizer</code>, copies itself into the must-use plugin folder and hides from the site owner. Some versions load their script through the site itself at <code>/asset-cache/fjs</code>.</p>
+              <p class="do"><strong>Do</strong>Look for <code>wmedia-optimizer</code> in both <code>wp-content/plugins</code> and <code>wp-content/mu-plugins</code>, check your logs for <code>/asset-cache/fjs</code>, and review every third-party script your theme loads.</p>
+              <div class="sources">Sources: <a href="https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke">Elastic Security Labs</a> · <a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html">The Hacker News</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 10.0</span><span class="tag mono">CVE-2026-152461</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152461">Ultra Addons for Contact Form 7 Pro lets anyone upload a web shell</a></h3>
+              <p>NVD describes an unrestricted file upload in versions up to 1.8.25 that lets an attacker put a web shell on the server. The NVD record does not name a fixed version, and I did not find an exploitation report.</p>
+              <p class="do"><strong>Do</strong>Update past 1.8.25 if the vendor has released a fix, and deactivate the plugin until you can confirm one.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152461">NVD</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-152319</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152319">JSON API User can hand out higher privileges</a></h3>
+              <p>Versions through 4.1.4 have an incorrect privilege assignment that allows privilege escalation. The NVD record names no fixed version, so update past 4.1.4 or remove the plugin.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-144039</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144039">WPO365 login plugin has a privilege escalation through version 45.5</a></h3>
+              <p>WPO365 connects WordPress to Microsoft sign-in and is widely installed. NVD lists the flaw as an incorrect privilege assignment in versions through 45.5. Update to anything newer and check your administrator list.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-152597</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152597">Woostify Pro has a blind SQL injection before 1.9.6</a></h3>
+              <p>Blind SQL injection lets an attacker read database contents one answer at a time. Update Woostify Pro to 1.9.6 or later.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">Admin takeover</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://blog.sucuri.net/2026/12/rogue-admin-users-in-wordpress-how-to-find-remove-prevent-malicious-accounts.html">Sucuri: how to find and remove an administrator you did not create</a></h3>
+              <p>Sucuri explains that the dashboard user list can differ from the database, and that deleting the account does not end an attack if the hole that created it is still open. Compare <code>wp user list --role=administrator</code> against what you expect, then find how the account was made.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 9.2 (v4.0)</span><span class="tag mono">CVE-2026-155645</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155645">phpxmlrpc before 4.11.7 can run code from a hostile XML-RPC server</a></h3>
+              <p>A server that returns a method name containing a single quote can make the client library run PHP code when it builds wrapper methods. Only code that calls a server you do not control is exposed. Update to 4.11.7 or later.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">No exploitation reported</span><span class="tag mono">CVE-2026-150577</span><span class="tag mono">CVE-2026-150536</span><span class="tag mono">CVE-2026-150543</span></div>
+              <h3><a href="https://trafficserver.apache.org/security-2026-12.html">Apache Traffic Server fixes 39 bugs, including ways to sneak requests past the proxy</a></h3>
+              <p>Traffic Server is a caching proxy in front of many websites. Versions 9.2.17 and 10.2.2 fix 39 flaws. Two of them are request smuggling bugs, where a hidden second request rides inside the first and skips the checks done earlier. CVE-2026-150577 (a repeated chunked header) affects 9.2.15 to 9.2.16, 10.1.4 to 10.1.5 and 10.2.0 to 10.2.1. CVE-2026-150536 (header names that collide) affects every 9.x and 10.x release through 10.2.1. CVE-2026-150543 makes IP-based access rules fail open on 10.2.0 and 10.2.1 in one plugin setting. NVD scores them 7.8, 9.2 and 7.8 on CVSS 4.0, and Apache scored two of them 10.0 on the older 3.1 scale. The Hacker News reports no exploitation so far. Yesterday&rsquo;s issue covered two other Traffic Server memory bugs.</p>
+              <p class="do"><strong>Do</strong>Upgrade to 9.2.17 or 10.2.2, and test your access rules afterward.</p>
+              <div class="sources">Sources: <a href="https://trafficserver.apache.org/security-2026-12.html">Apache advisory</a> · <a href="https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150577">NVD</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150536">NVD</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150543">NVD</a></div>
+            </article>
+            <div class="brief wide">
+              <div class="tags"><span class="tag low">Nothing new</span></div>
+              <h3><a href="https://fittoprompt.com/security/issues/2026-12-18.html">Node.js, React and Next.js: no new advisories today</a></h3>
+              <p>None of the Node.js, React or Next.js feeds had a new security post. The open item is still the Node.js 26 JSON.parse flaw, fixed in 26.15.1, from yesterday&rsquo;s issue.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">Supply chain</span><span class="tag mono">No CVE</span></div>
+              <h3><a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">1Password was breached through a fake job interview and its own release pipeline</a></h3>
+              <p>A fake recruiter sent a 1Password developer a coding exercise on November 14. It carried malware, which let the attacker steal the developer&rsquo;s GitHub token. The attacker tagged their own unreviewed code as a release on November 19, and the deploy pipeline shipped it, because tag rules were set repository by repository with gaps. 1Password rolled the service back after 24 minutes and says it found no evidence that vault data was accessed. The attacker also rewrote workflows on unprotected branches so CI logs exposed three GitHub App private keys. 1Password says AI assistance is plausible but not proven.</p>
+              <p class="do"><strong>Do</strong>Protect release tags with an organization-wide rule, require review before any tag triggers a deploy, limit workflow changes to protected branches, and never run a stranger&rsquo;s coding test on a machine that can reach work systems.</p>
+              <div class="sources">Sources: <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">1Password root cause</a> · <a href="https://1password.com/blog/security-incident-technical-analysis-nov-2026">Technical analysis</a> · <a href="https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html">The Hacker News</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.9 (reported)</span><span class="tag high">AI gateway</span></div>
+              <h3><a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv">LiteLLM proxy: any valid key can lead to full admin control and stolen AI provider keys</a></h3>
+              <p>LiteLLM is an open-source gateway that holds a company&rsquo;s AI provider keys and hands out limited keys to apps. The maintainers published five advisories, two rated critical (9.9 and 9.8). A caller with any virtual key could send a request that returned the provider key and read the proxy&rsquo;s environment, including the master key and database URL, because the body of a request with a mixed-case form header was checked as empty. A second path through the spend logs could create an admin user. The scores come from the maintainers; none of these advisories had a CVE number in the report I read.</p>
+              <p class="do"><strong>Do</strong>Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1 (whichever matches your line), and rotate the master key and provider keys if untrusted people held virtual keys.</p>
+              <div class="sources">Sources: <a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv">Credential advisory</a> · <a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg">Escalation advisory</a> · <a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html">The Hacker News</a></div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>FortiWeb: upgrade to 8.0.6, 7.6.10, 7.4.14 or 7.2.13, then audit administrator accounts.</li>
+            <li>Grafana: move to a <code>+security-01</code> build; Argo CD: move to 2.11.3, 2.10.12 or 2.9.17.</li>
+            <li>WordPress: search for <code>wmedia-optimizer</code> in plugins and mu-plugins, and list your Administrator users.</li>
+            <li>Update or remove Ultra Addons for Contact Form 7 Pro, JSON API User, WPO365 and Woostify Pro (1.9.6 or later).</li>
+            <li>Apache Traffic Server: upgrade to 9.2.17 or 10.2.2.</li>
+            <li>GitHub: protect release tags organization-wide and confirm a tag cannot deploy unreviewed code.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142383">CVE-2026-142383</a> <span class="kev-yes">KEV 12-16</span><span class="meta">FortiWeb 8.0.2 to 8.0.5, 7.6.5 to 7.6.9, 7.4.10 to 7.4.13, 7.2.12 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-4123">CVE-2025-4123</a> <span class="kev-yes">KEV 12-16</span><span class="meta">Grafana, fixed in +security-01 builds · 7.6 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-37152">CVE-2024-37152</a> <span class="kev-yes">KEV 12-16</span><span class="meta">Argo CD before 2.11.3, 2.10.12, 2.9.17 · 5.3 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152461">CVE-2026-152461</a> <span class="meta">Ultra Addons for Contact Form 7 Pro through 1.8.25 · 10.0 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152319">CVE-2026-152319</a> <span class="meta">JSON API User through 4.1.4 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144039">CVE-2026-144039</a> <span class="meta">WPO365 through 45.5 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152597">CVE-2026-152597</a> <span class="meta">Woostify Pro before 1.9.6 · 9.3 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155645">CVE-2026-155645</a> <span class="meta">phpxmlrpc before 4.11.7 · 9.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150536">CVE-2026-150536</a> <span class="meta">Apache Traffic Server 9.0.0 to 9.2.16, 10.0.0 to 10.2.1 · 9.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150577">CVE-2026-150577</a> <span class="meta">Apache Traffic Server 9.2.15 to 9.2.16, 10.1.4 to 10.2.1 · 7.8 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150543">CVE-2026-150543</a> <span class="meta">Apache Traffic Server 10.2.0 to 10.2.1 · 7.8 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 19, 2026 04:45 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

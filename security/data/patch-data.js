@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-18"
+        lastUpdated: "2026-12-19"
     },
     issues: [
+        {
+            date: "2026-12-19",
+            issueNumber: 46,
+            title: "FortiWeb firewalls are being taken over, and hacked WordPress sites push a backdoor",
+            summary: "FortiWeb has an exploited login bypass, CISA flags Grafana and Argo CD, hacked WordPress sites spread the SUOMIRAT backdoor, and 1Password explains how a fake job interview led to its breach.",
+            url: "https://fittoprompt.com/security/issues/2026-12-19.html",
+            pressure: "high",
+            itemCount: 14
+        },
         {
             date: "2026-12-18",
             issueNumber: 45,
