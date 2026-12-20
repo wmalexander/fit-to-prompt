@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A cPanel backup plugin is under attack, and a Linux kernel TCP bug needs a reboot | Fit to Patch No. 47, December 20, 2026</title>
+  <meta name="description" content="CISA says attackers are exploiting the Acronis Backup plugin for cPanel, a critical Linux kernel TCP bug can be reached without Multipath TCP, and fake fixes on GitHub issues push malware.">
+  <meta property="og:title" content="Fit to Patch No. 47: A cPanel backup plugin is under attack, and a Linux kernel TCP bug needs a reboot">
+  <meta property="og:description" content="CISA says attackers are exploiting the Acronis Backup plugin for cPanel, a critical Linux kernel TCP bug can be reached without Multipath TCP, and fake fixes on GitHub issues push malware.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-20.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Sunday, December 20, 2026</span>
+        <span>No. 47</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Attackers are exploiting two flaws in the Acronis Backup plugin for cPanel and WHM; update to build 1.9.3.1039 or later, and Acronis has since shipped HF6 (build 1.9.3.1040).</li>
+            <li>The critical Linux kernel TCP flaw does not need Multipath TCP after all, so a host with it switched off still needs the October kernel fix and a reboot.</li>
+            <li>One account ran code in the CI of gemini-cli and in Vercel and Netlify preview builds through pull requests, so check any workflow that runs fork code with secrets.</li>
+            <li>Bots are replying to GitHub bug reports with fake fixes that install malware, including on the Claude Code and Codex repositories.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card kev wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag high">CVSS 8.8</span><span class="tag mono">CVE-2026-152070</span><span class="tag mono">CVE-2026-152079</span><span class="tag high">cPanel</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html">Attackers are exploiting the Acronis Backup plugin on cPanel and WHM servers</a></h3>
+              <p>CISA added two flaws in the Acronis Backup plugin for cPanel and WHM to its exploited list on December 18. Both let someone who already has a low-privilege account on the server gain higher privileges, one through a missing permission check in log collection and one through command injection. Affected is any build before 1.9.3.1039. Reports say the attacks were limited and targeted, and nobody has published how they work. On shared hosting, a single compromised customer account is enough of a starting point. NVD also lists a similar command injection flaw (CVE-2026-152080) in the Acronis Backup extension for Plesk before build 1.8.13.666. Acronis shipped more fixes on Friday in 1.9.3 HF6 (build 1.9.3.1040), and it says to update Acronis Cyber Cloud and the protection agent to C26.11 first.</p>
+              <p class="do"><strong>Do</strong>Update the plugin to 1.9.3 HF6 (build 1.9.3.1040). If you run 1.9.4, The Hacker News reports Acronis tells customers to downgrade to 1.9.3 to get the hotfix. Check the server for unfamiliar accounts and recent root logins.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html">The Hacker News</a> · <a href="https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/">SecurityWeek</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152070">CISA KEV</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070">NVD</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152079">NVD</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152080">NVD</a></div>
+            </article>
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-98432</span><span class="tag high">Linux kernel</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html">The critical Linux TCP flaw can be reached without Multipath TCP</a></h3>
+              <p>A race in the kernel code that sets up new IPv4 TCP connections can leave one processor core reading memory that another core already freed. It has been in the kernel since 4.4, and the kernel team rates it 9.8. Until this week the public attack story needed Multipath TCP. Google Project Zero researcher Jann Horn now reports triggering the same bug over one ordinary connection, on a modified lab kernel with a delay added to widen the timing window. His report does not claim a practical attack. Red Hat says the same: turning MPTCP off is not a defense. The fix has been out since October, and nobody has reported this being exploited.</p>
+              <p class="do"><strong>Do</strong>Run a fixed kernel and reboot into it: 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56 or 7.2.10 and later, or your distribution's build (Ubuntu 22.04 5.15.0-203.213, 24.04 6.8.0-149.149; Debian 12 6.1.190-1, 13 6.12.113-1). Where a reboot has to wait, Red Hat describes an nftables rule that drops IPv4 TCP packets carrying IP options.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-98432">NVD</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">02</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag low">Quiet</span></div>
+              <h3>Nothing new from Node.js, React, Next.js or Apache today</h3>
+              <p>The Node.js, React and Next.js security feeds had nothing new overnight, and the GitHub advisory feed showed no new high or critical advisories for the npm packages we track. Yesterday's Node.js 26.15.1 fix is still the one to have.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.4</span><span class="tag mono">CVE-2026-152009</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152009">Budibase can run uploaded plugin code with server privileges</a></h3>
+              <p>In Budibase versions before 4.0.0, a signed-in builder who installs a datasource plugin can run its code inside the main server process, which may be root in the default container. Version 4.0.0 fixes it. NVD has not finished its analysis, so the 9.4 score may change.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">03</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">CI/CD</span><span class="tag high">Supply chain</span></div>
+              <h3><a href="https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack">One account ran code in gemini-cli's CI and in Vercel and Netlify preview builds</a></h3>
+              <p>StepSecurity says one GitHub account opened 20 pull requests against 11 public projects on December 18 and 19. In gemini-cli and genesis-world, the attacker's code ran in a GitHub Actions job that held secrets. The workflows already checked out fork code with secrets present, so the attacker edited no workflow file: one changed a package.json script and the other a pyproject.toml. Each job encrypted what it found with an embedded key and left it in a public workflow artifact, so StepSecurity can say what the jobs could reach but not what was taken. In seven more projects, the Vercel or Netlify preview build failed within 40 seconds, which fits a replaced build command. The account has been deleted.</p>
+              <p class="do"><strong>Do</strong>Search your workflows for jobs that check out a pull request's code (for example <code>github.event.workflow_run.head_sha</code>) and then run npm, pip or make with secrets in the environment. Require approval for fork builds, set the build command in your Vercel or Netlify project settings, and rotate any variable a fork preview build on December 18 or 19 could see.</p>
+              <div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack">StepSecurity</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">04</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">Malware</span><span class="tag high">Coding agents</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/">Fake fixes on GitHub issues, including Claude Code and Codex, install malware</a></h3>
+              <p>BleepingComputer reports that accounts are replying to bug reports with a tailored fix that tells the reader to paste a one-line PowerShell command. The command builds the domain syslog[.]sbs from fragments and runs what it downloads in memory, which leads to a loader and then an executable posing as a Microsoft Sysinternals tool. An unnamed researcher counted 50 comments from 36 accounts across 45 repositories. The Claude Code issue author replied that the fix seemed to work. Each reply reuses error text and version numbers from the report it sits under, and the researcher suspects AI wrote them, which is unconfirmed. The final payload is not yet identified.</p>
+              <p class="do"><strong>Do</strong>Never paste a command from an issue comment without reading what it fetches. If someone on your team ran one, treat that machine as compromised and rotate credentials and tokens from a clean machine.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/">BleepingComputer</a></div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Update the Acronis Backup plugin on every cPanel and WHM server to 1.9.3 HF6, then review accounts and root logins.</li>
+            <li>Install a fixed Linux kernel on servers that take inbound IPv4 TCP and reboot into it, even where MPTCP is off.</li>
+            <li>Search CI workflows that run fork pull request code with secrets, and require approval for fork preview builds.</li>
+            <li>Tell your team not to paste commands from GitHub issue comments.</li>
+            <li>Upgrade any Budibase install to 4.0.0 or later.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070">CVE-2026-152070</a> <span class="kev-yes">KEV 12-18</span><span class="meta">Acronis Backup plugin for cPanel &amp; WHM before 1.9.3.1039 · 8.8 v3.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152079">CVE-2026-152079</a> <span class="kev-yes">KEV 12-18</span><span class="meta">Acronis Backup plugin for cPanel &amp; WHM before 1.9.3.1039 · 8.8 v3.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152080">CVE-2026-152080</a> <span class="meta">Acronis Backup extension for Plesk before 1.8.13.666 · 8.8 v3.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-98432">CVE-2026-98432</a> <span class="meta">Linux kernel IPv4 TCP, fixed in 7.2.10, 6.18.56 and other stable releases · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152009">CVE-2026-152009</a> <span class="meta">Budibase before 4.0.0 · 9.4 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 20, 2026 04:40 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

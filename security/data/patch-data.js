@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-19"
+        lastUpdated: "2026-12-20"
     },
     issues: [
+        {
+            date: "2026-12-20",
+            issueNumber: 47,
+            title: "A cPanel backup plugin is under attack, and a Linux kernel TCP bug needs a reboot",
+            summary: "CISA says attackers are exploiting the Acronis Backup plugin for cPanel, the critical Linux kernel TCP flaw can be reached without Multipath TCP, and fake fixes on GitHub issues push malware.",
+            url: "https://fittoprompt.com/security/issues/2026-12-20.html",
+            pressure: "high",
+            itemCount: 6
+        },
         {
             date: "2026-12-19",
             issueNumber: 46,
