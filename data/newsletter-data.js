@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-19",
-        lastPuzzleType: "scramble",
-        puzzleHistory: ["acronym", "scramble"]
+        lastUpdated: "2026-12-20",
+        lastPuzzleType: "wordsearch",
+        puzzleHistory: ["acronym", "scramble", "wordsearch"]
     },
     issues: [
+        {
+            date: "2026-12-20",
+            volume: 1,
+            issueNumber: 180,
+            title: "OpenAI Claims a Proof of the Birch and Swinnerton-Dyer Rank Conjecture",
+            description: "Daily AI news roundup - December 20, 2026. OpenAI claims a proof of the Birch and Swinnerton-Dyer rank conjecture, Anthropic's research block draws fire, the FAA's AI rollout, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-20.html",
+            storyCount: 20,
+            puzzleType: "wordsearch"
+        },
         {
             date: "2026-12-19",
             volume: 1,
