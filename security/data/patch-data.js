@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-20"
+        lastUpdated: "2026-12-21"
     },
     issues: [
+        {
+            date: "2026-12-21",
+            issueNumber: 48,
+            title: "Keycloak logins can be hijacked, and four WordPress plugins have critical holes",
+            summary: "A critical Keycloak bypass has a public exploit and suspected attacks, User Forms and Photo & Video Reviews for WooCommerce allow unauthenticated takeover or code upload, and eight Mitel MiCollab flaws are exploited.",
+            url: "https://fittoprompt.com/security/issues/2026-12-21.html",
+            pressure: "high",
+            itemCount: 11
+        },
         {
             date: "2026-12-20",
             issueNumber: 47,

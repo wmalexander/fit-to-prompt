@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keycloak logins can be hijacked, and four WordPress plugins have critical holes | Fit to Patch No. 48, December 21, 2026</title>
+  <meta name="description" content="A critical Keycloak bypass has a public exploit and suspected attacks, two WordPress plugins allow unauthenticated takeover or code upload, and Mitel MiCollab flaws are exploited.">
+  <meta property="og:title" content="Fit to Patch No. 48: Keycloak logins can be hijacked, and four WordPress plugins have critical holes">
+  <meta property="og:description" content="A critical Keycloak bypass has a public exploit and suspected attacks, two WordPress plugins allow unauthenticated takeover or code upload, and Mitel MiCollab flaws are exploited.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-21.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Monday, December 21, 2026</span>
+        <span>No. 48</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Keycloak 26.8.3 fixes a critical login bypass that lets an attacker become any user, including an admin, and a public exploit exists.</li>
+            <li>Two WordPress plugins, User Forms and Photo &amp; Video Reviews for WooCommerce, let anyone on the internet make an admin account or upload PHP files until you update.</li>
+            <li>Two more plugins, Chat AI with Dispatcher and miniOrange OTP Login, have critical or high flaws that need an update this week.</li>
+            <li>CISA says eight Mitel MiCollab flaws are exploited, so apply Mitel's mitigations if you run it.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">CVSS 9.6</span><span class="tag mono">CVE-2026-127227</span><span class="tag high">Suspected attacks</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/">Keycloak bug lets an attacker log in as any user, including an admin</a></h3>
+              <p>When someone signs in to Keycloak through an outside identity provider, Keycloak notes that the login finished but does not track which user finished it. An attacker with any valid account on a connected provider can trick it into signing them in as another user, with no password and no MFA step. A public proof of concept exists. BleepingComputer reports that incident responders suspect it was used for initial access in real attacks, but Keycloak's logging makes that hard to prove, so treat it as suspected rather than confirmed. CERT-EU says it affects deployments that use identity brokering, including Red Hat builds of Keycloak 26.4 and 26.6 and Red Hat Single Sign-On 7.6. The full range of affected upstream versions has not been established.</p>
+              <p class="do"><strong>Do</strong>Update upstream Keycloak to 26.8.3 or the matching Red Hat build, then review admin and realm changes since December 15.</p>
+              <div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/">BleepingComputer</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-127227">NVD</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-115234</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115234">User Forms plugin lets a visitor register as an administrator</a></h3>
+              <p>The registration form does not limit which account fields a visitor can set, so an unauthenticated attacker can sign up and give themselves the administrator role. NVD lists versions before 1.3. No exploitation has been reported.</p>
+              <p class="do"><strong>Do</strong>Update User Forms to 1.3 or later, then check the Users screen for admins you do not recognize.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115234">NVD</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-128900</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-128900">Photo &amp; Video Reviews for WooCommerce accepts PHP uploads from anyone</a></h3>
+              <p>The plugin does not check the file type of uploads attached to reviews, so an unauthenticated visitor can upload a PHP file and run code on the server. NVD lists versions before 1.3.8. No exploitation has been reported.</p>
+              <p class="do"><strong>Do</strong>Update to 1.3.8 or later, and look for unexpected .php files in the uploads folder.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-128900">NVD</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 10.0</span><span class="tag mono">CVE-2026-115258</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115258">Chat AI with Dispatcher lets visitors delete files on the server</a></h3>
+              <p>An unauthenticated visitor can make the plugin delete any file the web server can reach, including core configuration files, which can end in a site takeover. It only applies while the plugin's public chat widget is active, and it affects versions before 2.3.</p>
+              <p class="do"><strong>Do</strong>Update Chat AI with Dispatcher to 2.3 or later, or deactivate it until you can.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115258">NVD</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 8.1</span><span class="tag mono">CVE-2026-100742</span><span class="tag wp">WordPress</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-100742">miniOrange OTP Login can be bypassed with just a username</a></h3>
+              <p>An attacker can log in as any user, including an administrator, by supplying only a valid username. It only works when the plugin is set to OTP-only login with the delayed-OTP option on, and when that user has completed a real OTP login recently. It affects versions before 5.5.8.</p>
+              <p class="do"><strong>Do</strong>Update miniOrange OTP Login to 5.5.8 or later, or turn off the delayed-OTP option.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-100742">NVD</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">CVSS 9.3 (v4.0)</span><span class="tag mono">CVE-2026-156125</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156125">Snipe-IT login can be faked with a forged header</a></h3>
+              <p>Snipe-IT is a PHP asset tracker. If you use its remote-user login with a header name that starts with HTTP_, an unauthenticated attacker can send that header to the login page and take over a superuser session, with no MFA and no audit log entry. Versions before 8.8.1 are affected.</p>
+              <p class="do"><strong>Do</strong>Update Snipe-IT to 8.8.1 or later, and make sure only your proxy can set the remote-user header.</p>
+              <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156125">NVD</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 8.2 (v4.0)</span><span class="tag mono">CVE-2026-156179</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156179">PHP JWT library can be slowed to a crawl by one token</a></h3>
+              <p>Versions before 4.2.10, and 4.3.x before 4.3.1, of web-token jwt-framework and jwt-library spend seconds of CPU on a single crafted encrypted token. Update to 4.2.10 or 4.3.1 if your app accepts JWE tokens. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156179">NVD</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <div class="brief wide">
+              <div class="tags"><span class="tag low">Quiet</span></div>
+              <h3>Nothing new today</h3>
+              <p>The Node.js, React, Next.js and Apache feeds had no new security items in the last day, and the advisory database showed no new high or critical npm advisories. If you have not checked your Node.js and framework versions this month, today is a calm day to do it.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <div class="brief wide">
+              <div class="tags"><span class="tag kev">Exploited</span><span class="tag mono">8 CVEs in KEV</span></div>
+              <h3><a href="https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/">CISA adds eight Mitel MiCollab flaws to its exploited list</a></h3>
+              <p>CISA added eight MiCollab flaws on December 18, with a federal patch deadline of December 21. They include command injection (CVE-2026-146888, CVE-2026-146859, CVE-2026-155112), SQL injection (CVE-2026-146857), a dangerous file upload (CVE-2026-146868, CVSS 9.9), hard-coded credentials (CVE-2026-146879), an untrusted search path (CVE-2026-155117) and an insecure default (CVE-2026-155111). NVD says the affected builds are MiCollab through 10.3 (10.3.0.18). This is mostly a phone and conferencing system, so it matters if your team hosts one. I could not read the SecurityWeek article, so the details here come from the CISA catalog entries and NVD, and I am not stating a fixed version. Apply Mitel's mitigations as its advisory describes. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146888">NVD</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <div class="brief wide">
+              <div class="tags"><span class="tag med">Fixed</span><span class="tag mono">Researcher write-up</span></div>
+              <h3><a href="https://paul.koeck.dev/writeups/gemini-chat-titles">A signed-out visitor could watch other people's Gemini chat titles</a></h3>
+              <p>Researcher Paul Koeck found that a Google update-streaming service accepted a subscription with no user filter and no sign-in, and per-user Gemini notifications were marked public, so chat titles from other users came through. Google paid a $31,337 reward, and the write-up says the issue was fixed. Nothing for you to patch, but the lesson carries over: when your own app streams per-user updates, check the owner on the server instead of trusting the client to ask only for its own.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Update Keycloak to 26.8.3 (or your Red Hat build) and review admin and realm changes since December 15.</li>
+            <li>Update User Forms to 1.3 and Photo &amp; Video Reviews for WooCommerce to 1.3.8, then look for unknown admins and stray .php uploads.</li>
+            <li>Update Chat AI with Dispatcher to 2.3 and miniOrange OTP Login to 5.5.8.</li>
+            <li>Update Snipe-IT to 8.8.1 and the PHP JWT library to 4.2.10 or 4.3.1 if you use them.</li>
+            <li>If you host Mitel MiCollab, apply Mitel's mitigations today.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146888">CVE-2026-146888</a> <span class="kev-yes">KEV 12-18</span><span class="meta">Mitel MiCollab through 10.3 (10.3.0.18) · 9.0 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146879">CVE-2026-146879</a> <span class="kev-yes">KEV 12-18</span><span class="meta">Mitel MiCollab through 10.3 (10.3.0.18) · 6.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146868">CVE-2026-146868</a> <span class="kev-yes">KEV 12-18</span><span class="meta">Mitel MiCollab and MiVoice Business SVI · 9.9 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146859">CVE-2026-146859</a> <span class="kev-yes">KEV 12-18</span><span class="meta">Mitel MiCollab through 10.3 (10.3.0.18) · 7.2 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146857">CVE-2026-146857</a> <span class="kev-yes">KEV 12-18</span><span class="meta">Mitel MiCollab through 10.3 (10.3.0.18) · 7.2 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155117">CVE-2026-155117</a> <span class="kev-yes">KEV 12-18</span><span class="meta">Mitel MiCollab through 10.3 (10.3.0.18) · 7.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155111">CVE-2026-155111</a> <span class="kev-yes">KEV 12-18</span><span class="meta">Mitel MiCollab through 10.3 (10.3.0.18) · 8.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155112">CVE-2026-155112</a> <span class="kev-yes">KEV 12-18</span><span class="meta">Mitel MiCollab through 10.3 (10.3.0.18) · 8.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-127227">CVE-2026-127227</a> <span class="meta">Keycloak, fixed in upstream 26.8.3 · 9.6 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115258">CVE-2026-115258</a> <span class="meta">Chat AI with Dispatcher before 2.3 · 10.0 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115234">CVE-2026-115234</a> <span class="meta">User Forms before 1.3 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-128900">CVE-2026-128900</a> <span class="meta">Photo &amp; Video Reviews for WooCommerce before 1.3.8 · 9.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156125">CVE-2026-156125</a> <span class="meta">Snipe-IT before 8.8.1 · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156179">CVE-2026-156179</a> <span class="meta">web-token jwt-framework and jwt-library before 4.2.10 and 4.3.x before 4.3.1 · 8.2 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-100742">CVE-2026-100742</a> <span class="meta">miniOrange OTP Login before 5.5.8 · 8.1 v3.1</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 21, 2026 04:34 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
