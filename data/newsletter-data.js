@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-21",
-        lastPuzzleType: "cryptogram",
-        puzzleHistory: ["acronym", "scramble", "wordsearch", "cryptogram"]
+        lastUpdated: "2026-12-22",
+        lastPuzzleType: "crossword",
+        puzzleHistory: ["acronym", "scramble", "wordsearch", "cryptogram", "crossword"]
     },
     issues: [
+        {
+            date: "2026-12-22",
+            volume: 1,
+            issueNumber: 182,
+            title: "Anthropic Ships Claude Opus 5.6 and Sonnet 5.6 Into a Developer Backlash",
+            description: "Daily AI news roundup - December 22, 2026. Anthropic ships Claude Opus 5.6 and Sonnet 5.6 into a developer backlash, Microsoft's CEO criticizes AI labs on security, China warns on chip curbs, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-22.html",
+            storyCount: 20,
+            puzzleType: "crossword"
+        },
         {
             date: "2026-12-21",
             volume: 1,
