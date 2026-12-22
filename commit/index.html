@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fit to Commit</title>
+  <meta name="description" content="A daily briefing on how developers are working with Claude Code right now: what shipped, one technique to try today, and what practitioners are learning.">
+  <meta property="og:title" content="Fit to Commit">
+  <meta property="og:description" content="A daily briefing on how developers are working with Claude Code right now: what shipped, one technique to try today, and what practitioners are learning.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fittoprompt.com/commit/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/commit.css">
+  <script src="assets/commit.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span>fittoprompt.com/commit</span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">$_</div>
+        <h1>Fit to <span>Commit</span></h1>
+      </div>
+      <p class="tagline">How developers are working with Claude Code right now. What shipped, one technique to try today, and what practitioners are learning, checked against the release notes and docs.</p>
+    </header>
+
+    <div class="home-grid">
+      <main class="col-main">
+        <div class="latest-hero" id="latest" hidden>
+          <span class="kicker" id="latest-kicker">Latest issue</span>
+          <h2><a id="latest-link" href="#"></a></h2>
+          <p id="latest-summary"></p>
+          <span class="pressure" id="latest-pressure"></span>
+        </div>
+
+        <section class="block">
+          <div class="block-head"><span class="num">//</span><h2>All issues</h2></div>
+          <ul class="archive" id="archive"></ul>
+          <p class="method" id="empty" hidden>The first issue is on its way.</p>
+        </section>
+      </main>
+
+      <aside class="col-side">
+
+        <section class="side-box">
+          <h2>What's inside</h2>
+          <ul class="inside">
+            <li>What shipped in Claude Code and the Agent SDK</li>
+            <li>Try this today</li>
+            <li>In the wild: how developers are working</li>
+            <li>Tools, talks &amp; plugins</li>
+          </ul>
+        </section>
+
+        <section class="side-box method">
+          <h2>How it works</h2>
+          <p style="margin:0;">Every issue starts from the Claude Code changelog and docs, Anthropic, the Agent SDK repos, practitioner blogs, Hacker News and YouTube. Every command, flag and setting is checked against the release notes, the docs or the CLI before publishing.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/security/"><small>Also from Fit to Prompt</small><strong>Fit to Patch</strong><span>The daily web security briefing.</span></a>
+      </aside>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap">Fit to Commit is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+  <script src="data/commit-data.js"></script>
+  <script>
+    (function () {
+      var issues = getAllCommitIssues();
+      if (!issues.length) { document.getElementById("empty").hidden = false; return; }
+      var latest = issues[0];
+      document.getElementById("latest").hidden = false;
+      document.getElementById("latest-kicker").textContent = "Latest issue · " + latest.date + " · No. " + latest.issueNumber;
+      var link = document.getElementById("latest-link");
+      link.href = "issues/" + latest.date + ".html";
+      link.textContent = latest.title;
+      document.getElementById("latest-summary").textContent = latest.summary;
+      var pressure = document.getElementById("latest-pressure");
+      pressure.className = "pressure normal";
+      pressure.textContent = "Claude Code " + latest.version;
+      var list = document.getElementById("archive");
+      issues.forEach(function (issue) {
+        var li = document.createElement("li");
+        var time = document.createElement("time");
+        time.dateTime = issue.date;
+        time.textContent = issue.date + " · No. " + issue.issueNumber;
+        var body = document.createElement("div");
+        var a = document.createElement("a");
+        a.href = "issues/" + issue.date + ".html";
+        a.textContent = issue.title;
+        var p = document.createElement("p");
+        p.textContent = issue.summary;
+        body.appendChild(a);
+        body.appendChild(p);
+        li.appendChild(time);
+        li.appendChild(body);
+        list.appendChild(li);
+      });
+    })();
+  </script>
+</body>
+</html>

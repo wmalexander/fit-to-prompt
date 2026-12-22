@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opus 5.6 and Sonnet 5.6 are the new defaults in Claude Code | Fit to Commit No. 1, December 22, 2026</title>
+  <meta name="description" content="Opus 5.6 and Sonnet 5.6 arrive in Claude Code 2.1.354, effort resets to medium, what happens when a request gets flagged, and Addy Osmani on testing for coding agents.">
+  <meta property="og:title" content="Fit to Commit No. 1: Opus 5.6 and Sonnet 5.6 are the new defaults in Claude Code">
+  <meta property="og:description" content="Opus 5.6 and Sonnet 5.6 arrive in Claude Code 2.1.354, effort resets to medium, what happens when a request gets flagged, and Addy Osmani on testing for coding agents.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/commit/issues/2026-12-22.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/commit.css">
+  <script src="../assets/commit.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/commit</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">$_</div>
+        <h1>Fit to <span>Commit</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Tuesday, December 22, 2026</span>
+        <span>No. 1</span>
+        <span class="pressure normal">Claude Code 2.1.355</span>
+      </div>
+    </header>
+
+    <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Claude Opus 5.6 and Sonnet 5.6 came out yesterday and are now the default models in Claude Code on most plans, at the same price per token as 5.5.</li>
+            <li>Effort starts at medium on both new models, and a level you saved for 5.5 does not carry over, so set it again.</li>
+            <li>The new models ship with stricter safeguards, and Claude Code quietly reruns a flagged request on an older model, which matters if you do security work.</li>
+            <li>Addy Osmani's guide to testing for coding agents argues that fast, clear checks are what let you run many agents at once.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="shipped">
+          <div class="block-head"><span class="num">01</span><h2>What shipped</h2><p>Claude Code, the Agent SDK and the models underneath</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">New models</span><span class="tag mono">v2.1.354</span></div>
+              <h3><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Opus 5.6 and Sonnet 5.6 are the new defaults in Claude Code</a></h3>
+              <p>Claude Code 2.1.354, released December 21, adds <code>claude-opus-5-6</code> and <code>claude-sonnet-5-6</code> and makes them the default Opus and Sonnet on most plans and providers. Both have a 1M-token context window and keep 5.5 pricing: $4 and $20 per million input and output tokens for Opus, $2 and $10 for Sonnet. Anthropic says Opus 5.6 checks its own work more and is much better at vision and front-end work. Its own Terminal-Bench 4.1 numbers put Opus 5.6 at 73.0% against 69.2% for Opus 5.5 (vendor figures for its own models).</p>
+              <p>A few things change under you. Thinking is always on, so Sonnet 5.6 returns an error if <code>CLAUDE_CODE_EXTRA_BODY</code> turns thinking off. The new default Opus requires data retention unless your organization is confirmed for zero data retention with it. On Enterprise plans, an admin has to turn the 5.6 models on first. Usage limits on eligible paid plans are doubled from December 21 until January 3 at 4 p.m. PT.</p>
+              <p class="do"><strong>Do</strong>Run <code>claude update</code> and check <code>/model</code>. To stay on 5.5 for now, run <code>/model claude-opus-5-5</code> or set <code>ANTHROPIC_DEFAULT_OPUS_MODEL</code>.</p>
+              <div class="sources">Sources: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic announcement</a> · <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Claude Code 2.1.354 release notes</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag low">Also in 2.1.354</span></div>
+              <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Smaller features worth a look</a></h3>
+              <p><code>/goal</code> now takes up to 8,000 characters and stops sooner once the goal is met. A new <code>sandbox.filesystem.ask</code> setting lets sandboxed commands ask before opening certain paths. <code>/doctor prompt-audit</code> now checks your saved memories for writing-style rules that make Claude's output worse, and Claude Code warns you when <code>MEMORY.md</code> is over 200 lines or 25KB.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag low">Headless</span><span class="tag mono">claude -p</span></div>
+              <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Fixes if you script Claude Code</a></h3>
+              <p>The same release fixes <code>claude -p</code> stopping background subagents after 10 minutes, exiting with "No messages returned from query" after a usage-limit update, and missing the prompt cache after a restart. The Agent SDK followed the same day: TypeScript <a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.355">0.3.355</a> and Python <a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.202">0.2.202</a>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="try-this">
+          <div class="block-head"><span class="num">02</span><h2>Try this today</h2><p>One technique you can use in the next ten minutes</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">Settings</span><span class="tag mono">/effort</span></div>
+              <h3><a href="https://code.claude.com/docs/en/model-config#adjust-effort-level">Set your effort level again for the 5.6 models</a></h3>
+              <p>Effort controls how much the model thinks before it acts. Opus 5.6 and Sonnet 5.6 start at <code>medium</code>, and any level or auto-compact window you saved for 5.5 does not carry over. If you had raised effort for hard refactors, you are now running lower than you think.</p>
+              <pre class="snippet"><code>/effort status        see what this session is running at
+/effort               pick a level, and choose whether to keep it
+Shift+Up / Shift+Down change effort without leaving the prompt (new in 2.1.354)
+claude -p --effort high "..."   set it per run in scripts and CI</code></pre>
+              <p>The order matters when levels disagree: the <code>CLAUDE_CODE_EFFORT_LEVEL</code> environment variable wins, then a level picked in the session, then <code>--effort</code>, then your settings. A top-level <code>effortLevel</code> in your user settings file is ignored for the 5.5 and newer models, so set it per model or per session instead.</p>
+              <p class="do"><strong>Do</strong>Open a session, run <code>/effort status</code>, and raise it for the work where you used to.</p>
+              <div class="sources">Sources: <a href="https://code.claude.com/docs/en/model-config#adjust-effort-level">Claude Code docs: adjust effort level</a> · <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">2.1.354 release notes</a></div>
+            </article>
+            <article class="card wide">
+              <div class="tags"><span class="tag med">Safeguards</span><span class="tag mono">fallback</span></div>
+              <h3><a href="https://code.claude.com/docs/en/model-config#automatic-model-fallback">Know what happens when a request gets flagged</a></h3>
+              <p>Anthropic says the 5.6 safeguards cover biology, cybersecurity, cryptography and a narrow slice of AI research, and that they start "conservative" on purpose and will narrow over time. In Claude Code, a flagged request is rerun on a fallback model and the session stays there. For cybersecurity, Opus 5.6 falls back to Opus 4.8 and Sonnet 5.6 falls back to Sonnet 5. If you write auth code, review CVEs or harden a WordPress site, you may be working on an older model without noticing.</p>
+              <p>Claude Code shows a notice in the transcript when it switches. It keeps the effort level the flagged request ran at, and you can set it to ask before switching.</p>
+              <p class="do"><strong>Do</strong>After a fallback notice, run <code>/model</code> to go back to your original model once the sensitive part is done.</p>
+              <div class="sources">Sources: <a href="https://code.claude.com/docs/en/model-config#automatic-model-fallback">Claude Code docs: automatic model fallback</a> · <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic announcement</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="in-the-wild">
+          <div class="block-head"><span class="num">03</span><h2>In the wild</h2><p>How developers are actually working, and what they are arguing about</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag low">Practice</span><span class="tag mono">testing</span></div>
+              <h3><a href="https://addyo.substack.com/p/testing-for-coding-agents">Addy Osmani: the better your tests, the more you can hand to agents</a></h3>
+              <p>Osmani's argument is that a check an agent can run on its own matters more than anything else you can give it. Without one, the agent stops when the code looks right, and you become the test suite. A good check runs in one step, clearly passes or fails, explains the failure ("expected $40, got $45"), gives the same answer every time, and is fast. He says about 90% of the Claude Code team's code is written and reviewed by Claude, and that verification loops are what let them run dozens of sessions where they could otherwise run one or two.</p>
+              <p>His practical tips: give the agent exact inputs and outputs instead of a description, have it write the test first and watch it fail, ask for a reproduction test before any bug fix, and use end-to-end tests with one rule, "don't change the test, just make this pass." Property-based tests with fast-check or Hypothesis are harder for an agent to game, because it can't see the inputs in advance.</p>
+              <p class="do"><strong>Do</strong>Pick the one user journey you would want to be woken up for, such as login or checkout, and give your agent an end-to-end test for it.</p>
+              <div class="sources">Source: <a href="https://addyo.substack.com/p/testing-for-coding-agents">Testing for coding agents, Addy Osmani</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag med">Discussion</span><span class="tag mono">HN 647</span></div>
+              <h3><a href="https://news.ycombinator.com/item?id=51002896">"Where did you move to from Claude Code?"</a></h3>
+              <p>A Max subscriber says the new guardrails cost them trust in the model for security-sensitive code. The replies are scattered: Codex with GPT-6.3 Astra, Google Antigravity with Gemini Neon, and the open-source pi harness. Several people describe keeping skills and setup portable between tools rather than switching outright.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag med">Discussion</span><span class="tag mono">HN 312</span></div>
+              <h3><a href="https://news.ycombinator.com/item?id=50993690">"So, where is all the improvement?"</a></h3>
+              <p>A team that has used Claude Code daily since launch asks why software in general doesn't seem better yet. Common answers: the hard part was always deciding what to build, legacy processes move slowly, and much of the AI effort is going into security work no one sees.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="tools">
+          <div class="block-head"><span class="num">04</span><h2>Tools, talks &amp; plugins</h2><p>New things to install or watch, with a skeptical eye</p></div>
+          <div class="items">
+            <div class="brief">
+              <div class="tags"><span class="tag low">Plugin</span></div>
+              <h3><a href="https://github.com/day50-dev/unrefuse">unrefuse: send refused turns to another model</a></h3>
+              <p>A small plugin for Claude Code, pi and OpenCode that spots refusals and offers to rerun the turn somewhere else, such as OpenRouter or OpenAI. In Claude Code it steps in only after Anthropic's own fallback also declines. Its README warns that your request goes to another company and that using it for things every provider bans is how accounts get flagged.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag low">Video</span></div>
+              <h3><a href="https://www.youtube.com/watch?v=LUknbl8bMIQ">Cole Medin on grading the whole conversation</a></h3>
+              <p>Most agent evals score one reply at a time, so an agent can pass every check while the user keeps repeating themselves. Medin walks through evaluating the full conversation with a skill you can give to Claude Code.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag low">Talk</span></div>
+              <h3><a href="https://www.youtube.com/watch?v=YacP2xlzrlY">Mike Krieger and David Rosenthal on startups building on Claude</a></h3>
+              <p>Anthropic Labs' Mike Krieger and Acquired's David Rosenthal, recorded at Claude Founder House in San Francisco in October. Useful background on where Anthropic thinks building on Claude is headed.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">Caution</span></div>
+              <h3>A note on "trending" claude-code repos</h3>
+              <p>Several of this week's fastest-starred new GitHub repos tagged claude-code have random-looking owner names and near-identical star counts that climbed by hundreds in a few days. That pattern often means bought stars. We left them out. Read the code before you install a plugin or skill from an account you don't know.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Run <code>claude update</code> and confirm 2.1.355.</li>
+            <li>Run <code>/effort status</code> and set the level you want on 5.6.</li>
+            <li>Remove any setting that turns thinking off before using Sonnet 5.6.</li>
+            <li>Use the doubled usage limits before January 3 on a task you've been putting off.</li>
+            <li>Add one end-to-end test your agent can run on its own.</li>
+          </ul>
+        </section>
+
+        <section class="side-box" id="versions">
+          <h2>Current versions</h2>
+          <ul class="ledger">
+            <li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.355">Claude Code 2.1.355</a><span class="meta">Dec 22 · bug fixes and reliability</span></li>
+            <li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Claude Code 2.1.354</a><span class="meta">Dec 21 · Opus 5.6 and Sonnet 5.6, 160 changes</span></li>
+            <li><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.355">Agent SDK (TypeScript) 0.3.355</a><span class="meta">Dec 22 · matches Claude Code 2.1.355</span></li>
+            <li><a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.202">Agent SDK (Python) 0.2.202</a><span class="meta">Dec 22</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Elsewhere: Codex CLI shipped only alpha builds, and Cursor and Gemini CLI had no new releases in the last two days.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/security/"><small>Also from Fit to Prompt</small><strong>Fit to Patch</strong><span>The daily web security briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this issue is made: candidates come from the Claude Code changelog and docs, Anthropic, the Agent SDK repos, practitioner blogs, Hacker News, YouTube and the release feeds of other coding agents. Every command, flag, setting and version named here was checked against the release notes, the Claude Code docs or the installed CLI before publishing. Benchmark figures are the vendor's own.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All issues</a> · Fit to Commit is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

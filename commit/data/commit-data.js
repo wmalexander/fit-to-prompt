@@ -1,0 +1,26 @@
+/**
+ * Fit to Commit issue data. Newest first. This file is the source of truth for the
+ * /commit/ archive.
+ */
+const COMMIT_DATA = {
+    meta: {
+        title: "Fit to Commit",
+        subtitle: "How developers are working with Claude Code right now",
+        lastUpdated: "2026-12-22"
+    },
+    issues: [
+        {
+            date: "2026-12-22",
+            issueNumber: 1,
+            title: "Opus 5.6 and Sonnet 5.6 are the new defaults in Claude Code",
+            summary: "Claude Code 2.1.354 makes Opus 5.6 and Sonnet 5.6 the defaults, effort resets to medium, flagged requests fall back to older models, and Addy Osmani on testing for coding agents.",
+            url: "https://fittoprompt.com/commit/issues/2026-12-22.html",
+            version: "2.1.355",
+            itemCount: 12
+        }
+    ]
+};
+
+function getAllCommitIssues() {
+    return COMMIT_DATA.issues.slice();
+}
