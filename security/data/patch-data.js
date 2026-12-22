@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-21"
+        lastUpdated: "2026-12-22"
     },
     issues: [
+        {
+            date: "2026-12-22",
+            issueNumber: 49,
+            title: "Unmerged pull requests ran attacker code, and three plugins allow takeover",
+            summary: "Attacker pull requests ran code in CI and preview builds, Bricksforge, PasswordFree and Live Preview allow unauthenticated takeover, and pymilvus 3.0.6 carried a credential stealer.",
+            url: "https://fittoprompt.com/security/issues/2026-12-22.html",
+            pressure: "high",
+            itemCount: 16
+        },
         {
             date: "2026-12-21",
             issueNumber: 48,

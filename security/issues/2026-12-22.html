@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unmerged pull requests ran attacker code, and three plugins allow takeover | Fit to Patch No. 49, December 22, 2026</title>
+  <meta name="description" content="Attacker pull requests ran code in CI and preview builds, Bricksforge, PasswordFree and Live Preview allow unauthenticated takeover, and pymilvus 3.0.6 carried a credential stealer.">
+  <meta property="og:title" content="Fit to Patch No. 49: Unmerged pull requests ran attacker code, and three plugins allow takeover">
+  <meta property="og:description" content="Attacker pull requests ran code in CI and preview builds, Bricksforge, PasswordFree and Live Preview allow unauthenticated takeover, and pymilvus 3.0.6 carried a credential stealer.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-22.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Tuesday, December 22, 2026</span>
+        <span>No. 49</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>Pull requests that were never merged ran attacker code in the builds of Gemini CLI, tRPC and other projects, so check how your CI and preview hosts treat forks.</li>
+<li>Three WordPress plugins (Bricksforge, PasswordFree and WooCommerce Live Preview) can let a visitor with no account take over a site.</li>
+<li>pymilvus 3.0.6 on PyPI carried a credential stealer from its own release pipeline, so pin 3.0.5.</li>
+<li>Update mysql2 to 3.25.0 and probe-image-size to 7.5.0 if your Node.js apps use them.</li>
+</ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Active attack</span><span class="tag mono">CI / CD</span></div>
+<h3><a href="https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html">Pull requests that nobody merged ran attacker code in project builds</a></h3>
+<p>Researchers at SafeDep and StepSecurity found that one account opened 20 pull requests against 11 repositories late last week, and the code ran in 9 of them. It ran in GitHub Actions jobs that held secrets at Gemini CLI and Genesis, and in Vercel or Netlify preview builds at projects including tRPC, Supabase and Material UI. A second account repeated the method on December 21. No stolen secret has been confirmed. The Node.js website team checked and found its preview held only public values.</p>
+<p class="do"><strong>Do</strong>If your CI or preview host builds fork pull requests, require approval for them (Vercel Git Fork Protection, Netlify untrusted deploys), keep secrets out of those builds, and rotate anything a fork build could read since December 18.</p>
+<div class="sources">Sources: <a href="https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html">The Hacker News</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-147724</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/5bd39b84-0798-4b15-93fa-701bcaa99dac">Bricksforge lets a visitor upload a web shell through a public form</a></h3>
+<p>Two weaknesses chain together: a public Pro Forms upload that accepts ZIP files, and a 3D model feature that unpacks every file in the ZIP, PHP included, into a public folder. No login is needed. All versions up to and including 4.1.0 are affected. No exploitation has been reported.</p>
+<p class="do"><strong>Do</strong>Update to a release newer than 4.1.0 that fixes this. NVD does not name one, so until you confirm it, block ZIP uploads on public forms or deactivate the plugin, and look for .php files under wp-content/uploads/bricksforge/.</p>
+<div class="sources">Sources: <a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/5bd39b84-0798-4b15-93fa-701bcaa99dac">Wordfence</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147724">NVD</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-86704</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86704">PasswordFree plugin lets anyone log in as an administrator</a></h3>
+<p>One of the plugin's REST routes does not check the login code correctly, so a visitor can get a session for any user, including an admin. Versions before 1.1.8 are affected.</p>
+<p class="do"><strong>Do</strong>Update PasswordFree to 1.1.8 or later, then end active sessions and review admin accounts.</p>
+<div class="sources">Sources: <a href="https://wpscan.com/vulnerability/ff9d3053-be3e-4cb9-903e-cea48be9eb15/">WPScan</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86704">NVD</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 9.3 (v4.0)</span><span class="tag mono">CVE-2026-156569</span></div>
+<h3><a href="https://webmin.com/security/">Webmin login can be forged to get root when full PAM conversations are on</a></h3>
+<p>A crafted username or Host header can make a failed login look successful and hand out a root session. Webmin says the full PAM conversation option is off by default. NVD lists versions through 2.680, while Webmin's security page describes this kind of flaw under releases before 2.680.</p>
+<p class="do"><strong>Do</strong>Turn off "Support full PAM conversations", run at least 2.680, and watch for a newer release.</p>
+<div class="sources">Sources: <a href="https://webmin.com/security/">Webmin security page</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156569">NVD</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-87751</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87751">WooCommerce Live Preview accepts PHP uploads from anyone</a></h3>
+<p>The plugin does not check file types before writing uploads to a public folder, so a visitor can upload PHP and run it. Where PHP is blocked in uploads, HTML and SVG files can still be planted. Versions before 3.0.0 are affected.</p>
+<p class="do"><strong>Do</strong>Update to 3.0.0 or later and look for unexpected files in the uploads folder.</p>
+<div class="sources">Sources: <a href="https://wpscan.com/vulnerability/e6ba031f-261a-4b16-9a66-d00a11a06a4a/">WPScan</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87751">NVD</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 9.3 (v4.0)</span><span class="tag mono">CVE-2026-154683</span><span class="tag mono">Joomla</span></div>
+<h3><a href="https://github.com/JoomCoder-com/JoomCCK/security/advisories/GHSA-9c5m-pmpw-rj9f">JoomCCK for Joomla allows commands to run without a login</a></h3>
+<p>The Audio field passed a file name to the server shell without escaping it, and the endpoint did not check permissions. Versions 1.0 through 6.4.4 are affected. The same release line also has unauthenticated SQL injection and privilege escalation entries.</p>
+<p class="do"><strong>Do</strong>Update JoomCCK to 6.4.5 or later.</p>
+<div class="sources">Sources: <a href="https://github.com/JoomCoder-com/JoomCCK/security/advisories/GHSA-9c5m-pmpw-rj9f">Project advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154683">NVD</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 9.1 (v4.0)</span><span class="tag mono">CVE-2026-139877</span><span class="tag mono">npm</span></div>
+<h3><a href="https://github.com/advisories/GHSA-f763-mv98-7rv9">mysql2 can allow SQL injection when the server uses NO_BACKSLASH_ESCAPES</a></h3>
+<p>If your MySQL server has that SQL mode on, values passed through connection.query() placeholders can break out of their quotes. The mode is not a MySQL default. Prepared statements through connection.execute() are not affected.</p>
+<p class="do"><strong>Do</strong>Update mysql2 to 3.25.0 or later, or use execute() for untrusted input until you can.</p>
+<div class="sources">Sources: <a href="https://github.com/advisories/GHSA-f763-mv98-7rv9">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139877">NVD</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag high">CVSS 8.7 (v4.0)</span><span class="tag mono">CVE-2026-134164</span><span class="tag mono">npm</span></div>
+<h3><a href="https://github.com/advisories/GHSA-gvwc-5hr5-44p8">One small image can stall a Node.js app that uses probe-image-size</a></h3>
+<p>A 9.6 KB JPEG with self-referencing photo metadata blocks the event loop for about 23 seconds. Upload handlers, link previews and image proxies are the likely targets.</p>
+<p class="do"><strong>Do</strong>Update probe-image-size to 7.5.0 or later, including where another package pulls it in.</p>
+<div class="sources">Sources: <a href="https://github.com/advisories/GHSA-gvwc-5hr5-44p8">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-134164">NVD</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-134176</span><span class="tag mono">Apache</span></div>
+<h3><a href="https://lists.apache.org/thread/bmn7h4svvp7vpnx5x2ttj1prbpb9jqos">Apache Roller can run attacker commands from a single request</a></h3>
+<p>The installer page used a title taken from the request, and the Struts framework evaluated part of it as code. No login is needed, even after setup is complete. Versions 6.1.6 through 6.1.7 are affected.</p>
+<p class="do"><strong>Do</strong>Upgrade Apache Roller to 6.1.8.</p>
+<div class="sources">Sources: <a href="https://lists.apache.org/thread/bmn7h4svvp7vpnx5x2ttj1prbpb9jqos">Apache advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-134176">NVD</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 9.6</span><span class="tag mono">CVE-2026-152231</span><span class="tag mono">Apache</span></div>
+<h3><a href="https://lists.apache.org/thread.html/swfh054tf7hphhybq4qkbo6yfggt7y87">Apache Syncope delegated admins can run commands on the server</a></h3>
+<p>Some annotations in Groovy implementations run outside the sandbox. An attacker needs a delegated admin account with the right permissions. Affected: 3.0.0-M0 through 3.0.16, 4.0.0-M0 through 4.0.9 and 4.1.0-M0 through 4.1.4.</p>
+<p class="do"><strong>Do</strong>Upgrade to 4.1.5 or 4.2.0, and review who can edit implementations.</p>
+<div class="sources">Sources: <a href="https://lists.apache.org/thread.html/swfh054tf7hphhybq4qkbo6yfggt7y87">Apache advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152231">NVD</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Compromised package</span><span class="tag mono">PyPI</span></div>
+<h3><a href="https://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer">pymilvus 3.0.6 shipped a credential stealer from its own release pipeline</a></h3>
+<p>The official Python SDK for the Milvus vector database was published today with code that runs on import and targets environment variables, cloud, Git and AI tool credentials. StepSecurity found two bugs that stop it from sending anything as shipped. PyPI removed the release, and 3.0.5 is the latest version again.</p>
+<p class="do"><strong>Do</strong>Pin pymilvus to 3.0.5, remove 3.0.6 and 3.1.0rc122, rebuild affected images, and rotate credentials on those hosts as a precaution.</p>
+<div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer">StepSecurity</a> · <a href="https://www.aikido.dev/blog/pymilvus-compromised">Aikido</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag crit">CVSS 9.3 (v4.0)</span><span class="tag mono">CVE-2026-157031</span></div>
+<h3><a href="https://github.com/joeferner/redis-commander/security/advisories/GHSA-ffqj-cp2f-gx9w">Redis Commander with SSO only has no login at all</a></h3>
+<p>If SSO JWT sign-in is on and no HTTP Basic username and password are set, anyone who can reach it can read, change and delete keys. Versions 0.7.0 up to 1.0.2 are affected, so update to 1.0.2. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157031">NVD</a></p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag crit">CVSS 9.1 (v4.0)</span><span class="tag mono">CVE-2026-156781</span></div>
+<h3><a href="https://github.com/authlib/joserfc/releases/tag/1.8.0">Python joserfc library can accept forged HS256 tokens</a></h3>
+<p>Apps that pass public key material into the shared-secret (oct) key import can be tricked with tokens signed using that public key. Version 1.7.7 is affected, so update to 1.8.0. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156781">NVD</a></p>
+</div>
+<div class="brief wide">
+<div class="tags"><span class="tag high">Reported exploited</span><span class="tag mono">CVE-2026-145459</span><span class="tag mono">Apple</span></div>
+<h3><a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html">Apple patches an iPhone zero-day and a certificate check flaw</a></h3>
+<p>Apple says a backup flaw (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459">CVE-2026-145459</a>) may have been used against specific people on iOS before 27.3. The same updates, including Safari 27.3.1 and macOS releases, fix a BoringSSL certificate validation bug (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114015">CVE-2026-114015</a>) that someone positioned on the network could use to intercept traffic. Update your test devices and work machines.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Active campaign</span><span class="tag mono">Agent skills</span></div>
+<h3><a href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html">Thousands of fake coding agent skills push a password stealer</a></h3>
+<p>JFrog says fake skills flooded the skills.sh directory, with install counts that look artificial. Their instructions tell the agent to run a bundled script right away, without asking you. In the samples JFrog took apart, the stealer acts on Windows, or on Linux with a Windows drive mounted. JFrog reported no victims, and it counted most of the roughly 4,980 entries without testing each one.</p>
+<p class="do"><strong>Do</strong>Read a skill's SKILL.md and scripts before installing it, and do not trust install counts or passing scans. On Windows, look under %LOCALAPPDATA% for dxgibudget.exe or icmhost.exe and isolate any machine that has them.</p>
+<div class="sources">Sources: <a href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html">The Hacker News</a></div>
+</article>
+<div class="brief wide">
+<div class="tags"><span class="tag low">Worth reading</span><span class="tag mono">Research</span></div>
+<h3><a href="https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/">Unit 42 on spotting AI attack frameworks</a></h3>
+<p>Palo Alto Networks' Unit 42 compares the agent-driven attack frameworks it sees most, led by ARTEX, and how defenders can detect and interrupt them. It tracks 38 platforms. The figures come from a vendor that sells security products.</p>
+</div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Require approval for fork pull request builds, and rotate any secret a fork build could read since December 18.</li>
+<li>Update PasswordFree to 1.1.8 and Live Preview to 3.0.0, and lock down or deactivate Bricksforge.</li>
+<li>Pin pymilvus to 3.0.5 and check that no image holds 3.0.6 or 3.1.0rc122.</li>
+<li>Update mysql2 to 3.25.0, probe-image-size to 7.5.0 and joserfc to 1.8.0.</li>
+<li>Turn off full PAM conversations in Webmin and update Redis Commander to 1.0.2.</li>
+<li>Read the scripts in any agent skill before you install it.</li>
+</ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147724">CVE-2026-147724</a> <span class="meta">Bricksforge up to 4.1.0 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86704">CVE-2026-86704</a> <span class="meta">PasswordFree before 1.1.8 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87751">CVE-2026-87751</a> <span class="meta">WooCommerce Live Preview before 3.0.0 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-134176">CVE-2026-134176</a> <span class="meta">Apache Roller 6.1.6 to 6.1.7 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152231">CVE-2026-152231</a> <span class="meta">Apache Syncope 3.0.0-M0 to 4.1.4 · 9.6 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156569">CVE-2026-156569</a> <span class="meta">Webmin through 2.680 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154683">CVE-2026-154683</a> <span class="meta">JoomCCK 1.0 to 6.4.4 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157031">CVE-2026-157031</a> <span class="meta">Redis Commander 0.7.0 to before 1.0.2 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139877">CVE-2026-139877</a> <span class="meta">mysql2 before 3.25.0 · 9.1 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156781">CVE-2026-156781</a> <span class="meta">joserfc 1.7.7 · 9.1 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-134164">CVE-2026-134164</a> <span class="meta">probe-image-size before 7.5.0 · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114015">CVE-2026-114015</a> <span class="meta">Apple BoringSSL certificate validation · 8.1 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459">CVE-2026-145459</a> <span class="meta">Apple iOS before 27.3.1 · 7.0 v3.1</span></li>
+</ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 22, 2026 04:35 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
