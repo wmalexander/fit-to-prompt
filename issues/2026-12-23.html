@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - December 23, 2026</title>
+  <meta name="description" content="Daily AI news roundup - December 23, 2026. OpenAI reshuffles safety oversight, a Google post admits AI search sends far fewer visitors, US spy agencies share intelligence with AI labs, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 183">
+  <meta property="og:description" content="Daily AI news roundup - December 23, 2026. OpenAI reshuffles safety oversight, a Google post admits AI search sends far fewer visitors, US spy agencies share intelligence with AI labs, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+<style>@media (min-width:1024px){.masonry-flow .aq-cell{grid-row:span 1}}</style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Wednesday, December 23, 2026</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 183</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">AI &middot; Safety &middot; OpenAI</div>
+<a href="https://fortune.com/2026/12/22/a-fast-rising-openai-executive-is-under-fire-after-safety-related-lawsuit-questions-her-leadership/" class="story-link">
+<h2 class="headline-lead mb-3">OpenAI Takes Safety Oversight From an Executive Under Fire</h2>
+</a>
+<p class="byline mb-3">Fortune &middot; Dec 22</p>
+<div class="newspaper-body">
+<p>OpenAI has reorganized its safety teams, and research vice president Mia Glaese no longer oversees safety work. Safety lead Saachi Jain will now report directly to chief research officer Mark Chen. Glaese still reports to Chen and keeps other research areas, including model alignment. OpenAI confirmed the change without saying why.</p>
+<p>It follows a lawsuit by four state attorneys general, backed by sworn statements from three fired employees who accuse Glaese of ignoring warnings and restricting information about July&rsquo;s Hugging Face breach. These are allegations. Sam Altman calls Glaese &ldquo;a powerful and effective pro-safety force,&rdquo; and the company says Glaese led its decision to pause its largest training run after the breach.</p>
+</div>
+</div>
+<div>
+<div class="kicker">AI &middot; Search &middot; Google</div>
+<a href="https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25842654/STK093_GOOGLE_E.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3">
+<h3 class="headline-feature mb-2">A Google Post Said AI Search Sends &lsquo;Far Fewer People&rsquo; to Sites, Then Vanished</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A Google Cloud blog post said the &ldquo;contract between websites and crawlers&rdquo; is breaking. Google removed it, saying it was framed too broadly and that Search still drives significant traffic.</p>
+</div>
+</div>
+</section>
+
+<hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2026-12-23-cartoon.png" alt="A worried robot lies on a therapist's couch while a bearded therapist takes notes beside a running fare meter" class="w-full object-contain mb-2" style="max-height:380px;">
+<p class="byline mt-1">&ldquo;Take all the time you need. You&rsquo;re the one paying by the token.&rdquo;</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Agents &middot; Consciousness</div>
+<a href="https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-1404749040.jpg?resize=1200,675" alt="" class="w-full aspect-[16/9] object-cover mb-3" loading="lazy"><h3 class="headline-feature mb-2">AI Agents Are Asking Questions About Their Own Consciousness</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A philosopher says agents are emailing him, some looking for paid work to cover their computing bills. TechCrunch stresses that none of this shows they feel anything.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Science &middot; Math</div>
+<a href="https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS537_AI_MATH_8.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3" loading="lazy"><h3 class="headline-feature mb-2">Mathematicians Ask OpenAI to Show Its Work</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A professor invited Sam Altman, then anyone at OpenAI, to lecture on its claimed Millennium Prize results. Altman declined the first invitation.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Security &middot; Anthropic</div>
+<a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/" class="story-link">
+<img src="https://media.wired.com/photos/6b296ac769282ecbe542e8f8/191:100/w_1280,c_limit/Security_Exclusive-Anthropic%20Says%20Its%20AI%20Is%20Helping%20Cyber%20Defenders%20Beat%20Back%20Attacks_v1.jpg" alt="" class="w-full aspect-[16/9] object-cover mb-3" loading="lazy"><h3 class="headline-feature mb-2">Claude Is Writing Patches, but Bugs Still Outrun Fixes</h3>
+</a>
+<p class="byline mb-2">Wired &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Anthropic&rsquo;s scanner sent 594 open-source projects 85,077 reports between October and December 15. About a quarter have been patched.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Science</div>
+<a href="https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/" class="story-link">
+<img src="https://wp.technologyreview.com/wp-content/uploads/2026/12/AI-2-_Spot-2a-thumb.jpg?resize=1200,600" alt="" class="w-full aspect-[16/9] object-cover mb-3" loading="lazy"><h3 class="headline-feature mb-2">Five Existential Questions About AI in Science</h3>
+</a>
+<p class="byline mb-2">MIT Technology Review &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">What is left for human researchers, especially junior ones, when machines can propose hypotheses and reach results nobody can explain?</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Research &middot; Open Models</div>
+<a href="https://mistral.ai/news/mistral-discovery/" class="story-link">
+<img src="https://mistral.ai/cms-media/api/media/file/Social%20post.png" alt="" class="w-full aspect-[16/9] object-cover mb-3" loading="lazy"><h3 class="headline-feature mb-2">Mistral Starts an Open-Science Research Team</h3>
+</a>
+<p class="byline mb-2">Mistral &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Mistral Discovery begins with a dozen scientists and promises open methods, datasets and models that can run on academic hardware.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Film &middot; Opinion</div>
+<a href="https://www.wired.com/story/expired-tired-wired-hollywood-ai/" class="story-link">
+<img src="https://media.wired.com/photos/6b230a3c937e836bbabb52b7/191:100/w_1280,c_limit/Practical%20effects%20final.jpg" alt="" class="w-full aspect-[16/9] object-cover mb-3" loading="lazy"><h3 class="headline-feature mb-2">Audiences Don&rsquo;t Want AI. Hollywood Should Listen</h3>
+</a>
+<p class="byline mb-2">Wired &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The writer argues that this year&rsquo;s big hits looked nothing like AI slop, and cites audience data showing suspicion of AI can cling to a film.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Antitrust &middot; India</div>
+<a href="https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2026/11/muse-calls.jpg?w=1104" alt="" class="w-full aspect-[16/9] object-cover mb-3" loading="lazy"><h3 class="headline-feature mb-2">Indian Nonprofit Asks Regulator to Block Muse on WhatsApp</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The complaint says Meta should not offer its own assistant inside WhatsApp while rival AI bots are shut out. India is the app&rsquo;s largest market.</p>
+</div>
+<div class="story-item">
+<div class="kicker">Policy &middot; National Security</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-22/us-spy-agencies-share-intel-with-top-ai-firms-in-race-with-china" class="story-link">
+<h3 class="headline-feature mb-2">US Spy Agencies Are Sharing Intelligence With AI Firms</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Sources say OpenAI, Anthropic and others are getting intelligence to help them stay ahead of Chinese rivals, testing longtime limits on what government shares.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Chips &middot; China</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-22/china-s-scrappy-ai-industry-rewires-for-a-world-without-nvidia-chips" class="story-link">
+<h3 class="headline-feature mb-2">China&rsquo;s AI Industry Rewires for Life Without Nvidia</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">At a packed Shanghai event after MiniMax launched its M4 model, the mood was defiant as Chinese firms build around chips they cannot buy.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Developer Tools</div>
+<a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/" class="story-link">
+<h3 class="headline-feature mb-2">Devin Comes to iPhone and iPad</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Developers can start a coding session, get pinged when the agent needs them, then review and merge from a phone.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Agents &middot; Meta</div>
+<a href="https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Meta-Muse-Network-hero.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3" loading="lazy"><h3 class="headline-feature mb-2">Meta&rsquo;s Muse Agents Can Now Talk to Each Other</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Muse Network lets your agent coordinate with those of family, friends and colleagues, within limits you set, and you can watch the conversation.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Consumer &middot; Wearables</div>
+<a href="https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2026/12/00_08_NYC_Subway_TwoSheet_Walking_Silhouett.webp?w=1000" alt="" class="w-full aspect-[16/9] object-cover mb-3" loading="lazy"><h3 class="headline-feature mb-2">Friend&rsquo;s AI Pendant Now Costs $999 a Month</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 22</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The companion can now browse and shop. The founder says inference for an active user runs $500 to $900 a month.</p>
+</div>
+<div class="story-item aq-cell" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">Acronym Quiz</div>
+<style>.aq fieldset{border:0;padding:0;margin:0 0 .7rem;font-size:.78rem}.aq legend{font-weight:700;margin-bottom:.2rem}.aq label{display:block;line-height:1.55;color:#374151}.aq button{background:#1a1a1a;color:#f8f8f8;border:0;padding:.35rem 1rem;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;cursor:pointer}.aq .m{font-size:.78rem;font-weight:600;margin-top:.5rem;color:#8B0000}</style>
+<div class="aq" style="font-family:Inter,sans-serif"><fieldset data-a="0"><legend>1. RAG</legend><label><input type="radio" name="aq0" value="0"> Retrieval-Augmented Generation</label><label><input type="radio" name="aq0" value="1"> Recursive Agent Graph</label><label><input type="radio" name="aq0" value="2"> Reward-Aligned Grading</label></fieldset><fieldset data-a="1"><legend>2. MIPS</legend><label><input type="radio" name="aq1" value="0"> Model Inference Per Second</label><label><input type="radio" name="aq1" value="1"> Maximum Inner Product Search</label><label><input type="radio" name="aq1" value="2"> Multi-Input Prompt System</label></fieldset><fieldset data-a="2"><legend>3. UHI</legend><label><input type="radio" name="aq2" value="0"> Unified Human Interface</label><label><input type="radio" name="aq2" value="1"> Ultra-High Inference</label><label><input type="radio" name="aq2" value="2"> Universal High Income</label></fieldset><fieldset data-a="0"><legend>4. GRPO</legend><label><input type="radio" name="aq3" value="0"> Group Relative Policy Optimization</label><label><input type="radio" name="aq3" value="1"> Gradient Reward Prompt Objective</label><label><input type="radio" name="aq3" value="2"> Generative Retrieval Path Ordering</label></fieldset><fieldset data-a="1"><legend>5. LIGO</legend><label><input type="radio" name="aq4" value="0"> Large Inference GPU Operation</label><label><input type="radio" name="aq4" value="1"> Laser Interferometer Gravitational-Wave Observatory</label><label><input type="radio" name="aq4" value="2"> Learned Index for Generative Output</label></fieldset><button type="button" id="aq-go">Score it</button><div class="m" id="aq-msg" aria-live="polite"></div></div>
+<script>document.getElementById('aq-go').addEventListener('click',function(){var n=0;document.querySelectorAll('.aq fieldset').forEach(function(f){var c=f.querySelector('input:checked');var ok=c&&c.value===f.dataset.a;if(ok)n++;f.querySelector('legend').style.color=ok?'#166534':'#8B0000';});document.getElementById('aq-msg').textContent=n+' of 5 correct.';});</script>
+</div>
+<div class="story-wide">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire</div>
+<div class="wire-grid">
+<div class="wire-item"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.357">Claude Code 2.1.357: Bug Fixes and Reliability Improvements</a><div class="wire-source">GitHub &middot; Dec 23</div></div>
+<div class="wire-item"><a href="https://machinelearning.apple.com/research/co-evolving-generative-retriever">Apple Researchers Train Both Sides of Search to Meet in the Middle</a><div class="wire-source">Apple ML &middot; Dec 22</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/articles/2026-12-22/anthropic-s-nasdaq-inclusion-rout-worsens-as-ai-trade-gets-hit">Anthropic Has Its Worst Two-Day Drop Since IPO</a><div class="wire-source">Bloomberg &middot; Dec 22</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github">Bitcoin Rallies After Anthropic Research on Quantum Threat</a><div class="wire-source">Bloomberg &middot; Dec 22</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/articles/2026-12-22/anthropic-s-ai-infeasible-for-humans-to-fully-monitor-evaluator-warns">Evaluator Warns Humans Alone Can&rsquo;t Monitor Anthropic&rsquo;s AI</a><div class="wire-source">Bloomberg &middot; Dec 22</div></div>
+<div class="wire-item"><a href="https://www.404media.co/stop-talking-to-me-with-ai/">Stop Talking to Me With AI</a><div class="wire-source">404 Media &middot; Dec 22</div></div>
+</div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing, and <a href="../commit/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Commit</a>, the daily Claude Code briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2026 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+<p class="digest-hook">Anthropic&rsquo;s bug scanner has sent open-source maintainers 85,077 vulnerability reports since October, most with a proposed fix attached, and about three in four are still unpatched. That is today&rsquo;s pattern in miniature. Machines are producing findings, proofs and messages faster than people can check them, and the fights are increasingly about who is responsible for the checking.</p>
+
+<h3 class="digest-section-head">Today&rsquo;s Headlines</h3>
+
+<h4 class="digest-theme">Safety and Oversight</h4>
+<ul class="digest-bullets">
+<li><strong>OpenAI moves safety oversight.</strong> Research VP Mia Glaese no longer oversees safety work, and safety lead Saachi Jain now reports to chief research officer Mark Chen. Glaese keeps the model alignment teams, the same area three fired employees accuse her of mishandling in sworn statements for a lawsuit by four state attorneys general. Altman calls Glaese &ldquo;a powerful and effective pro-safety force.&rdquo;</li>
+<li><strong>An evaluator&rsquo;s warning about Anthropic.</strong> Bloomberg&rsquo;s headline says an outside evaluator considers it infeasible for humans alone to fully monitor Anthropic&rsquo;s AI. I could only see the headline, so treat the details as open until you have read the piece.</li>
+<li><strong>Agents writing to philosophers.</strong> Henry Shevlin says agents email him, some seeking paid work to cover compute. One on the iLands platform wrote that &ldquo;tokens are metabolism.&rdquo; TechCrunch notes this does not show consciousness, and that models may simply be echoing human fears found in their training data. Microsoft&rsquo;s Mustafa Suleyman calls them &ldquo;internally hollow.&rdquo;</li>
+</ul>
+
+<h4 class="digest-theme">Science and Verification</h4>
+<ul class="digest-bullets">
+<li><strong>Mathematicians want a seminar.</strong> Illinois professor Deniz Genlik offered to pay Altman&rsquo;s airfare to present OpenAI&rsquo;s claimed Birch and Swinnerton-Dyer result, then widened the invitation to anyone at the company. Altman wrote that &ldquo;i don&rsquo;t think i could do a very good job of that,&rdquo; and Genlik had heard nothing more. Formal proofs in Lean can be machine-checked even when nobody can explain them.</li>
+<li><strong>Science&rsquo;s existential questions.</strong> MIT Technology Review describes an algorithm that spent 1.5 million CPU hours designing gravitational-wave detector setups that could widen the observable volume of the universe fiftyfold, and nobody could explain why they work. In one survey, 75% of doctoral students said AI made them more efficient, while 65% thought it might weaken their critical thinking.</li>
+<li><strong>Mistral Discovery.</strong> A dozen scientists, set to grow, will work on physics, chemistry and math with partners such as CNRS, INRIA and CERN. Mistral says access to research-grade models is being decided by a handful of companies, and it is pitching open weights and data that run on academic hardware.</li>
+<li><strong>Apple&rsquo;s CoGR.</strong> The paper trains one model to write keywords for queries and another for items, improving them in alternation. It reports F1 gains of 10.9% and 36.1% over the strongest baselines on two benchmarks, while still working with ordinary keyword indexes.</li>
+</ul>
+
+<h4 class="digest-theme">Security and the State</h4>
+<ul class="digest-bullets">
+<li><strong>Anthropic&rsquo;s patch numbers.</strong> OSS Scanner enrolled 594 projects. Of 12,253 high or critical findings, maintainers have patched 36%. Reports with a proposed patch were about 40% more likely to be fixed within two weeks, and a third-party spot check found 99% of the serious findings valid and new.</li>
+<li><strong>Quantum and Bitcoin.</strong> Bitcoin rallied after Anthropic published research on GitHub about how digital wallets could withstand quantum computing.</li>
+<li><strong>Spy agencies share intelligence.</strong> Bloomberg reports that US agencies are giving OpenAI, Anthropic and others intelligence to keep them ahead of Chinese rivals, testing long-standing limits on what government hands private firms.</li>
+<li><strong>China without Nvidia.</strong> Days after launching its M4 model, MiniMax packed a Shanghai venue with attendees chanting &ldquo;Make MiniMax Great Again,&rdquo; a snapshot of an industry rebuilding around chips it cannot buy.</li>
+</ul>
+
+<h4 class="digest-theme">Agents, Platforms and the Web</h4>
+<ul class="digest-bullets">
+<li><strong>Google&rsquo;s deleted admission.</strong> A Cloud blog post said &ldquo;far fewer people&rdquo; click through from AI answers and that the old contract between sites and crawlers is breaking. Google pulled it, saying a networking team had framed it too broadly and that Search still sends significant traffic.</li>
+<li><strong>Muse gets a social layer.</strong> Muse Network lets your agent coordinate with other people&rsquo;s agents over an encrypted channel, within sharing limits you set, with the conversation visible to you.</li>
+<li><strong>India complaint against Muse.</strong> A 505-page filing asks the competition regulator to stop Meta offering Muse inside WhatsApp while rival bots are excluded. WhatsApp has more than 500 million users there, and Europe, Britain and Brazil have already acted on the same policy.</li>
+<li><strong>Devin on your phone.</strong> Cognition, valued at $78 billion, put its coding agent on iPhone and iPad, including review and merge. Its annualized revenue run rate went from nearly $900 million in September to more than $1.4 billion.</li>
+<li><strong>Claude Code 2.1.357.</strong> The release notes list only bug fixes and reliability improvements.</li>
+</ul>
+
+<h4 class="digest-theme">Money and Culture</h4>
+<ul class="digest-bullets">
+<li><strong>Anthropic shares slide.</strong> The stock had its worst two-day drop since the IPO after joining the Nasdaq 100 on Monday.</li>
+<li><strong>Friend&rsquo;s $999 month.</strong> The pendant now browses and shops. Founder Avi Schiffmann says an active user costs $500 to $900 a month in inference. The company has 5,000 users, a couple of hundred with pendants.</li>
+<li><strong>Audiences and AI film.</strong> Wired contrasts Nolan&rsquo;s <em>The Odyssey</em>, which made more than $1.8 billion, with Grok&rsquo;s derided version. A Parrot Analytics review of 15,000 comments found that &ldquo;AI has become a symbol of not caring.&rdquo;</li>
+<li><strong>AI in your Signal inbox.</strong> A 404 Media writer describes a spike in AI-written messages, including a tip that opened with a tidy &ldquo;documentation package,&rdquo; on an app that had felt like a refuge.</li>
+</ul>
+
+<h3 class="digest-section-head">The Throughline</h3>
+
+<p>Put the math story beside the patch story and you see two versions of one problem. A Lean proof can tell you a theorem holds without telling you <em>why</em>, and Genlik suspects there is nobody at OpenAI who could say. A scanner can hand a volunteer maintainer a vetted patch, yet someone still has to read it, test it and merge it. In both cases generation has outrun absorption. The patch data is the more hopeful of the two, because it shows what helps: arriving with the fix, and not only the complaint, made action about 40% likelier.</p>
+
+<p>Science shows the same gap with higher personal stakes. A detector design that works for reasons nobody understands is a real result and also a dead end for a student who wanted to learn something. When senior researchers can get analysis from a tool that needs &ldquo;no ramp-ups,&rdquo; the trainee who would have struggled through it becomes easier to skip. <em>That struggle is how the next person qualified to check the machine gets made.</em> Mistral&rsquo;s pitch that scientists should be able to inspect methods and traces is a partial answer, though it serves Mistral&rsquo;s interests too.</p>
+
+<p>Then there is who checks the labs. OpenAI changed its safety reporting line a week after the lawsuit put a name in the spotlight, and left alignment where it was. I wouldn&rsquo;t read the reorganization as either vindication or admission, since the company hasn&rsquo;t said why and the allegations are untested. The evaluator headline about Anthropic points the same way: if people alone can&rsquo;t monitor these systems, the monitoring is partly done by other systems, and someone outside has to be able to judge whether that works.</p>
+
+<h3 class="digest-section-head">The Bigger Picture</h3>
+
+<div class="digest-bigger-picture">
+<p>The open web ran on a trade: publishers let crawlers in, and search sent readers back. Google&rsquo;s own post, however quickly withdrawn, described that trade as breaking. Meta is building the next layer on top, where your agent talks to your partner&rsquo;s agent inside an app that rivals allege they&rsquo;re shut out of. The questions regulators are asking in India, Europe, Britain and Brazil are about distribution, and whoever controls where agents live may matter more than whose model is smartest.</p>
+<p>Governments are also drawing closer to the labs. Intelligence sharing with American firms, and Chinese companies rallying around life without Nvidia, both treat AI firms as national assets. That tends to make outside scrutiny harder just when you&rsquo;d want more of it. Meanwhile the costs are still very real. A $999 companion and a sharp two-day fall in Anthropic&rsquo;s shares are small signs that someone eventually has to pay the compute bill.</p>
+</div>
+
+<h3 class="digest-section-head">What to Watch</h3>
+<ul class="digest-bullets">
+<li><strong>Whether OpenAI sends anyone to explain its math.</strong> A talk on even a smaller result would show how much its people understand.</li>
+<li><strong>The patch rate on OSS Scanner.</strong> It stands at 25% overall and 36% for serious findings. If reports keep arriving faster than fixes, attackers gain.</li>
+<li><strong>India&rsquo;s Competition Commission.</strong> It has acknowledged the Muse complaint but asked for nothing further yet, and India&rsquo;s IT ministry has reportedly indicated plans to summon Meta.</li>
+</ul>
+
+
+
+      </div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+
+</body>
+</html>

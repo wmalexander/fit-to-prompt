@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-22",
-        lastPuzzleType: "crossword",
-        puzzleHistory: ["acronym", "scramble", "wordsearch", "cryptogram", "crossword"]
+        lastUpdated: "2026-12-23",
+        lastPuzzleType: "acronym",
+        puzzleHistory: ["acronym"]
     },
     issues: [
+        {
+            date: "2026-12-23",
+            volume: 1,
+            issueNumber: 183,
+            title: "OpenAI Takes Safety Oversight From an Executive Under Fire",
+            description: "Daily AI news roundup - December 23, 2026. OpenAI reshuffles safety oversight, a Google post admits AI search sends far fewer visitors, US spy agencies share intelligence with AI labs, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-23.html",
+            storyCount: 20,
+            puzzleType: "acronym"
+        },
         {
             date: "2026-12-22",
             volume: 1,
