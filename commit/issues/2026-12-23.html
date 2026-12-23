@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safeguards are blocking some security work. Here is what to do | Fit to Commit No. 2, December 23, 2026</title>
+  <meta name="description" content="Defense Access for blocked security work, how to see what triggered a model fallback, a structured output change for API users, and fixes you may have missed in 2.1.354.">
+  <meta property="og:title" content="Fit to Commit No. 2: Safeguards are blocking some security work. Here is what to do">
+  <meta property="og:description" content="Defense Access for blocked security work, how to see what triggered a model fallback, a structured output change for API users, and fixes you may have missed in 2.1.354.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/commit/issues/2026-12-23.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/commit.css">
+  <script src="../assets/commit.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/commit</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">$_</div>
+        <h1>Fit to <span>Commit</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Wednesday, December 23, 2026</span>
+        <span>No. 2</span>
+        <span class="pressure normal">Claude Code 2.1.357</span>
+      </div>
+    </header>
+
+    <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>If safeguards block your defensive security work, individuals can now apply for Defense Access, with a photo ID and required data retention.</li>
+<li>A flag can come from your CLAUDE.md or git status alone, and <code>claude --safe-mode</code> helps you find out.</li>
+<li>On models newer than 5.5, API structured outputs can end without matching your schema, so check the stop reason.</li>
+<li>Rerun any important <code>/code-review --base &lt;branch&gt;</code> review from before 2.1.354.</li>
+
+          </ul>
+        </aside>
+
+        <section class="block" id="shipped">
+          <div class="block-head"><span class="num">01</span><h2>What shipped</h2><p>Claude Code, the Agent SDK and the models underneath</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Security work</span><span class="tag mono">Defense Access</span></div>
+<h3><a href="https://support.claude.com/en/articles/14604842-cyber-verification-program">Blocked on your own security work? Individuals can apply for Defense Access</a></h3>
+<p>One of the loudest developer complaints this week is Claude refusing security work, including an XSS audit of the poster's own website. Anthropic's Cyber Verification Program is the official route. It has three tiers, and the first, Defense Access, is open to individuals on Pro, Max and Ultra plans as well as to organizations. It covers vulnerability triage and validation, incident response, malware analysis and detection engineering. Exploit development and authorized penetration testing sit in a higher tier that only organizations can apply for.</p>
+<p>There are costs to weigh. Individuals verify with a government photo ID, data retention is required for everyone enrolled, and approval by default covers your own code and independent bug bounty work, not client work. Anthropic also says some allowed requests may still be blocked. You do not need the program for everyday code review or patching known issues.</p>
+<p class="do"><strong>Do</strong>If safeguards keep stopping defensive work, read the tiers and apply. Run <code>/access</code> to see which programs your account is already in.</p>
+<div class="sources">Sources: <a href="https://support.claude.com/en/articles/14604842-cyber-verification-program">Anthropic help center: Cyber Verification Program</a> · <a href="https://news.ycombinator.com/item?id=51002442">Hacker News thread</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag low">Maintenance</span><span class="tag mono">v2.1.357</span></div>
+<h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.357">2.1.355 to 2.1.357 are bug fix releases</a></h3>
+<p>The release notes for all three say only "Bug fixes and reliability improvements". The Agent SDKs moved with them: TypeScript <a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.357">0.3.357</a> matches Claude Code 2.1.357, and Python is at <a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.204">0.2.204</a>. Run <code>claude update</code> to get current.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag med">Worth knowing</span></div>
+<h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Fixes from 2.1.354 that change what you should trust</a></h3>
+<p><code>/code-review --base &lt;branch&gt;</code> often reviewed that branch instead of your changes, so rerun any review that mattered. <code>/usage</code> Stats showed token totals two to three times too high. A resumed background subagent with its own worktree could edit your main checkout. All three are fixed.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag high">Breaking</span><span class="tag mono">API</span></div>
+<h3><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting">Structured outputs can now end without matching your schema</a></h3>
+<p>If you call the API directly, models later than Claude 5.5 can return <code>stop_reason: "schema_enforcement_failed"</code> with a 200 status. The JSON may be cut short or missing, and you are billed. Parse only when the stop reason is <code>end_turn</code>. Amazon Bedrock returns an error instead.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag low">Privacy</span></div>
+<h3><a href="https://claude.com/changelog/claude-opus-5-6-data-retention">Data retention on Opus 5.6: consumer plans are unchanged</a></h3>
+<p>Anthropic clarified on December 22 that nothing changes for Free, Pro, Max or Ultra, including in Claude Code. Self-serve API customers get Opus 5.6 with 30-day retention. Enterprise customers can still have zero data retention.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="try-this">
+          <div class="block-head"><span class="num">02</span><h2>Try this today</h2><p>One technique you can use in the next ten minutes</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Debugging</span><span class="tag mono">--safe-mode</span></div>
+<h3><a href="https://code.claude.com/docs/en/model-config#automatic-model-fallback">Find out why you were switched to another model, and choose what happens next</a></h3>
+<p>A flag can fire on your very first message, because that request carries your CLAUDE.md and git status. A repository with security material in it can trip the classifier before you ask for anything unusual. Start once with customizations off to see whether your own setup is the trigger, and turn on asking so a switch never passes unnoticed.</p>
+<pre class="snippet"><code>claude --safe-mode    start without CLAUDE.md, skills, MCP servers and hooks
+
+# ~/.claude/settings.json: ask before switching models
+{
+  "switchModelsOnFlag": false
+}
+
+/effort status        check the level after a fallback
+/model                go back to your original model</code></pre>
+<p>With <code>switchModelsOnFlag</code> set to <code>false</code>, you can switch or edit the prompt and retry. The catch: in <code>claude -p</code> runs, where no prompt can show, a flagged request ends as an error. Subagents also fail instead of switching. Leave the default for unattended jobs that must finish.</p>
+<p class="do"><strong>Do</strong>Run <code>claude --safe-mode</code> in the repository that gets flagged and repeat the request.</p>
+<div class="sources">Sources: <a href="https://code.claude.com/docs/en/model-config#automatic-model-fallback">Claude Code docs: automatic model fallback</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="in-the-wild">
+          <div class="block-head"><span class="num">03</span><h2>In the wild</h2><p>How developers are actually working, and what they are arguing about</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag med">Discussion</span><span class="tag mono">HN 1700+</span></div>
+<h3><a href="https://news.ycombinator.com/item?id=51002442">"Claude won't finish an XSS audit on my own website"</a></h3>
+<p>The original poster says they work test-first, asking the model to prove each bug with code before fixing it, and wondered whether that looks adversarial. One reply suggests it will point to vulnerable code as long as you don't ask for exploit scripts, which we have not tested. The poster later said they applied for access, showed ID, did a face scan and were accepted. Another commenter reports approval for personal Defense Access in under an hour.</p>
+<p>The thread splits on the principle. Some argue defense and offense can't be told apart, so verification is the only workable line, and that a claim of owning a site proves nothing. Others say default blocking leaves small site owners slower than attackers and will push them to other or local models.</p>
+<div class="sources">Sources: <a href="https://news.ycombinator.com/item?id=51002442">Hacker News discussion</a> · <a href="https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27">Original post</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag med">Discussion</span><span class="tag mono">HN 325</span></div>
+<h3><a href="https://news.ycombinator.com/item?id=51010557">Is Anthropic losing developers' trust?</a></h3>
+<p>The poster argues the wider guardrails look like protecting the business. Replies range from moving to another provider to defending the caution as consistent with what Anthropic has always said. Several expect other vendors to add similar limits.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag low">Analysis</span></div>
+<h3><a href="https://simonwillison.net/2026/Dec/21/claude-5-6/">Simon Willison on the 5.6 release and the new restrictions</a></h3>
+<p>Willison calls the models apparent major upgrades at the same price, and says the release is overshadowed by the plan to block research on LLM pretraining, which he finds hard not to read as pulling up the ladder. He also notes the doubled usage limits and a free reset over the holidays.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="tools">
+          <div class="block-head"><span class="num">04</span><h2>Tools, talks &amp; plugins</h2><p>New things to install or watch, with a skeptical eye</p></div>
+          <div class="items">
+<div class="brief">
+<div class="tags"><span class="tag low">Skill</span></div>
+<h3><a href="https://github.com/anthropics/skills/commit/719bc4d770751e89b8937629f83a2f87bcdef070">The <code>/claude-api</code> skill now knows the 5.6 models</a></h3>
+<p>Claude Code 2.1.354 updated it with migration and prompting guidance for Opus 5.6 and Sonnet 5.6, and the same update in Anthropic's skills repository adds Rust SDK guides. Run it before you change model IDs in an app.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag low">Open source</span></div>
+<h3><a href="https://www.anthropic.com/research/oss-scanner-dec-2026">Maintainers: OSS Scanner is free and opt-in</a></h3>
+<p>It scans open source projects and suggests patches. Anthropic, measuring its own tool, says 594 projects have enrolled and patched 21,337 reported issues, and that outside experts judged 99 of 100 sampled critical and high findings valid enough to disclose.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="elsewhere">
+          <div class="block-head"><span class="num">05</span><h2>Elsewhere</h2><p>What the other coding agents shipped</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag low">Codex CLI</span><span class="tag mono">0.180.0</span></div>
+<h3><a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0">Codex CLI 0.180.0 adds effort control for scripted runs</a></h3>
+<p><code>codex exec</code> and <code>codex review</code> now accept <code>--effort</code>. Eligible sessions that can write to the workspace now default to automatic approval review, so check your settings if you expect to approve actions yourself. Cursor and Gemini CLI had nothing new in this window.</p>
+<div class="sources">Sources: <a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0">Codex 0.180.0 release notes</a></div>
+</article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="col-side">
+        <section class="subscribe" id="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with what shipped and one thing to try.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittocommit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittocommit', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Run <code>claude update</code> and confirm 2.1.357.</li>
+<li>Run <code>/access</code> to see your verification programs.</li>
+<li>Decide whether you want <code>switchModelsOnFlag</code> set to <code>false</code>.</li>
+<li>Check that your API code handles a stop reason other than <code>end_turn</code>.</li>
+<li>Redo any <code>--base</code> code review you relied on.</li>
+
+          </ul>
+        </section>
+
+        <section class="side-box" id="versions">
+          <h2>Current versions</h2>
+          <ul class="ledger">
+            <li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.357">Claude Code 2.1.357</a><span class="meta">Dec 22 · bug fixes and reliability</span></li>
+<li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.356">Claude Code 2.1.356</a><span class="meta">Dec 22 · bug fixes and reliability</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.357">Agent SDK (TypeScript) 0.3.357</a><span class="meta">Dec 22 · matches Claude Code 2.1.357</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.204">Agent SDK (Python) 0.2.204</a><span class="meta">Dec 22</span></li>
+
+          </ul>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/security/"><small>Also from Fit to Prompt</small><strong>Fit to Patch</strong><span>The daily web security briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this issue is made: candidates come from the Claude Code changelog and docs, Anthropic, the Agent SDK repos, practitioner blogs, Hacker News, YouTube and the release feeds of other coding agents. Every command, flag, setting and version named here was checked against the release notes, the Claude Code docs or the installed CLI on Dec 23, 2026 05:18 ET. Benchmark figures are the vendor's own.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All issues</a> · Fit to Commit is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

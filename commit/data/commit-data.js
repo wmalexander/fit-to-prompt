@@ -6,9 +6,18 @@ const COMMIT_DATA = {
     meta: {
         title: "Fit to Commit",
         subtitle: "How developers are working with Claude Code right now",
-        lastUpdated: "2026-12-22"
+        lastUpdated: "2026-12-23"
     },
     issues: [
+        {
+            date: "2026-12-23",
+            issueNumber: 2,
+            title: "Safeguards are blocking some security work. Here is what to do",
+            summary: "Defense Access for blocked security work, how to see what triggered a model fallback, a structured output change for API users, and fixes you may have missed in 2.1.354.",
+            url: "https://fittoprompt.com/commit/issues/2026-12-23.html",
+            version: "2.1.357",
+            itemCount: 12
+        },
         {
             date: "2026-12-22",
             issueNumber: 1,
