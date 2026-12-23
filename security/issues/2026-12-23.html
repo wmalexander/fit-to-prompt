@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The W3C was breached through its HTML validator, so patch yours | Fit to Patch No. 50, December 23, 2026</title>
+  <meta name="description" content="The Nu HTML Checker flaw used against the W3C, unauthenticated code execution in self-hosted eve and vm2, and an unfixed Yii 2 grid add-on lead today.">
+  <meta property="og:title" content="Fit to Patch No. 50: The W3C was breached through its HTML validator, so patch yours">
+  <meta property="og:description" content="The Nu HTML Checker flaw used against the W3C, unauthenticated code execution in self-hosted eve and vm2, and an unfixed Yii 2 grid add-on lead today.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-23.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Wednesday, December 23, 2026</span>
+        <span>No. 50</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Upgrade any self-hosted Nu HTML Checker to 26.12.22; the W3C was broken into through its validator.</li>
+<li>Self-hosted eve agent servers need 0.83.0 or later, and vm2 users need 3.12.1 or later.</li>
+<li>The Yii 2 add-on kartik-v/yii2-grid lets visitors write PHP files and has no fix, so block its export address.</li>
+<li>AI attack tools are probing staging sites and preview URLs, so put them behind a login.</li>
+
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8 (maintainers)</span><span class="tag mono">GHSA-h42g-x9f9-rgvr</span></div>
+<h3><a href="https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr">The W3C was broken into through its own HTML validator</a></h3>
+<p>The Nu HTML Checker, run as a web service or from its Docker image, lets a visitor with no login run commands on the server. An attacker used it to get into the W3C, moved through internal systems for 32 hours and copied stored password hashes. Versions before 26.12.22 are affected, including the <code>vnu-jar</code> npm package when it runs as a service. The command-line checker is not affected when you choose the schemas yourself. There is no CVE number yet.</p>
+<p class="do"><strong>Do</strong>Upgrade to 26.12.22 or take the service off the public network, then check that server for signs of compromise. If you have a W3C account, set a new password and change it anywhere you reused it.</p>
+<div class="sources">Sources: <a href="https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr">Project advisory</a> · <a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html">The Hacker News</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag crit">Unauthenticated RCE</span><span class="tag mono">npm</span></div>
+<h3><a href="https://www.aikido.dev/blog/vercel-eve-rce-vulnerability">Self-hosted eve agent servers accept forged workflow messages</a></h3>
+<p>Versions 0.7.0 through 0.82.0 of Vercel's eve framework accept internal workflow messages from anyone who can reach them, so a visitor can start workflows with their own input. In the code execution attack Aikido confirmed, an attacker-controlled file also had to be on the server already. Deployments on Vercel are not affected.</p>
+<p class="do"><strong>Do</strong>Upgrade to eve 0.83.0 or later. Until then, block <code>/.well-known/workflow/</code> at your proxy and keep the app port off untrusted networks.</p>
+<div class="sources">Sources: <a href="https://www.aikido.dev/blog/vercel-eve-rce-vulnerability">Aikido</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 10.0 (v4.0)</span><span class="tag mono">CVE-2026-93606</span><span class="tag mono">CVE-2026-93603</span></div>
+<h3><a href="https://github.com/advisories/GHSA-6454-5x88-m6jw">Two vm2 sandbox escapes reach the host server</a></h3>
+<p>If your app runs untrusted JavaScript in vm2 and hands it host functions or async APIs, that code may be able to break out and run commands on the server. Versions up to and including 3.12.0 are affected.</p>
+<p class="do"><strong>Do</strong>Upgrade vm2 to 3.12.1 or later. For code you do not trust, add process or container isolation around it.</p>
+<div class="sources">Sources: <a href="https://github.com/advisories/GHSA-6454-5x88-m6jw">Promise advisory</a> · <a href="https://github.com/advisories/GHSA-j89j-5m6r-cr2q">Host function advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93606">NVD 93606</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93603">NVD 93603</a></div>
+</article>
+
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag crit">CVSS 9.3 (v4.0)</span><span class="tag mono">CVE-2026-151466</span><span class="tag mono">PHP / Yii 2</span></div>
+<h3><a href="https://www.bubbleup.net/security/yii2-grid-export-guide">A popular Yii 2 grid add-on lets visitors write PHP files, with no fix released</a></h3>
+<p>The export download address in <code>kartik-v/yii2-grid</code> has no access check, and its signature check can be beaten. A visitor can make the PDF export write a file into the web root and run it. BubbleUp, whose researchers reported the flaw, says releases 2.2.0 through 3.5.3 (the latest) are affected and there has been no release since 2023.</p>
+<p class="do"><strong>Do</strong>Block requests containing <code>export/download</code> (BubbleUp gives nginx and Apache rules), then secure the export action in your application.</p>
+<div class="sources">Sources: <a href="https://www.bubbleup.net/security/yii2-grid-export-guide">BubbleUp guide</a> · <a href="https://cert.pl/posts/2026/12/CVE-2026-150101">CERT Polska</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151466">NVD</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 10.0</span><span class="tag mono">CVE-2026-102659</span><span class="tag mono">PHP</span></div>
+<h3><a href="https://github.com/pheditor/pheditor/security/advisories/GHSA-f25v-x6vr-962g">Pheditor with the default password can be taken over</a></h3>
+<p>On installs that still use the default password, the forced password-change screen never checks the current one, so anyone can set a new password and log in. Versions 2.0.1 and earlier are affected.</p>
+<p class="do"><strong>Do</strong>Update to 2.0.8, and remove any copy of this file editor you are not using.</p>
+<div class="sources">Sources: <a href="https://github.com/pheditor/pheditor/security/advisories/GHSA-f25v-x6vr-962g">Project advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102659">NVD</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag wp">WordPress</span></div>
+<h3><a href="https://www.wordfence.com/blog/2026/12/quarterly-wordpress-threat-intelligence-report-q3-2026/">Wordfence counted 80% more WordPress vulnerabilities last quarter</a></h3>
+<p>Its Q3 2026 report lists 3,739 newly published vulnerabilities, 401 of them high threat, and 606,000 infected sites. These are the vendor's own figures from its own database and network.</p>
+</div>
+
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+<div class="brief wide">
+<div class="tags"><span class="tag mono">Node.js / React</span></div>
+<h3><a href="https://nodejs.org/en/blog/vulnerability">No new Node.js, React or Next.js project advisories today</a></h3>
+<p>The Node.js security, React blog and Next.js blog feeds we check had nothing new in this window. The items below are package and Apache advisories.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag high">CVSS 8.2 (v4.0)</span><span class="tag mono">CVE-2026-139876</span></div>
+<h3><a href="https://github.com/advisories/GHSA-6746-99mh-37fc">axios can crash a Node.js process if something else has polluted objects</a></h3>
+<p>It needs a separate prototype pollution bug, plus the fetch adapter and an AbortSignal. Versions 1.7.6 through 1.20.0 are affected. Update to 1.21.0.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag mono">CVE-2026-144776</span><span class="tag mono">npm</span></div>
+<h3><a href="https://github.com/advisories/GHSA-mc5p-3gj7-h877">es-toolkit templates can run code from their options</a></h3>
+<p>This affects apps that let untrusted input reach the options of <code>template</code> in <code>es-toolkit/compat</code>. Update to 1.53.1. GitHub rates it high; NVD scores it 5.5.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag mono">CVE-2026-141323</span><span class="tag mono">npm</span></div>
+<h3><a href="https://github.com/advisories/GHSA-q747-mqgr-4gh7">better-auth phone sign-in can be abused</a></h3>
+<p>Unverified phone numbers could be saved on accounts, and verification codes shared storage with other flows. If you use the phone number plugin, update to 1.7.16 (or 1.8.0-beta.5).</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-135104</span><span class="tag mono">Apache</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135104">Apache Syncope with Neo4j can be open to query injection</a></h3>
+<p>A search value ending in a backslash can break the Cypher query. It affects 4.0.8 to 4.0.9 and 4.1.3 to 4.1.4 with Neo4j storage. Upgrade to 4.1.5.</p>
+</div>
+
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 10.0</span><span class="tag mono">CVE-2026-102738</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102738">NPMplus could hand its secrets to anyone</a></h3>
+<p>A path mistake in the nginx settings of this Nginx Proxy Manager fork let a visitor read its signing key, user database and DNS provider credentials. The fix shipped in July; the CVE is new.</p>
+<p class="do"><strong>Do</strong>Run 2026-07-23-r1 or later (check the project's newer advisories too). If you ran an affected build on an exposed host, rotate the signing key and DNS credentials.</p>
+<div class="sources">Sources: <a href="https://github.com/ZoeyVid/NPMplus/security/advisories">Project advisories</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102738">NVD</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag high">Active attack</span><span class="tag mono">Microsoft Entra</span></div>
+<h3><a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html">Ivanti attackers left their own keys inside customer tenants</a></h3>
+<p>Using credentials stolen from Ivanti's cloud service desk, attackers added new client secrets and certificates to other apps in customers' Microsoft tenants. Replacing only the stolen credentials can leave that access in place.</p>
+<p class="do"><strong>Do</strong>If you connected Ivanti to your tenant, review every app registration for secrets or certificates added since December 18 and remove the ones you did not create.</p>
+<div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html">The Hacker News</a></div>
+</article>
+
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Active attack</span><span class="tag mono">Agent frameworks</span></div>
+<h3><a href="https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/">AI attack tools are going after staging sites and preview URLs</a></h3>
+<p>Cloudflare says it has seen attackers use agent frameworks against test sites, pull-request previews and default platform addresses that skip the protection on the main domain. The agents read error messages to fix their own requests. Cloudflare also reports a 3,000% rise in its incident response calls since December 1; that is its own figure.</p>
+<p class="do"><strong>Do</strong>Put a login in front of staging and preview sites, turn off default addresses that bypass your proxy, and return plain error messages with no internal detail.</p>
+<div class="sources">Sources: <a href="https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/">Cloudflare</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag crit">CVSS 9.3 (v4.0)</span><span class="tag mono">CVE-2026-157276</span><span class="tag mono">CVE-2026-157278</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157276">mcp-memory-service has several ways in without a password</a></h3>
+<p>New entries cover missing login checks, a default API key in a Docker file and stored scripting in the dashboard. Upgrade to 13.6.0 or later and replace any placeholder key. See also <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157278">the default key entry</a>.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag mono">Worth reading</span></div>
+<h3><a href="https://portswigger.net/research/xss-golfing-with-ai">PortSwigger: AI helped find new ways to run script without parentheses</a></h3>
+<p>Gareth Heyes shows short cross-site scripting payloads that avoid parentheses, quotes and spaces. It is a good reason not to rely on character blocklists to stop XSS.</p>
+</div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Upgrade or unpublish any Nu HTML Checker service and check the server.</li>
+<li>Upgrade eve to 0.83.0 and vm2 to 3.12.1.</li>
+<li>Block <code>export/download</code> on Yii 2 apps that use yii2-grid.</li>
+<li>Require a login on staging and preview sites.</li>
+<li>Review Microsoft app secrets if you used Ivanti integrations.</li>
+<li>Update axios, es-toolkit and better-auth.</li>
+
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93606">CVE-2026-93606</a><span class="meta">vm2 3.12.0 and earlier · 10.0 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93603">CVE-2026-93603</a><span class="meta">vm2 3.12.0 and earlier · 10.0 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102659">CVE-2026-102659</a><span class="meta">Pheditor 2.0.1 and earlier · 10.0 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102738">CVE-2026-102738</a><span class="meta">NPMplus before 2026-07-23-r1 · 10.0 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135104">CVE-2026-135104</a><span class="meta">Apache Syncope 4.0.8-4.0.9, 4.1.3-4.1.4 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151466">CVE-2026-151466</a><span class="meta">kartik-v/yii2-grid, no fix · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157276">CVE-2026-157276</a><span class="meta">mcp-memory-service before 11.11.0 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157278">CVE-2026-157278</a><span class="meta">mcp-memory-service 5.0.4 to before 13.0.0 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139876">CVE-2026-139876</a><span class="meta">axios 1.7.6 to before 1.21.0 · 8.2 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141323">CVE-2026-141323</a><span class="meta">better-auth phone plugin before 1.7.16 · 6.9 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144776">CVE-2026-144776</a><span class="meta">es-toolkit up to 1.53.0 · 5.5 v4.0</span></li>
+
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 23, 2026 04:38 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/commit/"><small>Also from Fit to Prompt</small><strong>Fit to Commit</strong><span>The daily Claude Code briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 29 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

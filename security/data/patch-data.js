@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-22"
+        lastUpdated: "2026-12-23"
     },
     issues: [
+        {
+            date: "2026-12-23",
+            issueNumber: 50,
+            title: "The W3C was breached through its HTML validator, so patch yours",
+            summary: "The Nu HTML Checker flaw used against the W3C, unauthenticated code execution in self-hosted eve and vm2, and an unfixed Yii 2 grid add-on lead today.",
+            url: "https://fittoprompt.com/security/issues/2026-12-23.html",
+            pressure: "high",
+            itemCount: 16
+        },
         {
             date: "2026-12-22",
             issueNumber: 49,
