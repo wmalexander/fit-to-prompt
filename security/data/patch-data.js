@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-23"
+        lastUpdated: "2026-12-24"
     },
     issues: [
+        {
+            date: "2026-12-24",
+            issueNumber: 51,
+            title: "Movable Type and Forgejo are under attack, so patch both today",
+            summary: "Exploited flaws in Movable Type and Forgejo, about 1,000 WordPress sites with hidden SyncPress plugins, and a GiveWP administrator takeover lead today.",
+            url: "https://fittoprompt.com/security/issues/2026-12-24.html",
+            pressure: "high",
+            itemCount: 15
+        },
         {
             date: "2026-12-23",
             issueNumber: 50,

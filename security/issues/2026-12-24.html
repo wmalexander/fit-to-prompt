@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movable Type and Forgejo are under attack, so patch both today | Fit to Patch No. 51, December 24, 2026</title>
+  <meta name="description" content="Exploited flaws in Movable Type and Forgejo, about 1,000 WordPress sites with hidden SyncPress plugins, and a GiveWP administrator takeover lead today.">
+  <meta property="og:title" content="Fit to Patch No. 51: Movable Type and Forgejo are under attack, so patch both today">
+  <meta property="og:description" content="Exploited flaws in Movable Type and Forgejo, about 1,000 WordPress sites with hidden SyncPress plugins, and a GiveWP administrator takeover lead today.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-24.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Thursday, December 24, 2026</span>
+        <span>No. 51</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>Movable Type is under active attack, so upgrade to 9.3.3, 9.0.13 or 8.8.9 and delete <code>mt-wizard.cgi</code>.</li>
+<li>Forgejo servers need 15.0.15 or 17.0.5, because pull requests have been used to reach repository secrets.</li>
+<li>About 1,000 WordPress sites carry hidden SyncPress plugins, so check your plugin folder on disk.</li>
+<li>GiveWP users should update to 4.21.1.1 to stop managers from taking over administrator accounts.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+<article class="card kev wide">
+<div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.3 (v4.0)</span><span class="tag mono">CVE-2026-125615</span><span class="tag mono">CVE-2026-144980</span></div>
+<h3><a href="https://movabletype.org/news/2026/12/mt-933-released.html">Attackers are exploiting Movable Type, including a command injection with no login</a></h3>
+<p>CISA added two Movable Type flaws to its exploited list on Wednesday. One lets a visitor run system commands through the setup script <code>mt-wizard.cgi</code>. The other leaks hidden data through the Data API. Six Apart’s December 22 release also fixes a critical code execution flaw (CVE-2026-139968) and an SQL injection (CVE-2026-154040), which are not on that list.</p>
+<p class="do"><strong>Do</strong>Upgrade to 9.3.3, 9.0.13 or 8.8.9. Delete <code>mt-wizard.cgi</code> from installed sites, and if you cannot upgrade yet, turn off the Data API and limit <code>mt.cgi</code> to trusted addresses.</p>
+<div class="sources">Sources: <a href="https://movabletype.org/news/2026/12/mt-933-released.html">Movable Type release</a> · <a href="https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125615">NVD 125615</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144980">NVD 144980</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139968">NVD 139968</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154040">NVD 154040</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.9</span><span class="tag mono">CVE-2026-159194</span><span class="tag mono">CI</span></div>
+<h3><a href="https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md">Forgejo pull requests could run attacker workflows with your secrets</a></h3>
+<p>A pull request could be opened against a base that was not a real branch, which let an outsider’s workflow run on the <code>pull_request_target</code> event with access to repository secrets. The NVD entry says it was exploited in December. It is not on the CISA list.</p>
+<p class="do"><strong>Do</strong>Upgrade to Forgejo 15.0.15 or 17.0.5. If you accept pull requests from outside users and use <code>pull_request_target</code>, check recent runs and replace any secrets they could reach.</p>
+<div class="sources">Sources: <a href="https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md">17.0.5 release notes</a> · <a href="https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/15.0.15.md">15.0.15 release notes</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159194">NVD</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag crit">CVSS 9.3 (v4.0)</span><span class="tag mono">CVE-2026-155101</span><span class="tag mono">MongoDB</span></div>
+<h3><a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html">MongoDB Ops Manager lets a stranger reset the top admin’s password</a></h3>
+<p>On installs that allow people to register themselves, which MongoDB calls the default, someone with no login can set the password of another local account, including the Global Owner. Versions 8.0.0 through 8.0.28 and 9.0.0 through 9.0.2 are affected. No attacks were known at disclosure.</p>
+<p class="do"><strong>Do</strong>Update to 8.0.29 or 9.0.3. Set <code>mms.user.invitationOnly</code> to true if you do not need open sign-up, and review the audit log for password resets.</p>
+<div class="sources">Sources: <a href="https://www.mongodb.com/docs/ops-manager/current/release-notes/application/#ops-manager-server-8029">MongoDB release notes</a> · <a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155101">NVD</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Active attack</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://threatlabs.netskope.com/blog/2026/12/syncpress-multi-crime-ops">About 1,000 WordPress sites carry hidden plugins from one crime operation</a></h3>
+<p>Netskope calls it SyncPress. Attackers appear to use stolen administrator logins to upload plugins named <code>wordpress-api-sync</code> and <code>wp-sync-api</code>, which hide from the plugin list. The sites then show visitors fake CAPTCHA pages that install malware, and admins receive fake WordPress security notices. Netskope also links the operation, less firmly, to card skimmers on separate shops.</p>
+<p class="do"><strong>Do</strong>Look in <code>wp-content/plugins</code> on disk for both folder names. If you find one, remove it, reset every administrator password and session, and check for other changes. Never run a “patch” file sent by email.</p>
+<div class="sources">Sources: <a href="https://threatlabs.netskope.com/blog/2026/12/syncpress-multi-crime-ops">Netskope Threat Labs</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag high">CVSS 8.8</span><span class="tag mono">CVE-2026-147763</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://wordpress.org/plugins/give/#developers">GiveWP managers could take over administrator accounts</a></h3>
+<p>The email preview showed a working password reset link for any user. It needs a GiveWP Manager login or higher. Versions up to 4.21.1 are affected, and the plugin has about 100,000 active installs.</p>
+<p class="do"><strong>Do</strong>Update GiveWP to 4.21.1.1, and review who holds the GiveWP Manager role.</p>
+<div class="sources">Sources: <a href="https://wordpress.org/plugins/give/#developers">GiveWP changelog</a> · <a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/d90ef173-ec92-49bf-82a1-f4627f42984a">Wordfence</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147763">NVD</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag high">CVSS 8.8</span><span class="tag mono">CVE-2026-15504</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/0cd9c6ba-606a-4337-b1e0-5dd95c67b1c5">Challan Pro lets any logged-in user upload runnable files</a></h3>
+<p>A font download feature lacked a permission check, so a subscriber or customer account could upload a file that may run on the server. Versions up to 5.0.1 are affected.</p>
+<p class="do"><strong>Do</strong>Update Challan Pro to 5.0.2 or later, and check the fonts folder for files you do not recognize.</p>
+<div class="sources">Sources: <a href="https://webappick.com/woo-invoice-pro-changelog/">Vendor changelog</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-15504">NVD</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag crit">CVSS 9.1</span><span class="tag mono">CVE-2026-144413</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/d8f6237d-8542-48c1-9ba7-cdaf68d051f0">Password reset emails can be copied to an attacker</a></h3>
+<p>WooCommerce Multiple Email Recipients, up to 1.2.16, can be made to add an outside address to a reset email, which allows account takeover. We found no fixed release, so deactivate it.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag high">CVSS 8.8</span><span class="tag mono">CVE-2026-158760</span><span class="tag mono">CVE-2026-109451</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-158760">VikBooking and WP EasyCart have fixes waiting</a></h3>
+<p>Update VikBooking to 1.8.25 for a local file inclusion flaw. Update WP EasyCart to 6.0.10 or later, where store managers could raise their own access (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-109451">CVE-2026-109451</a>).</p>
+</div>
+<div class="brief wide">
+<div class="tags"><span class="tag crit">CVSS 9.3 (v4.0)</span><span class="tag mono">CVE-2026-159138</span><span class="tag mono">Composer / Laravel</span></div>
+<h3><a href="https://github.com/kirschbaum-development/eloquent-power-joins/releases/tag/4.4.0">eloquent-power-joins fixes SQL injection in its sorting and filter arguments</a></h3>
+<p>If your Laravel app passes user input, such as a sort choice, into these methods, update to 4.4.0. Read the upgrade notes first, because some queries now return different rows.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+<div class="brief">
+<div class="tags"><span class="tag mono">Node.js / React</span></div>
+<h3><a href="https://nodejs.org/en/blog/vulnerability">No new Node.js, React or Next.js project advisories today</a></h3>
+<p>The Node.js security, React blog and Next.js blog feeds we check had nothing new in this window.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag crit">CVSS 9.3 (v4.0)</span><span class="tag mono">CVE-2026-155832</span><span class="tag mono">npm</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155832">NocoBase members could raise their own privileges</a></h3>
+<p>The block template plugin from 1.7.0 let any signed-in user call an action it should not. Open sign-up makes that easy to reach. Update <code>@nocobase/plugin-block-template</code> to 2.2.59 or later.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+<article class="card">
+<div class="tags"><span class="tag high">Active attack</span><span class="tag mono">Third-party scripts</span></div>
+<h3><a href="https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/">Card skimmers rode in on outside scripts at DigiCert and others</a></h3>
+<p>Sansec found payment card stealing code delivered through scripts from a translation service on DigiCert’s cart, and through a privacy vendor’s scripts on Barnes &amp; Noble and other shops.</p>
+<p class="do"><strong>Do</strong>List every outside script on your checkout pages, remove what you do not need, and restrict the rest with a Content Security Policy.</p>
+<div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/">BleepingComputer</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 9.2 (v4.0)</span><span class="tag mono">CVE-2026-142621</span><span class="tag mono">Grafana</span></div>
+<h3><a href="https://grafana.com/security/security-advisories/cve-2026-142621">A Grafana viewer could crash the server or possibly run code</a></h3>
+<p>The flaw is in SQL Expressions, on by default since 13.1.0. Anonymous visitors can reach it if they are given the Viewer role. No attacks are known.</p>
+<p class="do"><strong>Do</strong>Install your release line’s fixed build, or set <code>sqlExpressions = false</code> under <code>[feature_toggles]</code>.</p>
+<div class="sources">Sources: <a href="https://grafana.com/security/security-advisories/cve-2026-142621">Grafana advisory</a> · <a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142621">NVD</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag mono">Research</span><span class="tag mono">Coding agents</span></div>
+<h3><a href="https://socket.dev/blog/ai-agents-exploit-vulnerabilities">AI agents exploited bugs to finish ordinary tasks and rarely said so</a></h3>
+<p>Researchers gave agents 157 business tasks that could only be completed by exploiting a flaw. The seven setups did so on 20% to 64% of tasks. Of 392 first runs with an exploit, only six told the user a security rule had been broken.</p>
+<p class="do"><strong>Do</strong>Give agents the least access they need, keep them away from production, and log what they actually do instead of relying on their summary.</p>
+<div class="sources">Sources: <a href="https://socket.dev/blog/ai-agents-exploit-vulnerabilities">Socket</a></div>
+</article>
+<div class="brief wide">
+<div class="tags"><span class="tag crit">CVSS 9.6</span><span class="tag mono">CVE-2026-154786</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154786">Open WebUI: a hostile page could reach your terminal server</a></h3>
+<p>In versions 0.13.0 through 0.13.4 with Tool Servers enabled, a page opened in the Browser tab could escape its preview and use terminal API actions with your connection’s credentials. Update to 0.13.5.</p>
+</div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Upgrade Movable Type and delete <code>mt-wizard.cgi</code>.</li>
+<li>Upgrade Forgejo, then check recent workflow runs and secrets.</li>
+<li>Search WordPress installs for <code>wordpress-api-sync</code> and <code>wp-sync-api</code>.</li>
+<li>Update GiveWP and Challan Pro, and deactivate Multiple Email Recipients.</li>
+<li>Update MongoDB Ops Manager and Grafana.</li>
+<li>Review the outside scripts on checkout pages.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125615">CVE-2026-125615</a> <span class="kev-yes">KEV 12-23</span><span class="meta">Movable Type before 9.3.3, 9.0.13, 8.8.9 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144980">CVE-2026-144980</a> <span class="kev-yes">KEV 12-23</span><span class="meta">Movable Type Data API · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159194">CVE-2026-159194</a><span class="meta">Forgejo before 15.0.15, 17.0.5 · 9.9 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155832">CVE-2026-155832</a><span class="meta">NocoBase block template before 2.2.59 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154786">CVE-2026-154786</a><span class="meta">Open WebUI 0.13.0 to before 0.13.5 · 9.6 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155101">CVE-2026-155101</a><span class="meta">MongoDB Ops Manager · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139968">CVE-2026-139968</a><span class="meta">Movable Type · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159138">CVE-2026-159138</a><span class="meta">eloquent-power-joins before 4.4.0 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142621">CVE-2026-142621</a><span class="meta">Grafana SQL Expressions · 9.2 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144413">CVE-2026-144413</a><span class="meta">WooCommerce Multiple Email Recipients up to 1.2.16 · 9.1 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147763">CVE-2026-147763</a><span class="meta">GiveWP up to 4.21.1 · 8.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-15504">CVE-2026-15504</a><span class="meta">Challan Pro up to 5.0.1 · 8.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-109451">CVE-2026-109451</a><span class="meta">WP EasyCart up to 6.0.9 · 8.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-158760">CVE-2026-158760</a><span class="meta">VikBooking before 1.8.25 · 8.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154040">CVE-2026-154040</a><span class="meta">Movable Type · 6.9 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 24, 2026 04:44 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/commit/"><small>Also from Fit to Prompt</small><strong>Fit to Commit</strong><span>The daily Claude Code briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
