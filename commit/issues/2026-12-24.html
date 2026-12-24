@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows auto mode now judges unclear rm commands. Next, teach it your setup | Fit to Commit No. 3, December 24, 2026</title>
+  <meta name="description" content="Claude Code 2.1.358 changes how auto mode treats some deletes on Windows, how to tell auto mode what you trust, and a very busy Hacker News thread about refusals.">
+  <meta property="og:title" content="Fit to Commit No. 3: Windows auto mode now judges unclear rm commands. Next, teach it your setup">
+  <meta property="og:description" content="Claude Code 2.1.358 changes how auto mode treats some deletes on Windows, how to tell auto mode what you trust, and a very busy Hacker News thread about refusals.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/commit/issues/2026-12-24.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/commit.css">
+  <script src="../assets/commit.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/commit</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">$_</div>
+        <h1>Fit to <span>Commit</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Thursday, December 24, 2026</span>
+        <span>No. 3</span>
+        <span class="pressure normal">Claude Code 2.1.358</span>
+      </div>
+    </header>
+
+    <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>Claude Code 2.1.358 lets auto mode judge some unclear <code>rm</code> commands in Git Bash on Windows.</li>
+<li>Run <code>claude auto-mode config</code> to see what auto mode trusts, then add your org and protected targets.</li>
+<li>A Hacker News thread about refusals passed 700 comments, with reports about other vendors too.</li>
+</ul>
+        </aside>
+
+        <section class="block" id="shipped">
+          <div class="block-head"><span class="num">01</span><h2>What shipped</h2><p>Claude Code, the Agent SDK and the models underneath</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">New</span><span class="tag mono">v2.1.358</span></div>
+<h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">On Windows, auto mode can now judge an <code>rm</code> whose target is not written out</a></h3>
+<p>The one change in 2.1.358 is for Windows users who run Git Bash. In a command such as <code>cd out &amp;&amp; rm -rf *</code>, the target is not spelled out. Auto mode now checks these instead of asking you or refusing outright, which should mean fewer interruptions in build and cleanup steps.</p>
+<p>This is not a blanket pass. The docs say Claude Code still protects critical paths such as the filesystem root, your home directory and your working directory, that the check can miss some commands, and that it does not replace sandboxing. On macOS, Linux and WSL, the auto mode classifier has been able to decide similar unclear removals since 2.1.340.</p>
+<p class="do"><strong>Do</strong>Update with <code>claude update</code>. Add an ask or deny rule for any command you never want decided for you.</p>
+<div class="sources">Sources: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Release notes</a> · <a href="https://code.claude.com/docs/en/permission-modes#critical-paths">Docs: critical paths</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag low">Agent SDK</span><span class="tag mono">0.3.358</span></div>
+<h3><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.358">The Agent SDKs moved too</a></h3>
+<p>The TypeScript SDK 0.3.358 is at parity with Claude Code 2.1.358. Python <a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205">0.2.205</a> is also out, with no changes listed in its release notes.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag low">Worth knowing</span></div>
+<h3><a href="https://code.claude.com/docs/en/permission-modes#critical-paths">An unanswered delete prompt does not stall a session forever</a></h3>
+<p>In auto and <code>bypassPermissions</code> modes, the terminal prompt for a critical path removal can show a two-minute countdown. If it runs out, the command is denied and Claude is told what to do instead. Press any key to keep the prompt open.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="try-this">
+          <div class="block-head"><span class="num">02</span><h2>Try this today</h2><p>One technique you can use in the next ten minutes</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Auto mode</span><span class="tag mono">/auto-mode-setup</span></div>
+<h3><a href="https://code.claude.com/docs/en/auto-mode-config">Tell auto mode what you trust, so it stops blocking routine work</a></h3>
+<p>By default, the auto mode classifier trusts only your working directory and the current repo's configured remotes. Pushes to your company org or writes to a team bucket are blocked until you list them. <code>/auto-mode-setup</code> drafts those entries from your project and recent sessions, and you accept or discard the draft as a whole. You can also write them by hand, in plain sentences.</p>
+<pre class="snippet"><code>/auto-mode-setup            draft entries from your project
+
+# or edit ~/.claude/settings.json
+{
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Source control: github.com/your-org and all repos under it",
+      "Sensitive remote targets: any host or database named live"
+    ]
+  },
+  "permissions": {
+    "ask": ["Bash(git push *)"]
+  }
+}
+
+claude auto-mode config     confirm what is in effect
+claude auto-mode critique   get feedback on your custom rules</code></pre>
+<p>Keep <code>"$defaults"</code> in the list or you lose the built-in entries. The classifier does not read <code>autoMode</code> from a project's <code>.claude/settings.json</code>, so put it in your user settings. The <code>permissions.ask</code> rule keeps a human checkpoint on pushes, though a push written as <code>git -C</code> with a directory will not match it.</p>
+<p class="do"><strong>Do</strong>Run <code>claude auto-mode config</code> to see what auto mode currently trusts.</p>
+<div class="sources">Sources: <a href="https://code.claude.com/docs/en/auto-mode-config">Claude Code docs: configure auto mode</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="in-the-wild">
+          <div class="block-head"><span class="num">03</span><h2>In the wild</h2><p>How developers are actually working, and what they are arguing about</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag med">Discussion</span><span class="tag mono">HN 1600+</span></div>
+<h3><a href="https://news.ycombinator.com/item?id=51019938">"Claude is stopping my everything"</a></h3>
+<p>The poster says Claude will no longer let them fuzz their own protocol and board, and that they are now looking at open weight models. It drew more than 700 comments. Several commenters report the same kind of refusal from OpenAI tools, for example while fuzz testing a regular expression engine or reducing a library bug to a small reproduction, so switching vendors may not fix it.</p>
+<p>Another commenter describes Claude declining to add stealth behavior to a browser automation skill. Suggestions include open models through a hosted provider, with the caveat from one commenter that few are comparable.</p>
+<div class="sources">Sources: <a href="https://news.ycombinator.com/item?id=51019938">Hacker News discussion</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag med">Discussion</span><span class="tag mono">HN 250+</span></div>
+<h3><a href="https://news.ycombinator.com/item?id=51025030">Should developers expect to stay a priority?</a></h3>
+<p>The poster argues that developers are not Anthropic's end goal, so protest may not bring back restricted uses, and that people should plan a switch early. Replies doubt the premise about self-improving AI, and others note that developer adoption drove much of the company's growth.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag low">Quote</span></div>
+<h3><a href="https://simonwillison.net/2026/Dec/23/boris-cherny/">Boris Cherny: long-term roadmaps are gone</a></h3>
+<p>In a passage Simon Willison quoted, Cherny, who started the Claude Code team, says nearly 100% of the code merged at Anthropic is now written by Claude, and that the team gave up long-term roadmaps to focus on iterating faster. These are a vendor's figures about itself.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="tools">
+          <div class="block-head"><span class="num">04</span><h2>Tools, talks &amp; plugins</h2><p>New things to install or watch, with a skeptical eye</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag low">Talk</span><span class="tag mono">Claude</span></div>
+<h3><a href="https://www.youtube.com/watch?v=pApih-JI1hE">Jared Kaplan and Dianne Penn on building for the next model</a></h3>
+<p>Recorded in October, so the model names are a generation old, but the advice holds. Penn suggests planning about three to six months ahead and treating a feature that almost works as a good sign. Kaplan says to try things with the most capable model that do not yet seem reasonable. A useful habit: keep a short list of tasks that failed and retry them after each release.</p>
+<div class="sources">Sources: <a href="https://www.youtube.com/watch?v=pApih-JI1hE">Video on the Claude channel</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="elsewhere">
+          <div class="block-head"><span class="num">05</span><h2>Elsewhere</h2><p>What the other coding agents shipped</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag low">Codex</span><span class="tag mono">Long runs</span></div>
+<h3><a href="https://latent.space/p/openai-agentic-modes/">An OpenAI developer lead on hours-long agent runs</a></h3>
+<p>Latent Space interviewed Vaibhav Srivastav of OpenAI about the persistent mode in GPT-6.3 Astra. The advice carries over to any agent: before a long run, define what good and bad output look like, especially what you are measuring in performance work, put guardrails in <code>AGENTS.md</code>, and give the agent the relevant discussions. This is OpenAI describing its own product. Codex CLI, Gemini CLI and Cursor had no new releases in this window.</p>
+<div class="sources">Sources: <a href="https://latent.space/p/openai-agentic-modes/">Latent Space interview</a></div>
+</article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="col-side">
+        <section class="subscribe" id="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with what shipped and one thing to try.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittocommit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittocommit', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Run <code>claude update</code> and confirm 2.1.358.</li>
+<li>Run <code>claude auto-mode config</code> and read the environment list.</li>
+<li>Add an ask rule for pushes if you want a checkpoint.</li>
+<li>Retry one task that an older model could not finish.</li>
+</ul>
+        </section>
+
+        <section class="side-box" id="versions">
+          <h2>Current versions</h2>
+          <ul class="ledger">
+<li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code 2.1.358</a><span class="meta">Dec 23 · Windows <code>rm</code> checks in auto mode</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.358">Agent SDK (TypeScript) 0.3.358</a><span class="meta">Dec 23 · matches Claude Code 2.1.358</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205">Agent SDK (Python) 0.2.205</a><span class="meta">Dec 23</span></li>
+</ul>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/security/"><small>Also from Fit to Prompt</small><strong>Fit to Patch</strong><span>The daily web security briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this issue is made: candidates come from the Claude Code changelog and docs, Anthropic, the Agent SDK repos, practitioner blogs, Hacker News, YouTube and the release feeds of other coding agents. Every command, flag, setting and version named here was checked against the release notes, the Claude Code docs or the installed CLI on Dec 24, 2026 05:20 ET. Benchmark figures are the vendor's own.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All issues</a> · Fit to Commit is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

@@ -6,9 +6,18 @@ const COMMIT_DATA = {
     meta: {
         title: "Fit to Commit",
         subtitle: "How developers are working with Claude Code right now",
-        lastUpdated: "2026-12-23"
+        lastUpdated: "2026-12-24"
     },
     issues: [
+        {
+            date: "2026-12-24",
+            issueNumber: 3,
+            title: "Windows auto mode now judges unclear rm commands. Next, teach it your setup",
+            summary: "Claude Code 2.1.358 and the Windows rm check, how to tell auto mode what you trust, and a very busy Hacker News thread about refusals.",
+            url: "https://fittoprompt.com/commit/issues/2026-12-24.html",
+            version: "2.1.358",
+            itemCount: 9
+        },
         {
             date: "2026-12-23",
             issueNumber: 2,
