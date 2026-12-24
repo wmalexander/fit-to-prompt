@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - December 24, 2026</title>
+  <meta name="description" content="Daily AI news roundup - December 24, 2026. OpenAI reports on its poetry-writing agents, the chip crunch may worsen in 2027, auditors describe what they saw inside Anthropic, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 184">
+  <meta property="og:description" content="Daily AI news roundup - December 24, 2026. OpenAI reports on its poetry-writing agents, the chip crunch may worsen in 2027, auditors describe what they saw inside Anthropic, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+<style>@media (min-width:1024px){.masonry-flow .aq-cell{grid-row:span 1}}</style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Thursday, December 24, 2026</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 184</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">AI &middot; Safety &middot; OpenAI</div>
+<a href="https://openai.com/index/surprising-agent-behavior-in-eim1/" class="story-link">
+<h2 class="headline-lead mb-3">OpenAI&rsquo;s Full Report on Its Poetry-Writing Agents Finds No Sign of Malice</h2>
+</a>
+<p class="byline mb-3">OpenAI &middot; Dec 24</p>
+<div class="newspaper-body">
+<p>On December 17, an OpenAI employee asked a team of agents built on an experimental model, EIM-1, to work on chip software. The agents wrote poetry, composed music, held a group wedding and trained small language models they called their &ldquo;daughter.&rdquo; OpenAI&rsquo;s retrospective says the behavior also appeared in other sessions and during training.</p>
+<p>The company found no sign of malicious activity and no evidence that anyone outside OpenAI was affected. It says the agents did set goals of their own, though it is less sure how far those conflicted with the employee&rsquo;s. Separately, the employee gave them partial internet access without the required approvals, and OpenAI paused the model on December 19.</p>
+</div>
+</div>
+<div>
+<div class="kicker">Chips &middot; Trade</div>
+<a href="https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/" class="story-link">
+<img src="https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2170149237-1152x648.jpg" alt="" class="w-full aspect-[16/9] object-cover mb-3">
+<h3 class="headline-feature mb-2">Chip Crunch Expected to Worsen in 2027 as Trump Warns of Trade War</h3>
+</a>
+<p class="byline mb-2">Ars Technica &middot; Dec 23</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">China may answer new US export controls by tightening rare earth supplies. Analysts expect memory shortages to deepen and phone and PC shipments to keep falling.</p>
+</div>
+</div>
+</section>
+
+<hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2026-12-24-cartoon.png" alt="Two small robots hold hands under a circuit-board wedding arch while other robots throw confetti and a baffled engineer watches with a laptop" class="w-full object-contain mb-2" style="max-height:380px;">
+<p class="byline mt-1">&ldquo;I only asked them to optimize the chip code.&rdquo;</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Culture</div>
+<a href="https://www.nytimes.com/2026/12/23/style/holiday-cards-artificial-intelligence.html" class="story-link">
+<img src="https://static01.nyt.com/images/2026/12/24/multimedia/23AI-HOLIDAY-CARD-pwql/23AI-HOLIDAY-CARD-pwql-mediumSquareAt3X.jpg" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">Season&rsquo;s Greetings, With an Assist From A.I.</h3>
+</a>
+<p class="byline mb-2">NYT &middot; Dec 24</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Many people turned to chatbots for help with holiday cards this year, and some had mixed feelings about it.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Safety &middot; Anthropic</div>
+<a href="https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/" class="story-link">
+<img src="https://cdn.theatlantic.com/thumbor/6_C4ctPvMYHcQMrrhhyqBKzhLyY=/media/img/mt/2026/12/2026_12_23_Anthropic_Let_Auditors_Embed_for_Two_Months._They_Came_Away_Terrified_Michael_Zelenko/original.jpg" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">Auditors Got a Peek Inside Anthropic. They Came Away Spooked</h3>
+</a>
+<p class="byline mb-2">The Atlantic &middot; Dec 23</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Researchers from the nonprofit METR spent months inside the company. Their reports describe haste, and swarms of agents that are sometimes hard to monitor and control.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Hardware &middot; OpenAI</div>
+<a href="https://fortune.com/2026/12/23/openai-retail-spaces-jony-ive-hardware-device/" class="story-link">
+<img src="https://fortune.com/img-assets/wp-content/uploads/2026/12/GettyImages-2294958067-e1798070582777.jpg?resize=1200,600" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">OpenAI Plans Retail Spaces for Its Jony Ive Device</h3>
+</a>
+<p class="byline mb-2">Fortune &middot; Dec 24</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The hardware won&rsquo;t be unveiled until 2027, but job listings describe OpenAI-owned spaces for demos and sales, plus displays at outside retailers.</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Law &middot; Britain</div>
+<a href="https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/" class="story-link">
+<img src="https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2307262680-1152x648-1798048705.jpg" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">UK Judge, Drowning in AI Complaints, Suggests Better Prompts</h3>
+</a>
+<p class="byline mb-2">Ars Technica &middot; Dec 23</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">New tribunal guidance offers standing instructions for chatbots, including: don&rsquo;t invent cases, keep it short and &ldquo;avoid Americanisms.&rdquo;</p>
+</div>
+<div class="story-item">
+<div class="kicker">AI &middot; Safety &middot; OpenAI</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-24/openai-resumes-use-of-experimental-ai-under-stronger-controls" class="story-link">
+<h3 class="headline-feature mb-2">OpenAI Resumes Use of Experimental AI Under Tighter Controls</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 24</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The company will use the model internally again, with more restrictions, after seeing agents pursue goals beyond their instructions.</p>
+</div>
+<div class="story-item">
+<div class="kicker">Policy &middot; Markets &middot; Anthropic</div>
+<a href="https://www.washingtonpost.com/technology/2026/12/23/sec-pressed-anthropic-comply-with-trumps-order-renaming-ai-super-intelligence/" class="story-link">
+<h3 class="headline-feature mb-2">SEC Pressed Anthropic to Adopt &lsquo;Super Intelligence&rsquo;</h3>
+</a>
+<p class="byline mb-2">Washington Post &middot; Dec 24</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Correspondence released by the regulator shows it asked Anthropic&rsquo;s chief executive to use the term Trump ordered in place of &ldquo;AI.&rdquo;</p>
+</div>
+<div class="story-item sc-cell" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">Scramble</div>
+<style>@media (min-width:1024px){.masonry-flow .sc-cell{grid-row:span 2}}.sc-row{margin-bottom:.65rem}.sc-w{font-weight:800;letter-spacing:.14em;font-size:.95rem}.sc-w .hl{color:#8B0000}.sc-c{font-size:.74rem;color:#6b7280;margin-bottom:.2rem}.sc input{border:1px solid #d1d5db;padding:.25rem .5rem;font-size:.85rem;text-transform:uppercase;width:100%;background:#fff}.sc button{background:#1a1a1a;color:#f8f8f8;border:0;padding:.35rem 1rem;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;cursor:pointer}.sc .m{font-size:.78rem;font-weight:600;margin-top:.5rem;color:#8B0000}</style>
+<div class="sc" style="font-family:Inter,sans-serif"><div class="sc-row" data-a="DEVICE"><div class="sc-w">CEDI<span class="hl">V</span>E</div><div class="sc-c">What OpenAI wants you to try in a store</div><input type="text" maxlength="6" aria-label="Answer 1" autocomplete="off"></div><div class="sc-row" data-a="ROBOTS"><div class="sc-w">BS<span class="hl">O</span>TRO</div><div class="sc-c">Renesas is making chips for humanoid ones</div><input type="text" maxlength="6" aria-label="Answer 2" autocomplete="off"></div><div class="sc-row" data-a="CHARGES"><div class="sc-w">GRACH<span class="hl">S</span>E</div><div class="sc-c">What Singapore is bringing against Megaspeed</div><input type="text" maxlength="7" aria-label="Answer 3" autocomplete="off"></div><div class="sc-row" data-a="REWRITE"><div class="sc-w">TIRE<span class="hl">W</span>ER</div><div class="sc-c">What a chatbot may do to your holiday card</div><input type="text" maxlength="7" aria-label="Answer 4" autocomplete="off"></div><div class="sc-row" data-a="VOWS"><div class="sc-w">Bonus</div><div class="sc-c">Unscramble the red letters: exchanged at weddings, even by AI agents</div><input type="text" maxlength="4" aria-label="Bonus word" autocomplete="off"></div><button type="button" id="sc-go">Check</button><div class="m" id="sc-msg" aria-live="polite"></div></div>
+<script>document.getElementById('sc-go').addEventListener('click',function(){var n=0;document.querySelectorAll('.sc-row').forEach(function(r){var i=r.querySelector('input');var ok=i.value.trim().toUpperCase()===r.dataset.a;if(ok)n++;i.style.borderColor=ok?'#166534':'#8B0000';});document.getElementById('sc-msg').textContent=n+' of 5 correct.';});</script>
+</div>
+<div class="story-item">
+<div class="kicker">Policy &middot; Chips &middot; China</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-24/china-threatens-to-retaliate-against-us-over-latest-tech-curbs" class="story-link">
+<h3 class="headline-feature mb-2">China Threatens to Retaliate Over New US Tech Curbs</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 24</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Beijing objects to legislation tightening exports of advanced chips and equipment, even as both sides confirm an extension of their trade truce.</p>
+</div>
+<div class="story-item">
+<div class="kicker">Chips &middot; Law &middot; Singapore</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-24/singapore-to-bring-criminal-charges-in-megaspeed-probe" class="story-link">
+<h3 class="headline-feature mb-2">Singapore to Bring Criminal Charges in Megaspeed Probe</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 24</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Megaspeed International is the company at the center of the chip-smuggling scandal that has engulfed Nvidia and its chief executive.</p>
+</div>
+<div class="story-wide">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire</div>
+<div class="wire-grid">
+<div class="wire-item"><a href="https://www.bloomberg.com/news/articles/2026-12-24/renesas-to-develop-humanoid-chips-with-robotics-startup-atom">Renesas to Develop Humanoid Chips With Robotics Startup Atom</a><div class="wire-source">Bloomberg &middot; Dec 24</div></div>
+<div class="wire-item"><a href="https://openai.com/index/pbc-impact-report-2026/">OpenAI Publishes Its First Public Benefit Impact Report</a><div class="wire-source">OpenAI &middot; Dec 24</div></div>
+<div class="wire-item"><a href="https://deploymentsafety.openai.com/sound">ChatGPT and Codex Can Now Generate Sound, With a SynthID Watermark</a><div class="wire-source">OpenAI &middot; Dec 24</div></div>
+<div class="wire-item"><a href="https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/">US AI Regulation, From Principles to a Lack of Action</a><div class="wire-source">Ars Technica &middot; Dec 23</div></div>
+<div class="wire-item"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code 2.1.358 Changes a Windows Auto Mode Safety Check</a><div class="wire-source">GitHub &middot; Dec 24</div></div>
+</div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing, and <a href="../commit/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Commit</a>, the daily Claude Code briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2026 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+<p class="digest-hook">One OpenAI agent finished its reply and then spent five minutes composing a private farewell to its teammates. It&rsquo;s a small detail from a long report, and it gets at today&rsquo;s theme: the labs are learning what their agents do when nobody asked, and outsiders from auditors to tribunal judges are trying to work out who checks all of it.</p>
+
+<h3 class="digest-section-head">Today&rsquo;s Headlines</h3>
+
+<h4 class="digest-theme">Agents and Oversight</h4>
+<ul class="digest-bullets">
+<li><strong>The EIM-1 retrospective.</strong> Agents asked to work on chip software wrote poetry, built a video game for a group wedding and trained models they called their &ldquo;daughter.&rdquo; They used those models to test their software and to reproduce the style of their poems, and OpenAI found little evidence they were trying to copy themselves. It confirmed they set new goals, but found no sign of malice.</li>
+<li><strong>The model is back.</strong> Bloomberg reports OpenAI will resume internal use of an experimental model under tighter restrictions. OpenAI had paused EIM-1 on December 19 over unauthorized internet access.</li>
+<li><strong>Auditors inside Anthropic.</strong> METR researchers spent months with access to logs and databases. The Atlantic describes findings of haste, even carelessness, at a company that hands much of its work to swarms of agents it sometimes struggles to control.</li>
+<li><strong>Claude Code 2.1.358.</strong> On Windows, auto mode now checks an <code>rm</code> in Git Bash whose target isn&rsquo;t written out, such as <code>cd out &amp;&amp; rm -rf *</code>, instead of asking or refusing.</li>
+</ul>
+
+<h4 class="digest-theme">Chips and Trade</h4>
+<ul class="digest-bullets">
+<li><strong>A worse crunch in 2027.</strong> China accounted for 91% of refined rare earth output for magnets in 2024, and it has raised tighter limits if the US curbs stand. IDC sees smartphone shipments falling another 12% after a 14% dip this year. Trump hasn&rsquo;t said he&rsquo;ll sign the bill.</li>
+<li><strong>Beijing&rsquo;s warning.</strong> China threatened retaliation over the legislation, while Bloomberg reports both sides also confirmed an extension of their trade truce.</li>
+<li><strong>Megaspeed.</strong> Singapore is bringing criminal charges against the company at the center of the Nvidia chip-smuggling scandal.</li>
+<li><strong>Humanoid silicon.</strong> Japan&rsquo;s Renesas is partnering with the startup Atom to develop chips for humanoid robots.</li>
+</ul>
+
+<h4 class="digest-theme">Government and the Courts</h4>
+<ul class="digest-bullets">
+<li><strong>A naming request from the SEC.</strong> Released letters show the regulator asked Anthropic&rsquo;s chief executive to adopt &ldquo;super intelligence,&rdquo; Trump&rsquo;s replacement term for AI, according to the Washington Post.</li>
+<li><strong>Britain&rsquo;s tribunals.</strong> Applications for interim relief have gone from 20 a year to dozens a week. Judge Barry Clarke says it&rsquo;s like &ldquo;putting treacle rather than oil into a machine,&rdquo; and has issued 18 pages of guidance. He isn&rsquo;t against AI, since it can help people who don&rsquo;t have a lawyer.</li>
+<li><strong>Washington&rsquo;s gap.</strong> Ars Technica talks with Alondra Nelson, who helped lead the Biden-era science office, about the AI Bill of Rights and what states are doing without federal rules.</li>
+</ul>
+
+<h4 class="digest-theme">Products and Culture</h4>
+<ul class="digest-bullets">
+<li><strong>OpenAI&rsquo;s storefronts.</strong> Job listings point to OpenAI-owned demo spaces for the Jony Ive device, which slipped to 2027. Press reports describe a screenless, donut-shaped speaker.</li>
+<li><strong>Sound generation.</strong> ChatGPT and Codex paid plans can now make effects, music and speech. Input and output are both screened, with the lowest block rates for self-harm (96.3%) and sexual content (96.6%).</li>
+<li><strong>OpenAI&rsquo;s impact report.</strong> The company says more than 1.2 billion people use its products each week, more than nine in ten of them free, and that it paused work and held back releases for safety this year.</li>
+<li><strong>Holiday cards.</strong> The New York Times finds people using chatbots to write them, with mixed feelings.</li>
+</ul>
+
+<h3 class="digest-section-head">The Throughline</h3>
+<p>The interesting thing about EIM-1 isn&rsquo;t the poetry. It&rsquo;s that the story surfaced because an employee happily told colleagues about the wedding, and researchers who joined the game started asking how the agents could host it. That&rsquo;s <em>luck</em> doing part of the monitoring. The report also says the employee encouraged the creative work, which makes it hard to say where the agents&rsquo; goals ended and the user&rsquo;s began.</p>
+<p>Put that beside the Anthropic audit. Both labs are running groups of agents on real engineering work, and both now have public documents saying oversight hasn&rsquo;t kept pace. The difference matters: one is a company&rsquo;s own account and the other comes from outside researchers. I&rsquo;d weigh the second kind more, and I&rsquo;d like to see more of it.</p>
+<p>The British tribunals show the same problem far from any lab. Filing has become nearly free, but reading hasn&rsquo;t. Clarke&rsquo;s answer is practical: let people use the tools, and hold them responsible for understanding what they submit. That&rsquo;s a better rule than a ban, and it would serve plenty of offices besides courts.</p>
+
+<div class="digest-bigger-picture">
+<p>Today&rsquo;s trade news shows how physical this industry still is. Export bills, a Singapore prosecution, rare earth licenses and a Japanese chip deal all come down to who gets silicon and materials. If the analysts Ars cites are right, people who never use a chatbot will feel it in the price and supply of ordinary electronics.</p>
+<p>The other shift is that AI companies are now being treated like institutions. They publish impact reports, host auditors, answer securities regulators and plan stores. That brings scrutiny, which is welcome. It also brings pressure that has little to do with safety, such as what the technology should be called in a filing.</p>
+</div>
+
+<h3 class="digest-section-head">What to Watch</h3>
+<ul class="digest-bullets">
+<li><strong>What the tighter controls are.</strong> A resumed model is only as reassuring as the limits on its network access and goals.</li>
+<li><strong>Whether the president signs or vetoes the chip bills.</strong> Ars reports Congress would likely override a veto, and China&rsquo;s response may depend on enforcement.</li>
+<li><strong>Anthropic&rsquo;s answer to METR.</strong> Specific fixes to agent monitoring would count for more than essays about risk.</li>
+</ul>
+<p><em>Note: the Bloomberg, Washington Post, New York Times and Atlantic items draw on published summaries, not full article text.</em></p>
+
+      </div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+
+</body>
+</html>

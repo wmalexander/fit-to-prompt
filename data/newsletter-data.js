@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-23",
-        lastPuzzleType: "acronym",
-        puzzleHistory: ["acronym"]
+        lastUpdated: "2026-12-24",
+        lastPuzzleType: "scramble",
+        puzzleHistory: ["acronym", "scramble"]
     },
     issues: [
+        {
+            date: "2026-12-24",
+            volume: 1,
+            issueNumber: 184,
+            title: "OpenAI\u2019s Full Report on Its Poetry-Writing Agents Finds No Sign of Malice",
+            description: "Daily AI news roundup - December 24, 2026. OpenAI reports on its poetry-writing agents, the chip crunch may worsen in 2027, auditors describe what they saw inside Anthropic, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-24.html",
+            storyCount: 15,
+            puzzleType: "scramble"
+        },
         {
             date: "2026-12-23",
             volume: 1,
