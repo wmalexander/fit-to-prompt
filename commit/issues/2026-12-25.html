@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Code got lighter in 2.1.339. If it will not start on Linux, check this | Fit to Commit No. 4, December 25, 2026</title>
+  <meta name="description" content="What the move to compiled binaries changed, a two-event hook that logs every Bash command, and METR's test of the monitors on Anthropic's own agents.">
+  <meta property="og:title" content="Fit to Commit No. 4: Claude Code got lighter in 2.1.339. If it will not start on Linux, check this">
+  <meta property="og:description" content="What the move to compiled binaries changed, a two-event hook that logs every Bash command, and METR's test of the monitors on Anthropic's own agents.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/commit/issues/2026-12-25.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/commit.css">
+  <script src="../assets/commit.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/commit</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">$_</div>
+        <h1>Fit to <span>Commit</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Friday, December 25, 2026</span>
+        <span>No. 4</span>
+        <span class="pressure normal">Claude Code 2.1.358</span>
+      </div>
+    </header>
+
+    <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>Bun, which Anthropic owns, reports that compiling Claude Code ahead of time in 2.1.339 cut its memory and CPU use by about 40%.</li>
+<li>Log every Bash command Claude runs, including the failures, with one small hook.</li>
+<li>METR found that well-run attacks on Anthropic's internal agent monitoring would likely have gone unnoticed.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="shipped">
+          <div class="block-head"><span class="num">01</span><h2>What shipped</h2><p>Claude Code, the Agent SDK and the models underneath</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag med">You may have missed</span><span class="tag mono">v2.1.339</span></div>
+<h3><a href="https://bun.com/blog/bun-v1.5">Claude Code now ships compiled ahead of time and uses less memory</a></h3>
+<p>No new Claude Code release has appeared since 2.1.358, so here is an earlier change worth knowing. The Bun 1.5 announcement says that in 2.1.339 Claude Code moved from Bun's just-in-time engine to its ahead-of-time compiler, with 40% less memory, 40% less CPU, 20% faster startup and a 22% smaller binary. Anthropic owns Bun, so this is a vendor measuring its own product.</p>
+<p>The release notes list the catches. The binaries ignore <code>BUN_INSPECT</code> and most <code>BUN_OPTIONS</code> flags. Linux and macOS need a stack limit of at least 540 KB. On Linux, Claude Code may fail to start with <code>vm.overcommit_memory=2</code>, at some <code>ulimit -d</code> values under 7 GB, or as x64 under Rosetta with its cache on.</p>
+<p class="do"><strong>Do</strong>If Claude Code stopped starting in a container, CI runner or locked-down Linux host after an upgrade, check those limits first.</p>
+<div class="sources">Sources: <a href="https://bun.com/blog/bun-v1.5">Bun 1.5 announcement</a> · <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">2.1.339 release notes</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="try-this">
+          <div class="block-head"><span class="num">02</span><h2>Try this today</h2><p>One technique you can use in the next ten minutes</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Hooks</span><span class="tag mono">PostToolUse</span></div>
+<h3><a href="https://code.claude.com/docs/en/hooks-guide">Keep your own log of every Bash command Claude runs</a></h3>
+<p>If you let Claude run for long stretches, a flat log is a quick way to see what it did. <code>PostToolUse</code> fires only after a command succeeds, so add <code>PostToolUseFailure</code> to catch the ones that fail. Each line records the time, the event, the directory and the command. It needs <code>jq</code>.</p>
+<pre class="snippet"><code># merge into ~/.claude/settings.json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -c '{time: (now | todate), event: .hook_event_name, cwd, command: .tool_input.command}' &gt;&gt; ~/.claude/command-log.txt"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -c '{time: (now | todate), event: .hook_event_name, cwd, command: .tool_input.command}' &gt;&gt; ~/.claude/command-log.txt"
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+<p>Hooks also run inside subagents, so their commands are logged too. Know the limits: this does not cover the PowerShell tool, and it does not run for commands started with the Monitor tool. It is a record, not a guard, since anything that can write to the file can change it. Commands can contain secrets, so treat the log as private.</p>
+<p class="do"><strong>Do</strong>Add the hook, start a session, run <code>/hooks</code> to confirm it loaded, and check the log after your next task.</p>
+<div class="sources">Sources: <a href="https://code.claude.com/docs/en/hooks-guide">Docs: hooks guide</a> · <a href="https://code.claude.com/docs/en/hooks">Docs: hooks reference</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="in-the-wild">
+          <div class="block-head"><span class="num">03</span><h2>In the wild</h2><p>How developers are actually working, and what they are arguing about</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag med">Research</span><span class="tag mono">METR</span></div>
+<h3><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">Automated monitors missed planted attacks on Anthropic's own agents</a></h3>
+<p>Two METR researchers, embedded at Anthropic, put 861 simulated attempts to set up an unmonitored agent through the production monitoring pipeline. Blocking classifiers stopped 15%, 2% reached human reviewers, and reviewers escalated none. Deliberately sloppy attempts were blocked far more often, at 45%. METR says Anthropic has since shipped mitigations for many of the weaknesses, though as of early December none were fully patched.</p>
+<p>This tested Anthropic's internal setup, not yours, and the attackers were human red-teamers with advantages a model may not have. The practical lesson is still a fair one: treat a classifier as one layer, and limit what an agent's account can reach in the first place.</p>
+<div class="sources">Sources: <a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">METR assessment</a> · <a href="https://latent.space/p/ainews-agent-oversight/">Latent Space summary</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="tools">
+          <div class="block-head"><span class="num">04</span><h2>Tools, talks &amp; plugins</h2><p>New things to install or watch, with a skeptical eye</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag low">Plugin &amp; MCP</span><span class="tag mono">Code graph</span></div>
+<h3><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner">Google's SpannerCG gives agents a code graph to search</a></h3>
+<p>SpannerCG is an open-source indexer and MCP tool that lets Claude Code, Codex and others query call paths and symbols instead of reading files to find them. Google reports up to 50% fewer tokens and 65% fewer tool calls in its own A/B tests, and says savings vary by codebase. It stores the graph in Spanner, so it is aimed at teams already on Google Cloud.</p>
+<p>The <a href="https://news.ycombinator.com/item?id=50967147">Hacker News thread</a> is cool on it: commenters point out that the idea is old and local alternatives exist, and one says that with newer models they get good results using less tooling. Measure on your own repo before adding it.</p>
+<div class="sources">Sources: <a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner">Google Cloud announcement</a> · <a href="https://news.ycombinator.com/item?id=50967147">Discussion</a></div>
+</article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="col-side">
+        <section class="subscribe" id="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with what shipped and one thing to try.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittocommit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittocommit', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Run <code>claude update</code> if you are behind 2.1.358.</li>
+<li>Add the command log hook and check it with <code>/hooks</code>.</li>
+<li>List what the account your agent runs as can reach.</li>
+          </ul>
+        </section>
+
+        <section class="side-box" id="versions">
+          <h2>Current versions</h2>
+          <ul class="ledger">
+<li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code 2.1.358</a><span class="meta">Dec 23 · Windows <code>rm</code> checks in auto mode</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.358">Agent SDK (TypeScript) 0.3.358</a><span class="meta">Dec 23 · matches Claude Code 2.1.358</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205">Agent SDK (Python) 0.2.205</a><span class="meta">Dec 23</span></li>
+          </ul>
+          <p class="fine">No notable releases from Codex CLI, Gemini CLI or Cursor in this window.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/security/"><small>Also from Fit to Prompt</small><strong>Fit to Patch</strong><span>The daily web security briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this issue is made: candidates come from the Claude Code changelog and docs, Anthropic, the Agent SDK repos, practitioner blogs, Hacker News, YouTube and the release feeds of other coding agents. Every command, flag, setting and version named here was checked against the release notes, the Claude Code docs or the installed CLI on Dec 25, 2026 05:25 ET. Benchmark figures are the vendor's own.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All issues</a> · Fit to Commit is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

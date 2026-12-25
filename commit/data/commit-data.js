@@ -6,9 +6,18 @@ const COMMIT_DATA = {
     meta: {
         title: "Fit to Commit",
         subtitle: "How developers are working with Claude Code right now",
-        lastUpdated: "2026-12-24"
+        lastUpdated: "2026-12-25"
     },
     issues: [
+        {
+            date: "2026-12-25",
+            issueNumber: 4,
+            title: "Claude Code got lighter in 2.1.339. If it will not start on Linux, check this",
+            summary: "What the move to compiled binaries changed, a two-event hook that logs every Bash command, and METR's test of the monitors on Anthropic's own agents.",
+            url: "https://fittoprompt.com/commit/issues/2026-12-25.html",
+            version: "2.1.358",
+            itemCount: 4
+        },
         {
             date: "2026-12-24",
             issueNumber: 3,
