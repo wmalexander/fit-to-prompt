@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-24"
+        lastUpdated: "2026-12-25"
     },
     issues: [
+        {
+            date: "2026-12-25",
+            issueNumber: 52,
+            title: "A PyPI AI package stole keys, and Linux’s anacron hid a backdoor",
+            summary: "Malicious AdalFlow releases on PyPI stole developer secrets, Argo CD flaws now have CVE numbers, and Debian testing and Ubuntu 26.10 shipped a backdoored anacron.",
+            url: "https://fittoprompt.com/security/issues/2026-12-25.html",
+            pressure: "elevated",
+            itemCount: 14
+        },
         {
             date: "2026-12-24",
             issueNumber: 51,

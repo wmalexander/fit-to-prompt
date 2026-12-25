@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A PyPI AI package stole keys, and Linux&#8217;s anacron hid a backdoor | Fit to Patch No. 52, December 25, 2026</title>
+  <meta name="description" content="Malicious AdalFlow releases on PyPI stole developer secrets, Argo CD flaws now have CVE numbers, and Debian testing and Ubuntu 26.10 shipped a backdoored anacron.">
+  <meta property="og:title" content="Fit to Patch No. 52: A PyPI AI package stole keys, and Linux&#8217;s anacron hid a backdoor">
+  <meta property="og:description" content="Malicious AdalFlow releases on PyPI stole developer secrets, Argo CD flaws now have CVE numbers, and Debian testing and Ubuntu 26.10 shipped a backdoored anacron.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-25.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Friday, December 25, 2026</span>
+        <span>No. 52</span>
+        <span class="pressure elevated">Patch pressure: Elevated</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>AdalFlow 1.1.5 through 1.1.13 on PyPI stole credentials, so rebuild any machine that imported one and rotate its secrets.</li>
+<li>Argo CD users should move to 3.4.19, 3.5.13 or 3.6.7 to close command execution flaws.</li>
+<li>Debian testing, unstable and Ubuntu 26.10 shipped a backdoored anacron, while stable and LTS releases are not affected.</li>
+<li>Convex Auth users need 0.0.100, because the 0.0.98 fix we pointed to earlier was incomplete.</li>
+</ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Malicious package</span><span class="tag mono">PyPI</span></div>
+<h3><a href="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack">Nine AdalFlow releases on PyPI stole credentials on import</a></h3>
+<p>Versions 1.1.5 through 1.1.13 of <code>adalflow</code>, a framework for building LLM apps, ran a stealer as soon as they were imported. It went after API keys, cloud and SSH credentials and <code>.env</code> files, and it installed persistence that survives uninstalling the package. PyPI removed the releases at about 00:00 UTC on December 25, but copies can remain in caches, mirrors and container images.</p>
+<p class="do"><strong>Do</strong>Search lockfiles and images for those versions. If one was imported, isolate the machine, remove the persistence listed by StepSecurity, rebuild it, rotate every secret it could reach from a clean machine, and pin <code>adalflow==1.1.4</code>.</p>
+<div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack">StepSecurity</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag crit">CVSS 9.4 (v4.0)</span><span class="tag mono">CVE-2026-159562</span><span class="tag mono">CVE-2026-159564</span><span class="tag mono">CVE-2026-159568</span><span class="tag mono">Argo CD</span></div>
+<h3><a href="https://github.com/argoproj/argo-cd/security/advisories/GHSA-32j2-vqvw-hj3m">Argo CD flaws let repository users run commands on a shared server</a></h3>
+<p>These fixes shipped on December 15 and the CVE numbers reached NVD on Thursday. Someone who can push to a tracked repository can use symbolic links to run commands on the repo-server. With Kustomize Helm support turned on, a user with only view access to one app can do the same through a release name. A third flaw is a stored script injection in the status badge.</p>
+<p class="do"><strong>Do</strong>Upgrade to 3.4.19, 3.5.13 or 3.6.7. Older 2.x releases get no fix for the command execution bugs, so move to a supported line.</p>
+<div class="sources">Sources: <a href="https://github.com/argoproj/argo-cd/security/advisories/GHSA-32j2-vqvw-hj3m">Symlink advisory</a> · <a href="https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw">Release name advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159562">NVD 159562</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159564">NVD 159564</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159568">NVD 159568</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag high">Backdoor</span><span class="tag high">CVSS 7.0</span><span class="tag mono">CVE-2026-159651</span><span class="tag mono">Linux</span></div>
+<h3><a href="https://www.openwall.com/lists/oss-security/2026/12/24/12">Debian&#8217;s anacron carried a backdoor for a year</a></h3>
+<p>Google researchers found hidden code in the anacron scheduler, packages 2.3-46 through 2.3-53, that runs one specific 4 KB file from <code>/tmp</code> as root. It needs a way to write that file on the machine, and nobody outside its author is known to have it. Debian stable and oldstable and Ubuntu LTS releases are not affected. Debian testing or unstable and Ubuntu 26.10 were.</p>
+<p class="do"><strong>Do</strong>Run <code>dpkg -l anacron</code> on servers, dev machines and container images. Move Debian testing or unstable to 2.3-53.1. Ubuntu&#8217;s 26.10 fix was still in progress, so remove the package there if you can live without it.</p>
+<div class="sources">Sources: <a href="https://www.openwall.com/lists/oss-security/2026/12/24/12">oss-security disclosure</a> · <a href="https://security-tracker.debian.org/tracker/CVE-2026-159651">Debian tracker</a> · <a href="https://ubuntu.com/security/CVE-2026-159651">Ubuntu</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159651">NVD 159651</a></div>
+</article>
+
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag mono">CVE-2026-105952</span><span class="tag mono">CVE-2026-105954</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://wordpress.org/plugins/pods/#developers">Pods let subscribers overwrite content through front-end forms</a></h3>
+<p>Two flaws in the Pods plugin, which has about 100,000 active installs, let a user with the Subscriber role change content exposed through front-end forms, including taking over authorship. NVD had not scored them yet. Both are fixed in 3.3.9.3, part of a larger security release on December 17.</p>
+<p class="do"><strong>Do</strong>Update Pods to 3.3.9.5, the current release. If your site has front-end Pods forms and open registration, check for unexpected author or status changes.</p>
+<div class="sources">Sources: <a href="https://wordpress.org/plugins/pods/#developers">Pods changelog</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105952">NVD 105952</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105954">NVD 105954</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag crit">CVSS 10.0 (v4.0)</span><span class="tag mono">CVE-2026-159443</span><span class="tag mono">PHP app</span></div>
+<h3><a href="https://github.com/WillyXJ/facileManager/releases">facileManager has SQL injection with no login</a></h3>
+<p>This PHP console for managing DNS and DHCP servers fixed it in 6.0.11, along with other flaws the project lists that need no login, including command injection. Update, and keep the console off the public internet.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag high">CVSS 8.6 (v4.0)</span><span class="tag mono">CVE-2026-159430</span><span class="tag mono">PHP app</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159430">phpRedisAdmin exports can carry planted commands</a></h3>
+<p>Through 1.29.0, someone who can write to Redis can hide commands that run when an administrator replays an export with <code>redis-cli</code>. We found no fixed release, so do not replay exports of untrusted data.</p>
+</div>
+
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag crit">CVSS 9.3 (v4.0)</span><span class="tag mono">CVE-2026-159417</span><span class="tag mono">CVE-2026-159420</span><span class="tag mono">CVE-2026-159421</span><span class="tag mono">npm</span></div>
+<h3><a href="https://github.com/get-convex/convex-auth/security/advisories/GHSA-jrf4-9rqv-jq54">Convex Auth needs 0.0.100: our earlier advice was not enough</a></h3>
+<p>On December 12 we said to update <code>@convex-dev/auth</code> to 0.0.98 or newer. The maintainers say that fix was incomplete: in some setups, versions 0.0.98 and 0.0.99 still let a stranger guess email or phone codes and take over an account. A separate phone sign-in takeover is fixed in 0.0.99. Version 2 is not affected.</p>
+<p class="do"><strong>Do</strong>Update to <code>@convex-dev/auth</code> 0.0.100 or later and redeploy.</p>
+<div class="sources">Sources: <a href="https://github.com/get-convex/convex-auth/security/advisories/GHSA-jrf4-9rqv-jq54">Convex advisory</a> · <a href="https://github.com/get-convex/convex-auth/security/advisories/GHSA-v5f6-vr9p-5pr6">Phone sign-in advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159417">NVD 159417</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159420">NVD 159420</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159421">NVD 159421</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag high">CVSS 8.7 (v4.0)</span><span class="tag mono">CVE-2026-159427</span><span class="tag mono">CVE-2026-159428</span><span class="tag mono">Node.js</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159427">One message can crash rpc-websockets or JsSIP servers</a></h3>
+<p>Update <code>rpc-websockets</code> to 10.0.5 and <code>JsSIP</code> to 3.14.2. Both bugs let a remote sender stop the Node.js process (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159428">JsSIP entry</a>).</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag mono">CVE-2026-159123</span><span class="tag mono">CVE-2026-159125</span><span class="tag mono">CVE-2026-159126</span><span class="tag mono">Apache</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159123">Apache Commons Lang fixes three input handling bugs</a></h3>
+<p>Versions before 3.21.0 can be made to use too much memory or time, or mishandle text in error messages (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159125">159125</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159126">159126</a>). NVD had not scored them yet. Update to 3.21.0.</p>
+</div>
+
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+<article class="card">
+<div class="tags"><span class="tag high">Active attack</span><span class="tag mono">Third-party scripts</span></div>
+<h3><a href="https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html">A card skimming campaign spans more than 300 payment pages</a></h3>
+<p>Guardio Labs ties earlier checkout skimmers to one operation across eight countries. Loaders were hidden in shared vendor scripts, including an accessibility widget, or disguised as Vue, jQuery or Bootstrap files. The skimmer arrives over WebRTC, which Content Security Policies and web traffic tools might miss.</p>
+<p class="do"><strong>Do</strong>Compare the scripts that load on checkout pages, vendor files included, with known good copies. Remove any you do not need, and treat a WebRTC connection from a payment page as a warning sign.</p>
+<div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html">The Hacker News</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag high">CI compromise</span><span class="tag mono">Java</span></div>
+<h3><a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin">Adoptium bot accounts leaked release secrets</a></h3>
+<p>On December 24 two bot accounts for Eclipse Temurin, a widely used Java build, pushed workflows that printed secrets into public logs. A marketplace listing pointed to an outside download host for about four minutes. StepSecurity had seen no new packages in the apt repository as of 16:15 UTC that day.</p>
+<p class="do"><strong>Do</strong>Pause installs and upgrades from <code>packages.adoptium.net</code> over apt until Adoptium confirms it is clean. Verify any Temurin 17.0.21.1+2 Linux x64 download from that day.</p>
+<div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin">StepSecurity</a></div>
+</article>
+
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag mono">Research</span><span class="tag mono">Model files</span></div>
+<h3><a href="https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html">Over 40 Hugging Face repositories were built to probe AI services</a></h3>
+<p>JFrog found model repositories with malicious pickle files, broken SafeTensors files and requests aimed at internal services and cloud metadata. The apparent target was a service that downloads and processes user-supplied LoRA models. The goal of the campaign is not clear.</p>
+<p class="do"><strong>Do</strong>If your app loads models that users point to, refuse pickle formats, check the exact bytes you load, and block that worker from internal addresses and cloud metadata.</p>
+<div class="sources">Sources: <a href="https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html">The Hacker News</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag high">Active attack</span><span class="tag mono">PaperCut</span></div>
+<h3><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html">PaperCut reports AI-built zero-day attacks</a></h3>
+<p>Flaws in internet-facing NG and MF print servers are being exploited, and fixes are not due until December 28 at 23:00 UTC. Block public access to those servers now and check for unknown accounts.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag mono">Worth reading</span></div>
+<h3><a href="https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/">Projects have fixed about a quarter of AI scanner reports</a></h3>
+<p>SecurityWeek says maintainers have patched roughly a quarter of more than 85,000 reports from Anthropic&#8217;s OSS Scanner since October. These are figures about a vendor&#8217;s own tool, and we could read only the article&#8217;s summary.</p>
+</div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Search lockfiles and images for bad <code>adalflow</code> versions.</li>
+<li>Upgrade Argo CD.</li>
+<li>Check anacron versions on Debian testing, unstable and Ubuntu 26.10.</li>
+<li>Update <code>@convex-dev/auth</code> to 0.0.100.</li>
+<li>Update Pods, and check checkout page scripts.</li>
+<li>Cut public access to PaperCut servers.</li>
+</ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159443">CVE-2026-159443</a><span class="meta">facileManager before 6.0.11 · 10.0 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159562">CVE-2026-159562</a><span class="meta">Argo CD before 3.4.19, 3.5.13, 3.6.7 · 9.4 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159564">CVE-2026-159564</a><span class="meta">Argo CD before 3.4.19, 3.5.13, 3.6.7 · 9.4 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159568">CVE-2026-159568</a><span class="meta">Argo CD before 3.4.19, 3.5.13, 3.6.7 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159417">CVE-2026-159417</a><span class="meta">Convex Auth before 0.0.99 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159420">CVE-2026-159420</a><span class="meta">Convex Auth before 0.0.100 · 9.1 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159421">CVE-2026-159421</a><span class="meta">Convex Auth 0.0.25 to before 0.0.98 · 9.1 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159427">CVE-2026-159427</a><span class="meta">rpc-websockets before 10.0.5 · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159428">CVE-2026-159428</a><span class="meta">JsSIP before 3.14.2 · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159430">CVE-2026-159430</a><span class="meta">phpRedisAdmin up to 1.29.0 · 8.6 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159651">CVE-2026-159651</a><span class="meta">anacron 2.3-46 to 2.3-53 · 7.0 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105952">CVE-2026-105952</a><span class="meta">Pods before 3.3.9.3 · not scored</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105954">CVE-2026-105954</a><span class="meta">Pods before 3.3.9.3 · not scored</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159123">CVE-2026-159123</a><span class="meta">Apache Commons Lang before 3.21.0 · not scored</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159125">CVE-2026-159125</a><span class="meta">Apache Commons Lang before 3.21.0 · not scored</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159126">CVE-2026-159126</a><span class="meta">Apache Commons Lang before 3.21.0 · not scored</span></li>
+</ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 25, 2026 04:34 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/commit/"><small>Also from Fit to Prompt</small><strong>Fit to Commit</strong><span>The daily Claude Code briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
