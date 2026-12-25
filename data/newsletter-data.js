@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-24",
-        lastPuzzleType: "scramble",
-        puzzleHistory: ["acronym", "scramble"]
+        lastUpdated: "2026-12-25",
+        lastPuzzleType: "wordsearch",
+        puzzleHistory: ["acronym", "scramble", "wordsearch"]
     },
     issues: [
+        {
+            date: "2026-12-25",
+            volume: 1,
+            issueNumber: 185,
+            title: "Claude Now Leads About Half of Anthropic\u2019s AI Research",
+            description: "Daily AI news roundup - December 25, 2026. Claude now leads about half of Anthropic's AI research, a case for OpenAI's poet agents, a chip export bill heads to the president, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-25.html",
+            storyCount: 20,
+            puzzleType: "wordsearch"
+        },
         {
             date: "2026-12-24",
             volume: 1,
