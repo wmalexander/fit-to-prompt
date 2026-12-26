@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WordPress upload plugins are being mass-attacked, and Adminer has a critical fix | Fit to Patch No. 53, December 26, 2026</title>
+  <meta name="description" content="A web shell campaign against WordPress upload plugins, a login-page code execution flaw in Adminer, and authentik login bypasses lead today.">
+  <meta property="og:title" content="Fit to Patch No. 53: WordPress upload plugins are being mass-attacked, and Adminer has a critical fix">
+  <meta property="og:description" content="A web shell campaign against WordPress upload plugins, a login-page code execution flaw in Adminer, and authentik login bypasses lead today.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-26.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Saturday, December 26, 2026</span>
+        <span>No. 53</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>An attacker is mass-scanning WordPress sites for file upload plugin flaws and planting web shells.</li>
+<li>Adminer 6.3.4 closes a hole that lets a visitor run code from the login page, and the Docker image lagged behind.</li>
+<li>authentik and Proxmox have critical access flaws with fixes available.</li>
+<li>On WordPress multisite, update WP Database Backup and Migrate Guru so subsite admins cannot copy the network.</li>
+</ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-15748</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/">A mass campaign is planting web shells through WordPress upload plugins</a></h3>
+<p>Censys found an attacker’s own files showing scans of more than 351,000 sites for Drag and Drop Multiple File Upload for Contact Form 7, then Forminator and File Manager. The requests need no login. Web shells landed on a small number of sites, and many targets were already patched. The CVEs are not new and are not in CISA’s exploited catalog; the in-the-wild evidence is Censys’s. Some of the scanners carry traces of OpenCode, an AI coding agent.</p>
+<p class="do"><strong>Do</strong>Update Forminator to 1.56.2 or later and Drag and Drop Multiple File Upload for Contact Form 7 past 1.3.9.7. Update File Manager or remove it. Then look for unfamiliar PHP and .htaccess files in upload folders and in wp-content.</p>
+<div class="sources">Sources: <a href="https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/">Censys research</a> · <a href="https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-15748">NVD 2026-15748</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5718">NVD 2026-5718</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag crit">Critical</span><span class="tag mono">No CVE yet</span><span class="tag mono">PHP</span></div>
+<h3><a href="https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p">Adminer lets a visitor run code from the login page; update to 6.3.4</a></h3>
+<p>Every release through 6.3.3 is affected when the PDO PostgreSQL driver is present, even if you only use MySQL. The maintainer rates it 9.8 and published a working proof of concept. No real attacks had been reported. The Hacker News found that the official Docker image’s <code>latest</code> tag still pointed at 6.3.2 on December 25.</p>
+<p class="do"><strong>Do</strong>Replace every copy with 6.3.4, including renamed ones, or take the login page off the internet. On Docker, check the version inside the running container. Search logs for <code>%00</code> in the <code>db</code> parameter.</p>
+<div class="sources">Sources: <a href="https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p">Adminer advisory</a> · <a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html">The Hacker News</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 9.4</span><span class="tag mono">CVE-2026-160087</span><span class="tag mono">authentik</span></div>
+<h3><a href="https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p">authentik fixes two ways around its login</a></h3>
+<p>With nginx forward auth, crafted paths let a visitor with no account reach protected apps (9.3). Separately, a federated token source could obtain tokens as an existing user by choosing that username (9.4).</p>
+<p class="do"><strong>Do</strong>Upgrade authentik and its outposts to 2026.5.9 or 2026.8.7.</p>
+<div class="sources">Sources: <a href="https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p">Forward auth advisory</a> · <a href="https://github.com/goauthentik/authentik/security/advisories/GHSA-6v2c-352p-ghmw">Token advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160086">NVD 2026-160086</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160087">NVD 2026-160087</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag crit">CVSS 9.4</span><span class="tag mono">CVE-2026-157312</span><span class="tag mono">Proxmox</span></div>
+<h3><a href="https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root">A Proxmox container console can give root on the host</a></h3>
+<p>A user who can open one container’s SPICE console, with a shell inside it, can run commands as root on the host. StepSecurity reproduced the memory corruption and found no reports of attacks.</p>
+<p class="do"><strong>Do</strong>Update <code>spiceterm</code> to 3.4.3 on Proxmox VE 9. Version 8 is out of support, so plan the upgrade and limit console access.</p>
+<div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root">StepSecurity analysis</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157312">NVD</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Multisite</span><span class="tag mono">CVE-2026-155922</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155922">Subsite admins could copy a whole multisite network</a></h3>
+<p>WP Database Backup before 7.18 lets a subsite administrator download the entire network database, including password hashes, or drop its tables. Migrate Guru before 6.86 shows them the network’s migration key, which is enough to copy the database and files. Single-site installs are not affected by the Migrate Guru flaw. NVD has not scored either one.</p>
+<p class="do"><strong>Do</strong>Update to WP Database Backup 7.18 and Migrate Guru 6.86. If you do not fully trust subsite admins, change database logins and review recent migrations.</p>
+<div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155922">NVD 2026-155922</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137780">NVD 2026-137780</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag high">CVSS 8.7</span><span class="tag mono">CVE-2026-160083</span><span class="tag wp">WooCommerce</span></div>
+<h3><a href="https://wordpress.org/plugins/moyasar/#developers">Moyasar payments could mark unpaid orders as paid</a></h3>
+<p>Versions before 8.4.4 do not check the amount or reuse of a payment ID, so a cheap payment can settle an expensive order. Update, then compare paid orders with what you received. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160083">NVD</a></p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag mono">Email abuse</span><span class="tag wp">Kadence Blocks</span></div>
+<h3><a href="https://wordpress.org/plugins/kadence-blocks/#developers">Kadence Blocks forms could send email to anyone</a></h3>
+<p>Before 3.9.5, a Contributor could set up a form in an unpublished draft and use your site to email any address. NVD also lists a stored script flaw for editor-level users. Update to 3.9.5.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">CVSS 8.7</span><span class="tag mono">CVE-2023-54429</span><span class="tag mono">CVE-2022-51037</span></div>
+<h3><a href="https://github.com/http-party/node-http-proxy/issues/1647">node-fetch and http-proxy crash bugs now have CVE numbers</a></h3>
+<p>One request with a <code>Trailer</code> header can crash a Node.js process that proxies through <code>http-proxy</code> 0.5.10 to 1.18.1. A hostile server or redirect can crash an app using <code>node-fetch</code> 3.0.0 to 3.3.2. The bugs are older, but the CVEs are new, so scanners may start flagging them. npm’s latest releases, 1.18.1 and 3.3.2, are both in the affected ranges.</p>
+<p class="do"><strong>Do</strong>Run <code>npm ls http-proxy node-fetch</code>. Strip the <code>Trailer</code> header before it reaches the proxy, do not follow redirects from untrusted servers without error handling, and consider Node’s built-in <code>fetch</code>.</p>
+<div class="sources">Sources: <a href="https://github.com/http-party/node-http-proxy/issues/1647">http-proxy issue</a> · <a href="https://github.com/node-fetch/node-fetch/issues/1616">node-fetch issue</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2023-54429">NVD 2023-54429</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2022-51037">NVD 2022-51037</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-160131</span></div>
+<h3><a href="https://github.com/smenikdov/libreoffice-convert/releases/tag/v1.0.6">A LibreOffice converter package can run shell commands</a></h3>
+<p><code>@smenikdov/libreoffice-convert</code> before 1.0.6 passes the output folder and format to a shell. Update to 1.0.6 and never build either from user input. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160131">NVD</a></p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag mono">Status</span></div>
+<h3><a href="https://nodejs.org/en/blog/vulnerability">No new Node.js, React or Next.js project advisories</a></h3>
+<p>Our feeds showed no new advisories from those projects today. The latest entry on the Node.js vulnerability blog is still December 9.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">mTLS</span><span class="tag mono">wolfSSL</span></div>
+<h3><a href="https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html">wolfSSL had three ways past client certificate checks</a></h3>
+<p>A researcher showed all three against nginx built with wolfSSL and client verification on. None has a CVE, so scanners that track CVEs may miss them. No attacks were reported, and the post says nothing about nginx built with OpenSSL.</p>
+<p class="do"><strong>Do</strong>If wolfSSL checks client certificates for you, move to 5.9.6, rebuild static binaries and restart the services.</p>
+<div class="sources">Sources: <a href="https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html">The Hacker News</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag crit">CVSS 9.1</span><span class="tag mono">CVE-2026-160082</span><span class="tag mono">Go</span></div>
+<h3><a href="https://github.com/jackc/pgx/security/advisories/GHSA-w722-7wvf-5whx">Go’s pgx driver could accept a fake PostgreSQL server</a></h3>
+<p>With <code>sslmode=verify-ca</code> and no root certificate, versions 5.0.0 up to 5.14.0 accept any publicly trusted certificate. Update to 5.14.0 or set your root certificate. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160082">NVD</a></p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag high">Card skimming</span></div>
+<h3><a href="https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html">A clothing retailer’s checkout was skimmed for six weeks</a></h3>
+<p>Supré says more than 32,000 customers may be affected. Researchers tie the wider wave to changed third-party scripts and Tag Manager containers that pull code over WebRTC. Review every outside script on checkout pages.</p>
+</div>
+<div class="brief">
+<div class="tags"><span class="tag mono">Follow-up</span><span class="tag mono">Java</span></div>
+<h3><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html">A leaked Adoptium key signed an altered Temurin listing</a></h3>
+<p>A marketplace link for a Temurin 17 build pointed at an outside host for about four minutes. No release file was found changed, and the listing kept the real checksum. Verify checksums on JDK downloads.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+<article class="card">
+<div class="tags"><span class="tag high">CVSS 7.4</span><span class="tag mono">CVE-2026-156665</span><span class="tag mono">Prompt injection</span></div>
+<h3><a href="https://discuss.elastic.co/t/kibana-9-5-9-security-update-esa-2026-v2cv-xwfv/392680">Planted text can steer Kibana’s AI agent</a></h3>
+<p>Content in ingested data can make Agent Builder take actions with the asking user’s access. With the alert analysis workflow attached to detection rules, nobody has to ask. Kibana 9.5.0 to 9.5.8 with an AI connector is affected. Elastic rates it 6.8, or 7.4 with alert analysis on.</p>
+<p class="do"><strong>Do</strong>Upgrade to 9.5.9. Elastic says there is no workaround and that its Serverless service is already fixed.</p>
+<div class="sources">Sources: <a href="https://discuss.elastic.co/t/kibana-9-5-9-security-update-esa-2026-v2cv-xwfv/392680">Elastic advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156665">NVD</a></div>
+</article>
+<div class="brief">
+<div class="tags"><span class="tag mono">Worth reading</span></div>
+<h3><a href="https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/">AI pentest tools turned on policy groups and WordPress</a></h3>
+<p>Acronis describes a campaign that used AI testing platforms for reconnaissance and exploit attempts while a person picked targets and reviewed the output. We relied on The Hacker News’s summary of the report.</p>
+</div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Update Forminator and the Contact Form 7 upload plugin, then check upload folders for web shells.</li>
+<li>Find every Adminer copy and move it to 6.3.4 or off the internet.</li>
+<li>Upgrade authentik to 2026.5.9 or 2026.8.7 and Proxmox spiceterm to 3.4.3.</li>
+<li>On multisite, update WP Database Backup to 7.18 and Migrate Guru to 6.86.</li>
+<li>WooCommerce with Moyasar: update to 8.4.4 and reconcile paid orders.</li>
+<li>Upgrade self-managed Kibana 9.5 to 9.5.9.</li>
+</ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-15748">CVE-2026-15748</a><span class="meta">Forminator through 1.56.1 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5718">CVE-2026-5718</a><span class="meta">Drag and Drop Upload for CF7 through 1.3.9.7 · 8.1 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160087">CVE-2026-160087</a><span class="meta">authentik before 2026.5.9, 2026.8.7 · 9.4 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160086">CVE-2026-160086</a><span class="meta">authentik before 2026.5.9, 2026.8.7 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157312">CVE-2026-157312</a><span class="meta">Proxmox spiceterm before 3.4.3 · 9.4 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155922">CVE-2026-155922</a><span class="meta">WP Database Backup before 7.18 · not scored</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137780">CVE-2026-137780</a><span class="meta">Migrate Guru before 6.86 · not scored</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160083">CVE-2026-160083</a><span class="meta">Moyasar Payments before 8.4.4 · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-54429">CVE-2023-54429</a><span class="meta">http-proxy 0.5.10 to 1.18.1 · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-51037">CVE-2022-51037</a><span class="meta">node-fetch 3.0.0 to 3.3.2 · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160131">CVE-2026-160131</a><span class="meta">libreoffice-convert before 1.0.6 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160082">CVE-2026-160082</a><span class="meta">pgx 5.0.0 before 5.14.0 · 9.1 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156665">CVE-2026-156665</a><span class="meta">Kibana 9.5.0 to 9.5.8 · 7.4 v3.1</span></li>
+</ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 26, 2026 04:40 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/commit/"><small>Also from Fit to Prompt</small><strong>Fit to Commit</strong><span>The daily Claude Code briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

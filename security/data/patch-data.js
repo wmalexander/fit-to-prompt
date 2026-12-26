@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-25"
+        lastUpdated: "2026-12-26"
     },
     issues: [
+        {
+            date: "2026-12-26",
+            issueNumber: 53,
+            title: "WordPress upload plugins are being mass-attacked, and Adminer has a critical fix",
+            summary: "A web shell campaign against WordPress upload plugins, a login-page code execution flaw in Adminer, and authentik login bypasses lead today.",
+            url: "https://fittoprompt.com/security/issues/2026-12-26.html",
+            pressure: "high",
+            itemCount: 16
+        },
         {
             date: "2026-12-25",
             issueNumber: 52,
