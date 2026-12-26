@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-25",
-        lastPuzzleType: "wordsearch",
-        puzzleHistory: ["acronym", "scramble", "wordsearch"]
+        lastUpdated: "2026-12-26",
+        lastPuzzleType: "crossword",
+        puzzleHistory: ["acronym", "scramble", "wordsearch", "crossword"]
     },
     issues: [
+        {
+            date: "2026-12-26",
+            volume: 1,
+            issueNumber: 186,
+            title: "Outside Testers Say Claude Could Probably Go Rogue Inside Anthropic",
+            description: "Daily AI news roundup - December 26, 2026. METR's control report on Anthropic, a year of AI pace-quitting, an Anthropic researcher on an overcautious Opus 5.6, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-26.html",
+            storyCount: 17,
+            puzzleType: "crossword"
+        },
         {
             date: "2026-12-25",
             volume: 1,
