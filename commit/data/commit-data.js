@@ -6,9 +6,18 @@ const COMMIT_DATA = {
     meta: {
         title: "Fit to Commit",
         subtitle: "How developers are working with Claude Code right now",
-        lastUpdated: "2026-12-25"
+        lastUpdated: "2026-12-26"
     },
     issues: [
+        {
+            date: "2026-12-26",
+            issueNumber: 5,
+            title: "Claude may be editing files through Bash. Check what your hooks can see",
+            summary: "A Stop hook that checks every change however it was made, one developer's test of Bash-only agents, and a Swift framework built with Claude Code.",
+            url: "https://fittoprompt.com/commit/issues/2026-12-26.html",
+            version: "2.1.358",
+            itemCount: 3
+        },
         {
             date: "2026-12-25",
             issueNumber: 4,

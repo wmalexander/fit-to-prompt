@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude may be editing files through Bash. Check what your hooks can see | Fit to Commit No. 5, December 26, 2026</title>
+  <meta name="description" content="A Stop hook that checks every change however it was made, one developer's test of Bash-only agents, and a Swift framework built with Claude Code.">
+  <meta property="og:title" content="Fit to Commit No. 5: Claude may be editing files through Bash. Check what your hooks can see">
+  <meta property="og:description" content="A Stop hook that checks every change however it was made, one developer's test of Bash-only agents, and a Swift framework built with Claude Code.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/commit/issues/2026-12-26.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/commit.css">
+  <script src="../assets/commit.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/commit</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">$_</div>
+        <h1>Fit to <span>Commit</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Saturday, December 26, 2026</span>
+        <span>No. 5</span>
+        <span class="pressure normal">Claude Code 2.1.358</span>
+      </div>
+    </header>
+
+    <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>Claude can change files with shell commands, so a hook that watches only <code>Edit|Write</code> can miss changes.</li>
+<li>A short <code>Stop</code> hook checks your working tree once per turn, whatever made the edit.</li>
+<li>One developer found their agent passed the same small tasks with only Bash, using fewer input tokens.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="try-this">
+          <div class="block-head"><span class="num">01</span><h2>Try this today</h2><p>One technique you can use in the next ten minutes</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Hooks</span><span class="tag mono">Stop</span></div>
+<h3><a href="https://code.claude.com/docs/en/hooks-guide">Check the working tree once per turn, not only after the Edit tool</a></h3>
+<p>A hook that matches only <code>Edit|Write</code> never sees a file that Claude changed with a shell command. The hooks guide says that if a hook must see every change, add a <code>Stop</code> hook that scans the working tree. This small one runs Git's check for trailing whitespace and leftover conflict markers, and sends any findings back to Claude to fix. It needs <code>jq</code>.</p>
+<pre class="snippet"><code># merge into .claude/settings.json in your repo
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git status &gt;/dev/null 2&gt;&amp;1 || exit 0; jq -e .stop_hook_active &gt;/dev/null &amp;&amp; exit 0; out=$(git diff --check HEAD) || { echo \"$out\" &gt;&amp;2; exit 2; }"
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+<p>Exit code 2 keeps Claude working and hands it the message. The <code>stop_hook_active</code> test lets the turn end on the second try, so the hook cannot loop on something Claude cannot fix. It skips new untracked files, and it assumes the repository has at least one commit. Swap in your own linter or test command once it works.</p>
+<p class="do"><strong>Do</strong>Add the hook, run <code>/hooks</code> to confirm it loaded, and look at your other hooks for matchers that list only <code>Edit|Write</code>.</p>
+<div class="sources">Sources: <a href="https://code.claude.com/docs/en/hooks-guide">Docs: hooks guide</a> · <a href="https://code.claude.com/docs/en/hooks">Docs: hooks reference</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="in-the-wild">
+          <div class="block-head"><span class="num">02</span><h2>In the wild</h2><p>How developers are actually working, and what they are arguing about</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag med">Discussion</span><span class="tag mono">100 points</span></div>
+<h3><a href="https://ytimesy.com/blog/bash-only">One developer removed the read, write and edit tools from their agent</a></h3>
+<p>The author of ytimesy, an open source coding agent, ran ten small editing tasks on four models with and without file tools. All 240 runs passed, and Bash alone used 20 to 38% fewer input tokens. For Opus 5.6 the average fell from 21,064 to 16,945. In the author's own Claude Code history since December 21, Opus 5.6 made 1,540 file edits through Bash and 5 with the edit tool.</p>
+<p>Keep the limits in mind. The tasks were small, the test ran on the author's own agent rather than Claude Code, and it is one person's history. In the <a href="https://news.ycombinator.com/item?id=51055600">Hacker News thread</a>, commenters argue that separate tools make permissions easier to manage, that that much shell freedom calls for a VM, and that token savings say little about the quality of the work.</p>
+<p>You can run a similar comparison with <code>claude --tools "Bash,Edit,Read"</code> against <code>claude --tools "Bash"</code> on the same task in two separate worktrees. The flag limits built-in tools only, not MCP tools. Before dropping the file tools, note that the docs say <code>Read</code> and <code>Edit</code> deny rules cover only some Bash commands.</p>
+<p class="do"><strong>Do</strong>If you rely on deny rules to protect files, <a href="https://code.claude.com/docs/en/sandboxing">turn on the sandbox</a> for limits the operating system enforces.</p>
+<div class="sources">Sources: <a href="https://ytimesy.com/blog/bash-only">ytimesy: Bash is the only tool a coding agent needs</a> · <a href="https://news.ycombinator.com/item?id=51055600">Discussion</a> · <a href="https://code.claude.com/docs/en/cli-reference">Docs: CLI reference</a> · <a href="https://code.claude.com/docs/en/permissions">Docs: permissions</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="tools">
+          <div class="block-head"><span class="num">03</span><h2>Tools, talks &amp; plugins</h2><p>New things to install or watch, with a skeptical eye</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag low">Show HN</span><span class="tag mono">Proof of concept</span></div>
+<h3><a href="https://github.com/cl3m/swift-native">Swift Native: SwiftUI-style code for iOS and Android, built with Claude Code</a></h3>
+<p>This experiment renders Swift views as native controls on both platforms through React Native's renderer, and reloads them on save while keeping state. The developer says Claude Code built it and is unsure it is worth pushing further, with full SwiftUI parity probably a long way off. In the <a href="https://news.ycombinator.com/item?id=51049676">thread</a>, one commenter finds the reload too slow and another says the Android screens look like iOS. Read it as an example of how far an agent-built prototype can get, not as something to ship on.</p>
+<div class="sources">Sources: <a href="https://github.com/cl3m/swift-native">Repository</a> · <a href="https://news.ycombinator.com/item?id=51049676">Discussion</a></div>
+</article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="col-side">
+        <section class="subscribe" id="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with what shipped and one thing to try.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittocommit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittocommit', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Search your hook settings for <code>Edit|Write</code> matchers.</li>
+<li>Add the <code>Stop</code> hook and check it with <code>/hooks</code>.</li>
+<li>Review which files your deny rules are meant to protect.</li>
+          </ul>
+        </section>
+
+        <section class="side-box" id="versions">
+          <h2>Current versions</h2>
+          <ul class="ledger">
+<li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code 2.1.358</a><span class="meta">Dec 23 · Windows <code>rm</code> checks in auto mode</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.358">Agent SDK (TypeScript) 0.3.358</a><span class="meta">Dec 23 · matches Claude Code 2.1.358</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205">Agent SDK (Python) 0.2.205</a><span class="meta">Dec 23</span></li>
+          </ul>
+          <p class="fine">No new releases today. No stable releases from Codex CLI, Gemini CLI or Cursor in this window.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/security/"><small>Also from Fit to Prompt</small><strong>Fit to Patch</strong><span>The daily web security briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this issue is made: candidates come from the Claude Code changelog and docs, Anthropic, the Agent SDK repos, practitioner blogs, Hacker News, YouTube and the release feeds of other coding agents. Every command, flag, setting and version named here was checked against the release notes, the Claude Code docs or the installed CLI on Dec 26, 2026 05:24 ET. Benchmark figures are the vendor's own.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All issues</a> · Fit to Commit is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
