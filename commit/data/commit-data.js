@@ -6,9 +6,18 @@ const COMMIT_DATA = {
     meta: {
         title: "Fit to Commit",
         subtitle: "How developers are working with Claude Code right now",
-        lastUpdated: "2026-12-26"
+        lastUpdated: "2026-12-27"
     },
     issues: [
+        {
+            date: "2026-12-27",
+            issueNumber: 6,
+            title: "Opus 5.6 acting overcautious? Audit the instructions it keeps reading",
+            summary: "A one-command audit of your instruction files, a big Hacker News thread about Opus 5.6 changing code unasked, and two takes on keeping up with agent output.",
+            url: "https://fittoprompt.com/commit/issues/2026-12-27.html",
+            version: "2.1.358",
+            itemCount: 4
+        },
         {
             date: "2026-12-26",
             issueNumber: 5,

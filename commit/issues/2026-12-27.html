@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opus 5.6 acting overcautious? Audit the instructions it keeps reading | Fit to Commit No. 6, December 27, 2026</title>
+  <meta name="description" content="A one-command audit of your instruction files, a big Hacker News thread about Opus 5.6 changing code unasked, and two takes on keeping up with agent output.">
+  <meta property="og:title" content="Fit to Commit No. 6: Opus 5.6 acting overcautious? Audit the instructions it keeps reading">
+  <meta property="og:description" content="A one-command audit of your instruction files, a big Hacker News thread about Opus 5.6 changing code unasked, and two takes on keeping up with agent output.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/commit/issues/2026-12-27.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/commit.css">
+  <script src="../assets/commit.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/commit</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">$_</div>
+        <h1>Fit to <span>Commit</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Sunday, December 27, 2026</span>
+        <span>No. 6</span>
+        <span class="pressure normal">Claude Code 2.1.358</span>
+      </div>
+    </header>
+
+    <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Run <code>/doctor prompt-audit</code> to find outdated or conflicting instructions that Claude is still reading.</li>
+<li>A busy Hacker News thread has users saying Opus 5.6 removed or refused work, so check diffs for deletions.</li>
+<li>Greptile's CEO discusses which changes can merge without a human, and developers compare notes on staying in the loop.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="try-this">
+          <div class="block-head"><span class="num">01</span><h2>Try this today</h2><p>One technique you can use in the next ten minutes</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">CLAUDE.md</span><span class="tag mono">v2.1.283+</span></div>
+<h3><a href="https://code.claude.com/docs/en/memory#audit-your-instruction-files">Have Claude audit its own instruction files</a></h3>
+<p>Anthropic's Sholto Douglas, <a href="https://simonwillison.net/2026/Dec/26/sholto-douglas/">quoted by Simon Willison</a>, says Claude 5.6 is too paranoid about rules and guardrails. His advice is to regularly clean out the rules it makes for itself, and to have it check that it is not over-complying with a constraint you mentioned in passing.</p>
+<p>Claude Code has a command for part of that job. The docs say the prompt audit looks for instructions written for older models, references to files or commands that do not exist, and files that contradict each other. It reports findings with proposed edits and changes nothing until you ask. By default it covers your <code>CLAUDE.md</code> and <code>AGENTS.md</code> files, plus the rules, skills, commands, subagents and output styles under <code>.claude/</code> and <code>~/.claude/</code>.</p>
+<pre class="snippet"><code># inside a Claude Code session, at your repo root
+/doctor prompt-audit
+
+# or audit a single file or folder
+/doctor prompt-audit .claude/skills/deploy
+
+# then read the notes Claude has saved for itself
+/memory</code></pre>
+<p>The list of files the audit covers by default does not include auto memory, which is where Claude keeps notes on your corrections and your project. Open it with <code>/memory</code> and delete anything stale or stricter than you meant.</p>
+<p class="do"><strong>Do</strong>Run the audit, apply only the edits you agree with, and check the result with <code>git diff</code>. Files under <code>~/.claude/</code> may not be in Git, so back them up first.</p>
+<div class="sources">Sources: <a href="https://code.claude.com/docs/en/memory#audit-your-instruction-files">Docs: audit your instruction files</a> · <a href="https://code.claude.com/docs/en/memory#auto-memory">Docs: auto memory</a> · <a href="https://simonwillison.net/2026/Dec/26/sholto-douglas/">Simon Willison: quoting Sholto Douglas</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="in-the-wild">
+          <div class="block-head"><span class="num">02</span><h2>In the wild</h2><p>How developers are actually working, and what they are arguing about</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag med">Discussion</span><span class="tag mono">Hacker News</span></div>
+<h3><a href="https://news.ycombinator.com/item?id=51062162">"If using Opus 5.6, check your projects and skills with a different provider"</a></h3>
+<p>This thread drew hundreds of points and comments on Saturday. These are individual reports, not measurements. One commenter says Claude ripped out a working, long-standing authentication mechanism that had nothing to do with the request. Another says it refused features as out of scope. A third now runs it read only with an outside audit, and still finds it very useful that way.</p>
+<p>Others push back. Some call this a problem seen in other frontier models too, one reports a similar silent removal by a competing model, and many say the real safeguard is reading every changed line before you commit. A member of the Claude Code team asked the person with the authentication report to run <code>/feedback</code> in that session and reply with the ID. That shares the transcript with Anthropic, so skip it if the session holds anything private.</p>
+<p class="do"><strong>Do</strong>Before committing agent work, run <code>git diff --stat</code> and read every removal you did not ask for. To see whether your own setup is causing odd behavior, retry the task with <code>claude --safe-mode</code>, which starts with your customizations disabled.</p>
+<div class="sources">Sources: <a href="https://news.ycombinator.com/item?id=51062162">Hacker News discussion</a> · <a href="https://code.claude.com/docs/en/cli-reference">Docs: CLI reference</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag low">Podcast</span><span class="tag mono">Code review</span></div>
+<h3><a href="https://latent.space/p/greptile/">Which changes should merge without a human?</a></h3>
+<p>Latent Space asks Daksh Gupta, CEO of the review tool Greptile, which changes they would let through today. The answer depends a lot on whether the diff touches billing. The episode also covers what a bad review comment costs when an agent acts on it. Greptile reports that its $1 review tier caught 69.8% of severe and critical bugs on its own benchmark, which still leaves about three in ten.</p>
+<p class="do"><strong>Do</strong>Test your own reviewer. <code>/eval-builder</code> (public beta, Claude subscription) checks which of your repo's past bugs <code>/code-review</code> would have caught.</p>
+<div class="sources">Sources: <a href="https://latent.space/p/greptile/">Latent Space: The death of human code review?</a> · <a href="https://code.claude.com/docs/en/eval-builder">Docs: eval-builder</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag low">Ask HN</span><span class="tag mono">Habits</span></div>
+<h3><a href="https://news.ycombinator.com/item?id=51028081">"I literally forget what I did yesterday"</a></h3>
+<p>A developer says that relying on summaries leaves too little time with the problem, and asks how others cope. Replies suggest writing specs, diagrams and decision records yourself before the agent starts, keeping a handoff file, journaling on paper, and taking at least one day a week fully offline. Some advise using AI as little as the job allows.</p>
+<p class="do"><strong>Do</strong>On your next feature, write the acceptance criteria yourself, then ask Claude to record what it did in a progress file you read tomorrow.</p>
+<div class="sources">Sources: <a href="https://news.ycombinator.com/item?id=51028081">Ask HN: How are you staying sane with agentic coding?</a></div>
+</article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="col-side">
+        <section class="subscribe" id="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with what shipped and one thing to try.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittocommit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittocommit', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Run <code>/doctor prompt-audit</code> in your main repo.</li>
+<li>Open <code>/memory</code> and delete stale notes.</li>
+<li>Read the removals in your next agent diff.</li>
+          </ul>
+        </section>
+
+        <section class="side-box" id="versions">
+          <h2>Current versions</h2>
+          <ul class="ledger">
+            <li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code 2.1.358</a><span class="meta">Dec 23 · Windows <code>rm</code> checks in auto mode</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.358">Agent SDK (TypeScript) 0.3.358</a><span class="meta">Dec 23 · matches Claude Code 2.1.358</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205">Agent SDK (Python) 0.2.205</a><span class="meta">Dec 23</span></li>
+          </ul>
+          <p class="fine">Quiet Sunday: no new Claude Code releases, and nothing notable from Codex CLI, Gemini CLI or Cursor.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/security/"><small>Also from Fit to Prompt</small><strong>Fit to Patch</strong><span>The daily web security briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this issue is made: candidates come from the Claude Code changelog and docs, Anthropic, the Agent SDK repos, practitioner blogs, Hacker News, YouTube and the release feeds of other coding agents. Every command, flag, setting and version named here was checked against the release notes, the Claude Code docs or the installed CLI on Dec 27, 2026 05:18 ET. Benchmark figures are the vendor's own.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All issues</a> · Fit to Commit is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
