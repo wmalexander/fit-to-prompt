@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A PHP sign-on library can accept forged signatures, so check yours | Fit to Patch No. 54, December 27, 2026</title>
+  <meta name="description" content="A forged-signature flaw in xmlseclibs, leaked CI secrets at Open Mercato and an unreleased Socket.IO crash fix lead today.">
+  <meta property="og:title" content="Fit to Patch No. 54: A PHP sign-on library can accept forged signatures, so check yours">
+  <meta property="og:description" content="A forged-signature flaw in xmlseclibs, leaked CI secrets at Open Mercato and an unreleased Socket.IO crash fix lead today.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-27.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Sunday, December 27, 2026</span>
+        <span>No. 54</span>
+        <span class="pressure elevated">Patch pressure: Elevated</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>xmlseclibs, a PHP library behind many single sign-on setups, can accept forged signatures if its key is empty; update to 3.2.1 or 5.0.3.</li>
+<li>A compromised Open Mercato maintainer account exposed 32 CI secrets, so pause automatic updates of its npm packages.</li>
+<li>A Socket.IO server can be crashed without logging in, and the newest 6.x release does not yet include the fix.</li>
+<li>WordPress owners should update miniOrange OTP, Real Cookie Banner, Elementor, Media Library Assistant and JetBackup.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+<article class="card wide">
+  <div class="tags"><span class="tag crit">CVSS 9.1</span><span class="tag mono">CVE-2026-160417</span><span class="tag wp">PHP</span></div>
+  <h3><a href="https://github.com/robrichards/xmlseclibs/security/advisories/GHSA-mwcm-wf7h-hmgq">A PHP signature library can accept forged XML when the key is empty</a></h3>
+  <p>xmlseclibs checks XML signatures, and SAML single sign-on libraries build on it. It accepted an empty HMAC key, so anyone could create a signature that passed. Versions up to 3.2.0 also accept a key that was never loaded. The maintainer says apps that always load a non-empty secret, certificate or public key are not affected, and there is no report of attacks.</p>
+  <p class="do"><strong>Do</strong>Run <code>composer why robrichards/xmlseclibs</code>. Update to 3.2.1 or 5.0.3. There is no fixed 4.x release, and OneLogin php-saml 4.6.0 requires 4.x, so if you are held there, confirm a certificate is always loaded before verification.</p>
+  <div class="sources">Sources: <a href="https://github.com/robrichards/xmlseclibs/security/advisories/GHSA-mwcm-wf7h-hmgq">Maintainer advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160417">NVD 160417</a></div>
+</article>
+<article class="card wide">
+  <div class="tags"><span class="tag high">Active incident</span><span class="tag mono">npm</span><span class="tag mono">GitHub Actions</span></div>
+  <h3><a href="https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm">An Open Mercato maintainer account printed 32 CI secrets into public logs</a></h3>
+  <p>On December 26, an account with write access opened short-lived pull requests in six Open Mercato repositories. Their workflows printed stored secrets, including npm publish tokens and signing keys, encoded so GitHub did not mask them. An attacker pull request was also published to npm as preview build <code>0.22.0-pr3162.8764</code> of <code>cezar-cli</code>, <code>cezar-run</code> and <code>@open-mercato/cezar</code>, with valid provenance. StepSecurity had not confirmed the account was contained.</p>
+  <p class="do"><strong>Do</strong>If you use <code>@open-mercato/*</code>, <code>cezar-cli</code>, <code>cezar-run</code> or <code>loredesk</code>, pause automatic updates, stay on reviewed pinned versions and avoid that preview build. Hold Cezar desktop app updates too.</p>
+  <div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm">StepSecurity</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+<article class="card">
+  <div class="tags"><span class="tag high">Account takeover</span><span class="tag mono">CVE-2026-100743</span><span class="tag wp">WordPress</span></div>
+  <h3><a href="https://wpscan.com/vulnerability/4b742ed7-6b9c-4072-9d85-60ba38bc2f2a/">miniOrange OTP login could send a victim’s code to an attacker</a></h3>
+  <p>In versions before 5.5.8, a stranger who knows a username could have that user’s login code sent to their own phone, then sign in, even as an administrator. It only works when the plugin is set to OTP-only login by phone. The plugin has about 4,000 active installs. WPScan rates it 8.1.</p>
+  <p class="do"><strong>Do</strong>Update miniOrange OTP Verification to the current 5.7.1. If you used phone-only OTP login, review administrator sign-ins and accounts.</p>
+  <div class="sources">Sources: <a href="https://wpscan.com/vulnerability/4b742ed7-6b9c-4072-9d85-60ba38bc2f2a/">WPScan</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-100743">NVD 100743</a></div>
+</article>
+<article class="card">
+  <div class="tags"><span class="tag high">Stored XSS</span><span class="tag mono">CVE-2026-116495</span><span class="tag wp">WordPress</span></div>
+  <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116495">Real Cookie Banner let a comment plant script in your pages</a></h3>
+  <p>Before 5.4.3, the plugin mishandled HTML while rewriting page output. A stranger could use a crafted comment to run script in the browser of any visitor or administrator who viewed the page. It has about 100,000 active installs.</p>
+  <p class="do"><strong>Do</strong>Update Real Cookie Banner to the current 5.5.4 and look through recent comments for odd markup.</p>
+  <div class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116495">NVD 116495</a> · <a href="https://wordpress.org/plugins/real-cookie-banner/#developers">Plugin changelog</a></div>
+</article>
+<div class="brief">
+  <div class="tags"><span class="tag high">WordPress</span><span class="tag mono">CVE-2026-117595</span></div>
+  <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-117595">Elementor contributors could plant a script link</a></h3>
+  <p>Before 4.4.1, a Contributor could save a link that runs JavaScript when a higher-privileged user previews the page and clicks it. Elementor has about 10 million active installs. Update to the current 4.4.4.</p>
+</div>
+<div class="brief">
+  <div class="tags"><span class="tag high">Object injection</span><span class="tag mono">CVE-2026-113483</span><span class="tag mono">CVE-2026-115343</span></div>
+  <h3><a href="https://wpscan.com/vulnerability/ad88b01e-4aec-47d2-ba49-fb1856ce2a66/">Media Library Assistant and JetBackup fix PHP object injection</a></h3>
+  <p>Media Library Assistant before 3.44 let Authors inject PHP objects, which can lead to code execution if another usable class chain is present. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-113483">NVD</a>. JetBackup before 3.1.25.1.5 let Subscribers plant one that loads when a site is restored to a new domain. <a href="https://wpscan.com/vulnerability/ad88b01e-4aec-47d2-ba49-fb1856ce2a66/">WPScan</a>. Update to 3.46 and 3.1.25.1.5.</p>
+</div>
+<div class="brief">
+  <div class="tags"><span class="tag high">Joomla</span><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-156692</span></div>
+  <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156692">EasyDiscuss and HikaShop have serious Joomla fixes</a></h3>
+  <p>EasyDiscuss through 5.0.20 allows SQL injection with no login, and lets strangers change settings, including code shown on public pages (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156692">NVD 156692</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155584">NVD 155584</a>). Update to 5.0.21. HikaShop 6.8.6 fixes a route to Super User for backend users and a PayPal express account takeover (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157922">NVD 157922</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156700">NVD 156700</a>).</p>
+</div>
+<div class="brief">
+  <div class="tags"><span class="tag high">Composer</span><span class="tag mono">CVE-2026-160404</span><span class="tag mono">CVE-2026-160405</span></div>
+  <h3><a href="https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg">Check uploads handled by php-zip and OpenSpout</a></h3>
+  <p><code>nelexa/zip</code> before 4.1.1 can show one file name during checks and extract another, such as <code>shell.php</code> (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160404">NVD</a>). A tiny crafted spreadsheet can exhaust memory in OpenSpout (<a href="https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg">advisory</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160405">NVD</a>). Use OpenSpout 4.33.1 or 5.16.1.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+<article class="card wide">
+  <div class="tags"><span class="tag high">CVSS 8.7</span><span class="tag mono">CVE-2026-160211</span><span class="tag mono">Node.js</span></div>
+  <h3><a href="https://github.com/socketio/socket.io/commit/6bc7358f591ad08cb3dbf1f7eee2a2b2ef01982c">One dropped WebSocket upgrade can crash a Socket.IO server</a></h3>
+  <p>Engine.IO, the transport under Socket.IO, can crash the whole Node.js process if a client resets the connection while an asynchronous middleware or <code>allowRequest</code> check is still running. No login is needed. 3.6.3 is fixed. The 6.x fix is committed, but the newest 6.x release on npm, 6.6.13, does not include it.</p>
+  <p class="do"><strong>Do</strong>On 3.x, update to 3.6.3. On 6.x, run <code>npm ls engine.io</code>, watch for a release after 6.6.13, and until then attach an <code>error</code> listener to the socket in your HTTP server’s <code>upgrade</code> event.</p>
+  <div class="sources">Sources: <a href="https://github.com/socketio/socket.io/commit/6bc7358f591ad08cb3dbf1f7eee2a2b2ef01982c">Fix commit</a> · <a href="https://github.com/socketio/socket.io/releases/tag/engine.io%403.6.3">3.6.3 release</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160211">NVD 160211</a></div>
+</article>
+<div class="brief">
+  <div class="tags"><span class="tag crit">Still open</span><span class="tag mono">CVE-2026-143945</span></div>
+  <h3><a href="https://socket.dev/blog/nodejs-json-parse-rce">No new Node.js, React or Next.js posts today</a></h3>
+  <p>The item to close out is still the critical <code>JSON.parse()</code> flaw in Node.js 26. If you run 26 and have not moved to 26.15.1 or later, do it now. <a href="https://socket.dev/blog/nodejs-json-parse-rce">Socket</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143945">NVD</a>.</p>
+</div>
+<div class="brief">
+  <div class="tags"><span class="tag high">npm</span><span class="tag mono">CVE-2026-160132</span></div>
+  <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160132">css-select can be stalled by supplied HTML</a></h3>
+  <p>Apps that run chained sibling selectors over HTML from users can have the event loop blocked. Versions through 7.0.0, the newest on npm, are listed as affected. Limit input size and keep selectors simple. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160132">NVD</a>.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+<div class="brief">
+  <div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-160235</span></div>
+  <h3><a href="https://github.com/ycode/ycode/security/advisories/GHSA-g6pq-gm39-756x">Ycode’s builder API could be open to anyone</a></h3>
+  <p>Ycode 1.8.0 through 1.42.2 skipped login checks when configured with a direct Supabase connection string and no <code>SUPABASE_URL</code>. Update to 1.43.0, then review API keys and MCP tokens. <a href="https://github.com/ycode/ycode/security/advisories/GHSA-g6pq-gm39-756x">Advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160235">NVD</a>.</p>
+</div>
+<div class="brief">
+  <div class="tags"><span class="tag high">Composer</span><span class="tag mono">CVE-2026-160399</span></div>
+  <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160399">php-github-api could be steered to the wrong repository</a></h3>
+  <p>Before 3.17.0, owner and repository names were not encoded, so crafted names could redirect authenticated requests to other GitHub resources. Update if users supply those names. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160399">NVD</a>.</p>
+</div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+<div class="brief">
+  <div class="tags"><span class="tag high">AI attacks</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/">Orlando Health says an AI hacking tool forced systems offline</a></h3>
+  <p>The Florida health system blames ARTEX, an AI-driven penetration testing framework that automates finding and exploiting flaws. It has not said how attackers got in or whether data was taken. The practical lesson is to patch exposed services quickly and limit which ports are reachable. Source: <a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/">BleepingComputer</a>.</p>
+</div>
+<div class="brief">
+  <div class="tags"><span class="tag high">Worth reading</span></div>
+  <h3><a href="https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg">Two of today’s PHP reports came with AI help</a></h3>
+  <p>GitHub’s advisory pages for both <a href="https://github.com/robrichards/xmlseclibs/security/advisories/GHSA-mwcm-wf7h-hmgq">xmlseclibs</a> and <a href="https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg">OpenSpout</a> note that the report was submitted with AI assistance. OpenSpout’s maintainers also found a second problem while fixing the first.</p>
+</div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Check your Composer lock for <code>xmlseclibs</code> and update or confirm a key is always loaded.</li>
+<li>Pin Open Mercato and Cezar packages and skip <code>0.22.0-pr3162.8764</code>.</li>
+<li>Update miniOrange OTP, Real Cookie Banner, Elementor, Media Library Assistant and JetBackup.</li>
+<li>Run <code>npm ls engine.io</code> and add an upgrade error listener on 6.x.</li>
+<li>Confirm no production service still runs Node.js 26 older than 26.15.1.</li>
+<li>Search your GitHub Actions history for new workflows that read many secrets.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160417">CVE-2026-160417</a><span class="meta">xmlseclibs before 3.2.1, 4.0.0 to before 5.0.3 · 9.1 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160211">CVE-2026-160211</a><span class="meta">Engine.IO before 3.6.3, 4.0.0 to 6.6.13 · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143945">CVE-2026-143945</a><span class="meta">Node.js 26 before 26.15.1 · 9.8 v3.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-100743">CVE-2026-100743</a><span class="meta">miniOrange OTP before 5.5.8 · not scored by NVD</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116495">CVE-2026-116495</a><span class="meta">Real Cookie Banner before 5.4.3 · not scored by NVD</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-117595">CVE-2026-117595</a><span class="meta">Elementor before 4.4.1 · not scored by NVD</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-113483">CVE-2026-113483</a><span class="meta">Media Library Assistant before 3.44 · not scored by NVD</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115343">CVE-2026-115343</a><span class="meta">JetBackup before 3.1.25.1.5 · not scored by NVD</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156692">CVE-2026-156692</a><span class="meta">EasyDiscuss through 5.0.20 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155584">CVE-2026-155584</a><span class="meta">EasyDiscuss through 5.0.20 · 8.8 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157922">CVE-2026-157922</a><span class="meta">HikaShop through 6.8.5 · 8.6 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156700">CVE-2026-156700</a><span class="meta">HikaShop through 6.8.5 · 8.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160404">CVE-2026-160404</a><span class="meta">nelexa/zip before 4.1.1 · 6.9 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160405">CVE-2026-160405</a><span class="meta">OpenSpout before 4.33.1 and 5.16.1 · 6.8 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160132">CVE-2026-160132</a><span class="meta">css-select through 7.0.0 · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160235">CVE-2026-160235</a><span class="meta">Ycode 1.8.0 to before 1.43.0 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160399">CVE-2026-160399</a><span class="meta">php-github-api before 3.17.0 · 5.3 v4.0</span></li>
+
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 27, 2026 04:37 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/commit/"><small>Also from Fit to Prompt</small><strong>Fit to Commit</strong><span>The daily Claude Code briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

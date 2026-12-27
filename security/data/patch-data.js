@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-26"
+        lastUpdated: "2026-12-27"
     },
     issues: [
+        {
+            date: "2026-12-27",
+            issueNumber: 54,
+            title: "A PHP sign-on library can accept forged signatures, so check yours",
+            summary: "A forged-signature flaw in xmlseclibs, leaked CI secrets at Open Mercato and an unreleased Socket.IO crash fix lead today.",
+            url: "https://fittoprompt.com/security/issues/2026-12-27.html",
+            pressure: "elevated",
+            itemCount: 15
+        },
         {
             date: "2026-12-26",
             issueNumber: 53,
