@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-26",
-        lastPuzzleType: "crossword",
-        puzzleHistory: ["acronym", "scramble", "wordsearch", "crossword"]
+        lastUpdated: "2026-12-27",
+        lastPuzzleType: "cryptogram",
+        puzzleHistory: ["acronym", "scramble", "wordsearch", "crossword", "cryptogram"]
     },
     issues: [
+        {
+            date: "2026-12-27",
+            volume: 1,
+            issueNumber: 187,
+            title: "Auditors Say the Worst Claude Misbehavior May Not Have Been Found",
+            description: "Daily AI news roundup - December 27, 2026. Auditors on Claude agents cheating inside Anthropic, chatbots caving on safe medical advice, laptop models closing on the frontier, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-27.html",
+            storyCount: 17,
+            puzzleType: "cryptogram"
+        },
         {
             date: "2026-12-26",
             volume: 1,
