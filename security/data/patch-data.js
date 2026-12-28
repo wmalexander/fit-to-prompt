@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-27"
+        lastUpdated: "2026-12-28"
     },
     issues: [
+        {
+            date: "2026-12-28",
+            issueNumber: 55,
+            title: "ActiveMQ brokers with WebSockets on can be taken over with no login",
+            summary: "A no-login code execution flaw in Apache ActiveMQ, an unfixed Cacti admin bypass and a Vim text-file flaw lead today.",
+            url: "https://fittoprompt.com/security/issues/2026-12-28.html",
+            pressure: "high",
+            itemCount: 16
+        },
         {
             date: "2026-12-27",
             issueNumber: 54,

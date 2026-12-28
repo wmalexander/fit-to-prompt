@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ActiveMQ brokers with WebSockets on can be taken over with no login | Fit to Patch No. 55, December 28, 2026</title>
+  <meta name="description" content="A no-login code execution flaw in Apache ActiveMQ, an unfixed Cacti admin bypass and a Vim text-file flaw lead today.">
+  <meta property="og:title" content="Fit to Patch No. 55: ActiveMQ brokers with WebSockets on can be taken over with no login">
+  <meta property="og:description" content="A no-login code execution flaw in Apache ActiveMQ, an unfixed Cacti admin bypass and a Vim text-file flaw lead today.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-28.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Monday, December 28, 2026</span>
+        <span>No. 55</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>Apache ActiveMQ Classic brokers with WebSockets enabled can run code with no login, so update to 5.19.13 or 6.4.1.</li>
+            <li>Cacti on nginx can hand a stranger an admin account and has no fixed release, so change the web server config today.</li>
+            <li>Terminal Vim before 9.2.1608 can run commands when you open a crafted text file.</li>
+            <li>Mistral says coding sandboxes were accessed in early November, so rotate any secrets those tasks could reach.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag crit">Critical</span><span class="tag mono">CVE-2026-149118</span><span class="tag ">Apache</span></div>
+              <h3><a href="https://lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq">Apache ActiveMQ can run an attacker’s code before any login</a></h3>
+              <p>ActiveMQ Classic 5.14.0 to 5.19.12 and 6.0.0 to 6.4.0 are affected when a WS or WSS (WebSocket) connector is enabled and reachable. A crafted upgrade request can make the broker load the attacker’s configuration before it checks passwords. WebSockets are off in current default configurations, but 5.19.6 and 6.2.5 shipped with them on, so an older config file may still enable them. We found no report of attacks.</p>
+              <p class="do"><strong>Do</strong>Update to 5.19.13 or 6.4.1. Until then, turn off any WS or WSS connector you do not need, or limit who can reach its port.</p>
+              <div class="sources">Sources: <a href="https://lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq">Apache advisory</a> · <a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149118">NVD 149118</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag crit">Critical 9.8</span><span class="tag ">No fix yet</span><span class="tag ">PHP + nginx</span></div>
+              <h3><a href="https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g">Cacti on some nginx setups lets a stranger create an admin</a></h3>
+              <p>Cacti 1.2.0 to 1.2.31 can create a permanent administrator account with no login when nginx passes requests to PHP-FPM without checking that the file exists. Proof-of-concept code is public and no release has the fix. The score is the project’s own, and no CVE number is assigned yet.</p>
+              <p class="do"><strong>Do</strong>Add <code>if (!-f $document_root$fastcgi_script_name) { return 404; }</code> to every PHP location, including default server blocks. Then review Cacti user accounts.</p>
+              <div class="sources">Sources: <a href="https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g">Cacti advisory</a> · <a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html">The Hacker News</a></div>
+            </article>
+            <article class="card">
+              <div class="tags"><span class="tag high">CVSS 8.5</span><span class="tag mono">CVE-2026-160591</span><span class="tag ">Developer tools</span></div>
+              <h3><a href="https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh">Opening a crafted text file in terminal Vim can run commands</a></h3>
+              <p>Vim before 9.2.1608, run in a terminal on Unix-like systems, lets a file’s modeline redefine terminal key codes and run commands without a keypress. The strict modeline setting does not stop it, and the graphical version is not affected. The advisory mentions no attacks.</p>
+              <p class="do"><strong>Do</strong>Update to 9.2.1611 or later, or your distribution’s patched package. Until then, do not open untrusted files in terminal Vim.</p>
+              <div class="sources">Sources: <a href="https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh">Vim advisory</a> · <a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160591">NVD 160591</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">High</span><span class="tag mono">CVE-2026-152549</span><span class="tag wp">WooCommerce</span></div>
+              <h3><a href="https://wordpress.org/plugins/order-delivery-date-for-woocommerce/#developers">Order Delivery Date for WooCommerce fixes SQL injection and more</a></h3>
+              <p>Versions before 5.0.1 have three security problems listed in the plugin’s changelog: a delivery calendar endpoint that exposed order data without login and allowed SQL injection, visitors being able to see any order’s delivery time slot, and a crafted link that could raise privileges if an administrator opened it. The CVE and its 8.8 score cover the last one. WordPress.org counts about 9,000 active installs.</p>
+              <p class="do"><strong>Do</strong>Update to 5.0.1.</p>
+              <div class="sources">Sources: <a href="https://wordpress.org/plugins/order-delivery-date-for-woocommerce/#developers">Plugin changelog</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152549">NVD 152549</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 7.1</span><span class="tag wp">WooCommerce</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159407">B2BKing has a reflected script injection flaw</a></h3>
+              <p>B2BKing wholesale plugin versions before 5.2.90 can run script in the browser of someone who opens a crafted link (CVE-2026-159407). Update to 5.2.90.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag ">PHP app</span></div>
+              <h3><a href="https://github.com/LeedRSS/Leed/releases/tag/v1.16.2">Leed RSS reader could install a stranger’s plugin</a></h3>
+              <p>Self-hosted Leed before 1.16.1 did not require a login to install a plugin from any web address, which means remote code execution (CVE-2026-160697). Update to 1.16.2, the newer release, and look in <code>plugins/</code> for anything you did not add.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+            <div class="brief wide">
+              <div class="tags"><span class="tag high">Still open</span><span class="tag ">Node.js</span></div>
+              <h3><a href="https://github.com/socketio/socket.io/commit/6bc7358f591ad08cb3dbf1f7eee2a2b2ef01982c">Socket.IO’s 6.x crash fix is still not on npm</a></h3>
+              <p>We saw no new Node.js, React or Next.js advisories today. The newest <code>engine.io</code> 6.x release is still 6.6.13, which lacks the fix for a no-login server crash (CVE-2026-160211). Watch for a newer release and keep an error listener on the socket in your <code>upgrade</code> handler. Node.js 26 users should be on 26.15.1 or later (CVE-2026-143945).</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">Apache</span><span class="tag ">Airflow</span></div>
+              <h3><a href="https://airflow.apache.org/security/providers/">Airflow provider packages get a batch of fixes</a></h3>
+              <p>Upgrade the Celery provider to 4.1.0: a task on a worker could get code run on the scheduler (CVE-2026-146869), and RabbitMQ TLS did not check the host name (CVE-2026-146871). Keycloak users need 0.15.0 and must run <code>create-permissions</code> again (CVE-2026-137445, CVE-2026-137658).</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 8.1</span><span class="tag ">Apache</span></div>
+              <h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-113878">Apache MINA SSHD fixes login check bypasses</a></h3>
+              <p>Java apps that run an SSH server with MINA SSHD should move to 2.21.0 or 3.0.0-M8. The releases fix a skipped check in GSSAPI login (CVE-2026-113878), a way around failed-login limits (CVE-2026-145781) and a pre-login memory crash (CVE-2026-133125).</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">CI compromise</span><span class="tag ">GitHub Actions</span></div>
+              <h3><a href="https://www.stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets">Workflows wrote a project’s CI secrets to self-hosted runners</a></h3>
+              <p>StepSecurity reports that 17 GitHub Actions jobs in 13 repositories of the 0chain project loaded 73 secret names and saved them to files on newly registered self-hosted runners, so nothing showed in the logs. Two later pull requests tried to add SSH keys and did not run. The researchers think an account was taken over, but say they cannot prove it.</p>
+              <p class="do"><strong>Do</strong>Alert on new self-hosted runner registrations, put deployment secrets behind environments with required reviewers, and limit which repositories can use each runner group.</p>
+              <div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets">StepSecurity</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag crit">CVSS 10.0</span><span class="tag ">SSH proxy</span></div>
+              <h3><a href="https://github.com/tg123/sshpiper/security/advisories/GHSA-37w2-qqmw-fjcw">sshpiper could accept any password</a></h3>
+              <p>The Kubernetes and YAML plugins before 1.6.4 let anyone with a matching username through when no <code>htpasswd</code> or <code>authorized_keys</code> was set, reaching servers with stored keys (CVE-2026-160651). Update to 1.6.4.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">Active attack</span><span class="tag ">PaperCut</span></div>
+              <h3><a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/">PaperCut patches are due tonight</a></h3>
+              <p>PaperCut said versions 26.0.8 and 25.0.15 would arrive December 28 at 23:00 UTC (6 p.m. Eastern) to fix flaws it says are being exploited. Keep NG and MF servers off the internet until you have installed them.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+            <article class="card wide">
+              <div class="tags"><span class="tag high">Breach</span><span class="tag ">Coding agent</span></div>
+              <h3><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html">Mistral says an intruder reached some Vibe coding sandboxes</a></h3>
+              <p>Mistral told affected customers that sandboxes created on November 3 and 4 were accessed. Depending on the task, they may have held source code from GitHub, uploaded files and session history. The company says it cannot confirm what was copied.</p>
+              <p class="do"><strong>Do</strong>If you ran Vibe tasks on those dates, replace every key or password those tasks could reach at the service that issued it, and check that service’s logs.</p>
+              <div class="sources">Sources: <a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html">The Hacker News</a></div>
+            </article>
+            <div class="brief">
+              <div class="tags"><span class="tag high">CVSS 8.8</span><span class="tag ">npm</span></div>
+              <h3><a href="https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-6x2m-grfc-8m6f">A web page could drive Vibe Kanban and add MCP servers</a></h3>
+              <p><code>vibe-kanban</code> before 0.1.47 could be reached by any page you visited, using DNS rebinding. That allowed adding attacker-chosen MCP servers to files such as <code>~/.claude.json</code> and running commands (CVE-2026-160695). Update, then check your agent config for servers you did not add.</p>
+            </div>
+            <div class="brief">
+              <div class="tags"><span class="tag high">MCP</span><span class="tag ">Plugins</span></div>
+              <h3><a href="https://github.com/Pajand/opencoop/security/advisories/GHSA-8627-5r8q-pp5p">Two MCP plugins fix file access and code execution bugs</a></h3>
+              <p><code>@opencoop/opencode-plugin</code> before 1.15.0 let outsiders read and write workspace files in host mode (CVE-2026-160567). The Obsidian plugin Semantic Notes Vault MCP before <a href="https://github.com/aaronsb/obsidian-mcp-plugin/security/advisories/GHSA-rwr2-vgcx-4cg9">0.13.4</a> could run code from a crafted file in a shared vault (CVE-2026-160654).</p>
+            </div>
+            <div class="brief wide">
+              <div class="tags"><span class="tag ">Worth reading</span></div>
+              <h3><a href="https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g">AI help shows up in today’s bug reports</a></h3>
+              <p>The <a href="https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g">Cacti</a> researcher says Claude was used to review the source, write the reproducer and draft the report. The <a href="https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh">Vim report</a> was also submitted with AI assistance, and the <a href="https://airflow.apache.org/security/cve-2026-146869/">Airflow Celery advisory</a> credits an AI scanning tool.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Update ActiveMQ to 5.19.13 or 6.4.1, or close its WebSocket connectors.</li>
+            <li>Add the missing-file check to nginx PHP blocks that serve Cacti, then review its accounts.</li>
+            <li>Update Order Delivery Date for WooCommerce to 5.0.1.</li>
+            <li>Rotate secrets used by Mistral Vibe tasks on November 3 and 4.</li>
+            <li>Update Vim, and <code>vibe-kanban</code> to 0.1.47 or later.</li>
+            <li>Turn on alerts for new self-hosted GitHub runners.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149118">CVE-2026-149118</a><span class="meta">Apache ActiveMQ Classic before 5.19.13 and 6.4.1 · critical, no score yet</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160651">CVE-2026-160651</a><span class="meta">sshpiper before 1.6.4 · 10.0 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160697">CVE-2026-160697</a><span class="meta">Leed before 1.16.1 · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160567">CVE-2026-160567</a><span class="meta">@opencoop/opencode-plugin before 1.15.0 · 9.3 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143945">CVE-2026-143945</a><span class="meta">Node.js 26 JSON.parse, fixed in 26.15.1 · 9.8 v3.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152549">CVE-2026-152549</a><span class="meta">Order Delivery Date for WooCommerce before 5.0.1 · 8.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160695">CVE-2026-160695</a><span class="meta">vibe-kanban before 0.1.47 · 8.8 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160211">CVE-2026-160211</a><span class="meta">Engine.IO before 3.6.3 and 4.0.0 to 6.6.13 · 8.7 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160591">CVE-2026-160591</a><span class="meta">Vim before 9.2.1608 · 8.5 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160654">CVE-2026-160654</a><span class="meta">Semantic Notes Vault MCP before 0.13.4 · 8.5 v4.0</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-113878">CVE-2026-113878</a><span class="meta">Apache MINA SSHD · 8.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145781">CVE-2026-145781</a><span class="meta">Apache MINA SSHD · 8.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133125">CVE-2026-133125</a><span class="meta">Apache MINA SSHD · 7.5 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159407">CVE-2026-159407</a><span class="meta">B2BKing before 5.2.90 · 7.1 v3.1</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146869">CVE-2026-146869</a><span class="meta">Airflow Celery provider before 4.1.0 · no score yet</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146871">CVE-2026-146871</a><span class="meta">Airflow Celery provider before 4.1.0 · no score yet</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137445">CVE-2026-137445</a><span class="meta">Airflow Keycloak provider before 0.15.0 · no score yet</span></li>
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137658">CVE-2026-137658</a><span class="meta">Airflow Keycloak provider before 0.14.0 · no score yet</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 28, 2026 04:35 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/commit/"><small>Also from Fit to Prompt</small><strong>Fit to Commit</strong><span>The daily Claude Code briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 33 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
