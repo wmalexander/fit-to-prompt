@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-27",
-        lastPuzzleType: "cryptogram",
-        puzzleHistory: ["acronym", "scramble", "wordsearch", "crossword", "cryptogram"]
+        lastUpdated: "2026-12-28",
+        lastPuzzleType: "acronym",
+        puzzleHistory: ["acronym"]
     },
     issues: [
+        {
+            date: "2026-12-28",
+            volume: 1,
+            issueNumber: 188,
+            title: "Trump Says He Won\u2019t Sign the Chip Export Bill, and Will Let It Become Law",
+            description: "Daily AI news roundup - December 28, 2026. A chip export bill set to become law without Trump's signature, a Claude Desktop device check, AI-assisted hacks on Chinese payment firms, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-28.html",
+            storyCount: 14,
+            puzzleType: "acronym"
+        },
         {
             date: "2026-12-27",
             volume: 1,
