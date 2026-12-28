@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anthropic says it switched off a hidden Claude Desktop device check | Fit to Commit No. 7, December 28, 2026</title>
+  <meta name="description" content="A device check found in Claude Desktop that Anthropic calls a test, a way to teach Claude how to run your app, and two arguments about whether to keep reading code.">
+  <meta property="og:title" content="Fit to Commit No. 7: Anthropic says it switched off a hidden Claude Desktop device check">
+  <meta property="og:description" content="A device check found in Claude Desktop that Anthropic calls a test, a way to teach Claude how to run your app, and two arguments about whether to keep reading code.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/commit/issues/2026-12-28.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/commit.css">
+  <script src="../assets/commit.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/commit</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">$_</div>
+        <h1>Fit to <span>Commit</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Monday, December 28, 2026</span>
+        <span>No. 7</span>
+        <span class="pressure normal">Claude Code 2.1.358</span>
+      </div>
+    </header>
+
+    <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>Anthropic says a hidden device check in some Claude Desktop accounts was an anti-abuse test, did not read chats and is now off.</li>
+<li>Teach Claude to start and check your app once with <code>/run-skill-generator</code>, then reuse the recipe with <code>/verify</code>.</li>
+<li>A large Hacker News thread argues about whether developers can stop reading generated code, and many say they still read the parts that matter.</li>
+<li>Armin Ronacher's year-end essay says the bottleneck has moved from people to slow tooling.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="try-this">
+          <div class="block-head"><span class="num">01</span><h2>Try this today</h2><p>One technique you can use in the next ten minutes</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Skills</span><span class="tag mono">Verification</span></div>
+<h3><a href="https://code.claude.com/docs/en/skills#run-and-verify-your-app">Teach Claude how to run your app, then make it check its work there</a></h3>
+<p>Passing tests do not prove your app starts. <a href="https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work">Addy Osmani</a>, who works on Claude Code at Anthropic, puts this first in a list of 12 tips for handing Claude bigger work: have it learn once how to launch and test your project, and save that as a skill.</p>
+<p>The bundled <code>/run-skill-generator</code> does this. The docs say it gets your app running from a clean environment, records the install commands, environment variables and launch script that worked, and commits them as a project skill under <code>.claude/skills/</code>. After that, <code>/run</code> and <code>/verify</code> follow the recipe instead of guessing. It matters most when you need a database, an env file or a multi-step build.</p>
+<pre class="snippet"><code># once per project, inside a Claude Code session
+/run-skill-generator
+
+# after a change, check it in the running app
+/verify
+
+# for longer work, give a finish line Claude can demonstrate
+/goal npm test exits 0 and no other test file is modified, or stop after 20 turns</code></pre>
+<p>Swap in your own test command. <code>/goal</code> has a second model judge the condition from what appears in the conversation. It does not run commands itself, so name a check whose output Claude will show.</p>
+<p class="do"><strong>Do</strong>Read the generated skill before you keep it, because your team and any cloud session will run it. Check that it holds no tokens or passwords.</p>
+<div class="sources">Sources: <a href="https://code.claude.com/docs/en/skills#run-and-verify-your-app">Docs: skills</a> · <a href="https://code.claude.com/docs/en/goal">Docs: goal</a> · <a href="https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work">Addy Osmani: How to hand Claude Code bigger work</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="in-the-wild">
+          <div class="block-head"><span class="num">02</span><h2>In the wild</h2><p>How developers are actually working, and what they are arguing about</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Privacy</span><span class="tag mono">Claude Desktop</span></div>
+<h3><a href="https://x.com/addyosmani/status/2137276318526148657">A hidden device check turns up in Claude Desktop</a></h3>
+<p>Users reverse engineering the desktop app reported an encrypted module, called Umber Finch, that the server can switch on to inspect the computer. Their lists include hardware identifiers, security settings, network and proxy configuration and short counts of keyboard and mouse activity. We have not verified those lists. The most detailed write-up we read covers Windows and comes from a project that ships plugins to get around Anthropic's detection.</p>
+<p>Addy Osmani of the Claude Code team replied on X that it was a test on some Claude Desktop accounts to catch account farms and resellers, that it did not read your chats, and that the test is turned off. Anthropic may share more if it adopts the check. On Hacker News, some call it ordinary anti-fraud telemetry. Others object that it was hidden, encrypted and shipped without consent.</p>
+<p class="do"><strong>Do</strong>If you install Claude Desktop on work or client machines, tell whoever owns privacy or security review, and ask Anthropic what was collected if that matters for your policy.</p>
+<div class="sources">Sources: <a href="https://x.com/addyosmani/status/2137276318526148657">Addy Osmani's reply on X</a> · <a href="https://news.ycombinator.com/item?id=51080837">Hacker News discussion</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag low">Ask HN</span><span class="tag mono">Code review</span></div>
+<h3><a href="https://news.ycombinator.com/item?id=51063238">"What is with the whole stop reading code posts?"</a></h3>
+<p>The poster writes nearly all their code with models and still reads the relevant parts, because code is the precise record of behavior. Some replies say they no longer read it, citing time pressure, fast-changing codebases or AI summaries that are good enough until a bug appears. Others describe a middle path: read the important parts, add linters for style, test that it works and keep pull requests small.</p>
+<p class="do"><strong>Do</strong>Write down which paths in your repo always get a line-by-line read, such as authentication, billing and migrations.</p>
+<div class="sources">Sources: <a href="https://news.ycombinator.com/item?id=51063238">Hacker News discussion</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag low">Essay</span><span class="tag mono">Year end</span></div>
+<h3><a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">Armin Ronacher: the slow part is now the tooling</a></h3>
+<p>Ronacher writes that early in the year people were the bottleneck, and now slow systems are, with verification taking minutes where it should take milliseconds. Ronacher also worries that projects built entirely by agents shut out people who do not use them, and asks skeptics to join the discussion. <a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/">Simon Willison shares that concern</a>.</p>
+<p class="do"><strong>Do</strong>Time your build and test loop. Make the slowest step you run on every change faster, or give Claude a narrower check.</p>
+<div class="sources">Sources: <a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">Armin Ronacher: Endings and Beginnings</a> · <a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/">Simon Willison's note</a></div>
+</article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="col-side">
+        <section class="subscribe" id="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with what shipped and one thing to try.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittocommit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittocommit', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Run <code>/run-skill-generator</code> in your main project.</li>
+<li>Read the generated skill before committing it.</li>
+<li>Name the paths you always review by hand.</li>
+          </ul>
+        </section>
+
+        <section class="side-box" id="versions">
+          <h2>Current versions</h2>
+          <ul class="ledger">
+            <li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code 2.1.358</a><span class="meta">Dec 23 · Windows <code>rm</code> checks in auto mode</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.358">Agent SDK (TypeScript) 0.3.358</a><span class="meta">Dec 23 · matches Claude Code 2.1.358</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205">Agent SDK (Python) 0.2.205</a><span class="meta">Dec 23</span></li>
+          </ul>
+          <p class="fine">No new Claude Code releases since Dec 23, and nothing notable from Codex CLI, Gemini CLI or Cursor.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/security/"><small>Also from Fit to Prompt</small><strong>Fit to Patch</strong><span>The daily web security briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this issue is made: candidates come from the Claude Code changelog and docs, Anthropic, the Agent SDK repos, practitioner blogs, Hacker News, YouTube and the release feeds of other coding agents. Every command, flag, setting and version named here was checked against the release notes, the Claude Code docs or the installed CLI on Dec 28, 2026 05:18 ET. Benchmark figures are the vendor's own.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All issues</a> · Fit to Commit is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

@@ -6,9 +6,18 @@ const COMMIT_DATA = {
     meta: {
         title: "Fit to Commit",
         subtitle: "How developers are working with Claude Code right now",
-        lastUpdated: "2026-12-27"
+        lastUpdated: "2026-12-28"
     },
     issues: [
+        {
+            date: "2026-12-28",
+            issueNumber: 7,
+            title: "Anthropic says it switched off a hidden Claude Desktop device check",
+            summary: "A device check found in Claude Desktop that Anthropic calls a test, a way to teach Claude how to run your app, and two arguments about whether to keep reading code.",
+            url: "https://fittoprompt.com/commit/issues/2026-12-28.html",
+            version: "2.1.358",
+            itemCount: 4
+        },
         {
             date: "2026-12-27",
             issueNumber: 6,
