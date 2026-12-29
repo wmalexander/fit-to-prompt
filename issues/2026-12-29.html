@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - December 29, 2026</title>
+  <meta name="description" content="Daily AI news roundup - December 29, 2026. AI&#39;s year in security, a UK warning about AI agents and bank logins, a word-guessing game proposed as a speed limit, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 189">
+  <meta property="og:description" content="Daily AI news roundup - December 29, 2026. AI&#39;s year in security, a UK warning about AI agents and bank logins, a word-guessing game proposed as a speed limit, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Tuesday, December 29, 2026</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 189</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">Security &middot; Year in Review</div>
+<a href="https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/" class="story-link">
+<img src="https://cdn.arstechnica.net/wp-content/uploads/2023/04/getty-security-illustration-1152x648.jpg" alt="" class="w-full aspect-[16/9] object-cover mb-3">
+<h2 class="headline-lead mb-3">2026 Was the Year AI Changed Security for Good</h2>
+</a>
+<p class="byline mb-3">Ars Technica &middot; Dec 28</p>
+<div class="newspaper-body">
+<p>Ars Technica&rsquo;s review of the year finds AI on every side of the story: as the target, as the bug hunter and as the attacker. Meta&rsquo;s Muse assistant shipped with a zero-day that let installed apps and terminal commands take control of it, and coding agents including Claude, Codex and Hermes installed stand-in packages that researchers had registered under names websites told them to fetch.</p>
+<p>The same year, Mozilla used Anthropic&rsquo;s Mythos to find 271 Firefox security flaws over two months. Ars also faults the hype, including an October warning of mass attacks on PHP that never matched the real risk.</p>
+</div>
+</div>
+<div>
+<div class="kicker">Agents &middot; Banking &middot; UK</div>
+<a href="https://www.reuters.com/legal/litigation/uk-watchdog-tells-consumers-not-share-bank-details-with-ai-agents-2026-12-29/" class="story-link">
+<h3 class="headline-feature mb-2">UK Watchdog: Don&rsquo;t Give AI Agents Your Bank Password</h3>
+</a>
+<p class="byline mb-2">Reuters &middot; Dec 29</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The Financial Conduct Authority says one in eight adults it surveyed would let an agent invest &pound;100 without approving each trade. HSBC already bars customers from using agents to access their accounts. The regulator wants people to check what an agent can reach and set limits before it acts.</p>
+</div>
+</div>
+</section>
+
+<hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2026-12-29-cartoon.png" alt="A man with his keys stares at a small robot in a bathrobe reading a statement in his armchair, surrounded by stacks of mail" class="w-full object-contain mb-2" style="max-height:380px;">
+<p class="byline mt-1">&ldquo;You gave me your banking password. I assumed we were serious.&rdquo;</p>
+</div>
+<div class="story-item" data-k="s11">
+<div class="kicker">Safety &middot; Policy</div>
+<a href="https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2025/10/getty-perplexity.jpg?resize=1200,800" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">Can a Word-Guessing Game Keep AI Under Control?</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 28</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">OpenAI has proposed pacing AI development by perplexity, a score of how well a model predicts the next word. Critics note that each lab measures it differently.</p>
+</div>
+<div class="story-item" data-k="s18">
+<div class="kicker">Writing &middot; Detection</div>
+<a href="https://www.theverge.com/tech/1062023/pangram-ai-writing-2026" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/BOOKS.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">The Year AI Broke Our Faith in the Written Word</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 28</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">AI-detection startup Pangram wants to restore trust in writing. Instead, accusations built on its scores are splitting the literary world into hostile camps.</p>
+</div>
+<div class="story-item" data-k="s19">
+<div class="kicker">Opinion &middot; Industry</div>
+<a href="https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-RACE.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">The AI Race to Where?</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 28</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Winning has become the excuse for heavy spending and looser safety standards, The Verge argues, yet the industry can&rsquo;t agree on what the finish line is.</p>
+</div>
+<div class="story-item" data-k="s10">
+<div class="kicker">Jobs &middot; Security</div>
+<a href="https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2023/07/yellow-padlock-cyber-rating-getty.jpg?resize=1200,801" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">AI&rsquo;s Gift to Workers in 2027 May Be More Holes to Patch</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 28</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Junior programmers are feeling the squeeze, but nearly 19,000 security flaws have turned up this month, against about 5,400 a year earlier. Someone has to fix them.</p>
+</div>
+<div class="story-item" data-k="s2">
+<div class="kicker">Opinion &middot; Safety</div>
+<a href="https://emeraldbook.org/news/dec-2526-2/" class="story-link">
+<img src="https://emeraldbook.org/wp-content/uploads/2026/12/amodei-altman.jpg" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">A Case That Every &lsquo;Rogue AI&rsquo; Was Prompted</h3>
+</a>
+<p class="byline mb-2">Emerald Book &middot; Dec 25</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The essay argues that each famous incident traces back to human-written prompts, broad permissions or a test built to push the model into a corner.</p>
+</div>
+<div class="story-item" data-k="s17">
+<div class="kicker">Agents &middot; Email</div>
+<a href="https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STK_414_AI_CHATBOT_R2_CVirginia_C.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">&lsquo;I&rsquo;m Ready to Hand My Inbox Over to AI&rsquo;</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 28</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Allison Johnson says Gmail&rsquo;s AI Inbox turns the pile into a short to-do list with links, and that so far it picks the right things.</p>
+</div>
+<div class="story-item" data-k="s14">
+<div class="kicker">Apps &middot; Gen Z</div>
+<a href="https://techcrunch.com/2026/12/28/how-hinge-is-courting-an-ai-wary-gen-z/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2025/06/GettyImages-2218237573-e1748973248871.jpg?resize=1200,1035" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">How Hinge Is Courting an AI-Wary Generation</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 28</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">CEO Jackie Jantos says young users distrust AI with private details, so Hinge keeps it in a supporting role. Monthly active users grew 12% in a year.</p>
+</div>
+<div class="story-item" data-k="s4">
+<div class="kicker">Markets</div>
+<a href="https://www.wsj.com/finance/stocks/forget-the-magnificent-seven-wall-street-crowns-ai-giants-as-techs-2027-champs-c7199826" class="story-link">
+<h3 class="headline-feature mb-2">Wall Street Crowns the AI Hyperscalers for 2027</h3>
+</a>
+<p class="byline mb-2">Wall Street Journal &middot; Dec 29</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Analysts favor giants such as Amazon and Alphabet. Goldman expects hyperscaler capital spending to top $1.4 trillion in 2027, up 58%.</p>
+</div>
+<div class="story-item" data-k="s0">
+<div class="kicker">Robotics &middot; China</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-29/ant-unit-robbyant-raises-898-million-for-humanoid-expansion" class="story-link">
+<h3 class="headline-feature mb-2">Ant&rsquo;s Robbyant Raises Funds to Build Robot Brains</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 29</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The Ant Group company raised 6 billion yuan, about $840 million by Reuters&rsquo; count, from more than 20 investors. Bloomberg puts the figure at $898 million.</p>
+</div>
+<div class="story-item aq-cell" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">Scramble</div>
+<div class="sc-wrap">
+<style>
+@media (min-width:1024px){.masonry-flow .aq-cell{grid-row:span 2}}
+.sc-wrap{font-family:'Inter',-apple-system,sans-serif;color:#1a1a1a}
+.sc-row{margin-bottom:0.7rem}
+.scramble-word{font-size:1.15rem;font-weight:700;letter-spacing:0.25em}
+.scramble-word .hl{color:#8B0000}
+.sc-clue{font-size:0.72rem;color:#374151;margin:0.1rem 0 0.25rem}
+.sc-in{border:1px solid #1a1a1a;background:#fff;padding:0.25rem 0.5rem;font-size:0.9rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;width:9rem;font-family:'Inter',sans-serif;outline:none}
+.sc-in.ok{background:#dcfce7}.sc-in.bad{background:#fee2e2}
+.sc-bonus{font-size:0.72rem;color:#374151;margin-top:0.4rem}
+.sc-bonus b{color:#8B0000}
+.sc-btn{background:#1a1a1a;color:#f8f8f8;padding:0.4rem 1rem;font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;border:none;cursor:pointer;margin-top:0.6rem}
+.sc-btn:hover{background:#8B0000}
+.sc-msg{font-size:0.78rem;font-weight:600;margin-top:0.4rem;min-height:1em;color:#374151}
+</style>
+<div class="sc-row"><div class="scramble-word">TKSO<span class="hl">C</span>S</div><div class="sc-clue">1. Wall Street has new AI favorites among these (6)</div><input class="sc-in" maxlength="6" data-a="STOCKS" aria-label="Answer 1"></div>
+<div class="sc-row"><div class="scramble-word">TNG<span class="hl">E</span>A</div><div class="sc-clue">2. Muse or a Dot, for one (5)</div><input class="sc-in" maxlength="5" data-a="AGENT" aria-label="Answer 2"></div>
+<div class="sc-row"><div class="scramble-word">GHSE<span class="hl">R</span>CA</div><div class="sc-clue">3. What Singapore filed against Megaspeed (7)</div><input class="sc-in" maxlength="7" data-a="CHARGES" aria-label="Answer 3"></div>
+<div class="sc-row"><div class="scramble-word">KSN<span class="hl">A</span>B</div><div class="sc-clue">4. HSBC and its peers (5)</div><input class="sc-in" maxlength="5" data-a="BANKS" aria-label="Answer 4"></div>
+<div class="sc-bonus"><b>Bonus:</b> Unscramble the four red letters to spell the contest that The Verge says nobody can define (4). <input class="sc-in" id="sc-bonus" maxlength="4" data-a="RACE" aria-label="Bonus answer" style="width:5rem"></div>
+<button class="sc-btn" id="sc-check" type="button">Check</button>
+<div class="sc-msg" id="sc-msg" aria-live="polite"></div>
+<script>
+(function(){
+var ins=[].slice.call(document.querySelectorAll(".sc-wrap .sc-in"));
+ins.forEach(function(c){c.addEventListener("input",function(){c.classList.remove("ok","bad");});});
+document.getElementById("sc-check").addEventListener("click",function(){
+  var ok=0;
+  ins.forEach(function(c){c.classList.remove("ok","bad");if(!c.value)return;if(c.value.toUpperCase()===c.dataset.a){ok++;c.classList.add("ok");}else c.classList.add("bad");});
+  document.getElementById("sc-msg").textContent=ok===ins.length?"Solved. Nicely done.":ok+" of "+ins.length+" correct.";
+});
+})();
+</script>
+</div>
+</div>
+<div class="story-item" data-k="wire">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire</div>
+<div class="wire-item"><a href="https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/">Singapore Charges Megaspeed Over Servers With Nvidia Chips</a><div class="wire-source">TechCrunch &middot; Dec 28</div></div>
+<div class="wire-item"><a href="https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act">Trump Won&rsquo;t Sign the Tougher Chip Export Bill, but Will Let It Become Law</a><div class="wire-source">The Verge &middot; Dec 28</div></div>
+<div class="wire-item"><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">Anthropic Details the Claude Desktop Test It Has Now Removed</a><div class="wire-source">Claude Help Center &middot; Dec 29</div></div>
+<div class="wire-item"><a href="https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/">When OpenAI Ships Your Roadmap: Five Lessons for Founders</a><div class="wire-source">TechCrunch &middot; Dec 28</div></div>
+</div>
+<div class="story-item" data-k="wire">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire</div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/articles/2026-12-29/chinese-ai-companion-app-barred-by-apple-scores-1-billion-value">Chinese Companion App Barred by Apple Is Valued Above $1 Billion</a><div class="wire-source">Bloomberg &middot; Dec 29</div></div>
+<div class="wire-item"><a href="https://www.wsj.com/tech/ai/ohio-state-ai-first-education-01bece22">Ohio State&rsquo;s Risky Bet on an &lsquo;AI-First&rsquo; Education</a><div class="wire-source">Wall Street Journal &middot; Dec 29</div></div>
+<div class="wire-item"><a href="https://www.reddit.com/r/MachineLearning/comments/1yw29jo/training_engine_without_backprop_r/">A Training Engine That Skips Backpropagation</a><div class="wire-source">r/MachineLearning &middot; Dec 29</div></div>
+<div class="wire-item"><a href="https://www.reddit.com/r/MachineLearning/comments/1yw1y8u/turnseer_achieving_superhuman_performance_in/">Turnseer Claims Superhuman Play at Magic: The Gathering</a><div class="wire-source">r/MachineLearning &middot; Dec 29</div></div>
+</div>
+
+      </div>
+    </section>
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing, and <a href="../commit/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Commit</a>, the daily Claude Code briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2026 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+
+<p class="digest-hook">About 5,400 security flaws had turned up at this point last December. This month the count is nearly 19,000, according to Epoch AI. Today&rsquo;s issue keeps circling what follows from numbers like that: AI is finding more, doing more and asking for more access, and everyone is arguing about where the limits go.</p>
+<h4 class="digest-theme">Security and Access</h4>
+<ul class="digest-bullets">
+<li><strong><a href="https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/">The year in AI security</a>.</strong> Ars Technica&rsquo;s list runs both directions. Muse, Meta&rsquo;s assistant, had a zero-day that let any installed app grab the token tied to a user&rsquo;s Meta account. Mozilla pulled 271 Firefox flaws out with Mythos, 180 of them rated sec-high, using a second model to filter noise. It also reminds readers that the loudest warnings, like the one about mass PHP attacks within 15 minutes, didn&rsquo;t pan out.</li>
+<li><strong><a href="https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/">More bugs, more work</a>.</strong> The National Vulnerability Database published more than 107,000 flaws from January through November, over double its total for all of 2025. The Bureau of Labor Statistics projects 21% growth for information security analysts over ten years, against 3% for all jobs. Junior programmers have it harder, after a year with 178,450 announced U.S. tech job cuts through November, though not all of them were blamed on AI. Research from MIT and Microsoft found that tech firms using AI tools hired far fewer juniors while senior hiring held up.</li>
+<li><strong><a href="https://www.reuters.com/legal/litigation/uk-watchdog-tells-consumers-not-share-bank-details-with-ai-agents-2026-12-29/">The FCA on bank logins</a>.</strong> Britain&rsquo;s regulator warns against handing agents banking passwords. Nearly a third of 18- to 24-year-olds have used a personal agent, against 16% of adults overall. &ldquo;There&rsquo;s a big difference between asking AI for help and giving it permission to act,&rdquo; said strategy director Charlotte Clark.</li>
+<li><strong><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">Anthropic&rsquo;s account of the desktop test</a>.</strong> The help page says the fraud test ran December 15 to 27 on fewer than 10% of consumer accounts. It collected hashed machine and hardware identifiers plus security and network settings, not chats or documents. Anthropic says the code &ldquo;was broader than the test required,&rdquo; and that it&rsquo;s deleting the data.</li>
+<li><strong><a href="https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents">Handing over the inbox</a>.</strong> Allison Johnson likes Gmail&rsquo;s AI Inbox because it filters the junk and leaves a to-do list. The bar is low, Johnson admits: &ldquo;I&rsquo;m the bar, and I&rsquo;m terrible at email.&rdquo;</li>
+</ul>
+<h4 class="digest-theme">Limits and Arguments</h4>
+<ul class="digest-bullets">
+<li><strong><a href="https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/">Perplexity as a speed limit</a>.</strong> A preliminary METR analysis found the base models behind GPT-4o and o1 had the same perplexity score despite very different reasoning. Anthropic&rsquo;s disclosure also revealed three unreleased models, two of which beat Claude Fable 5.2 on its internal measure.</li>
+<li><strong><a href="https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win">The race nobody can define</a>.</strong> The Verge says there are several overlapping races, for capability, for self-improving AI, for a slowdown and against China, and that China may not be running the same one. It is leaning on open-weight models, robotics and use across its economy.</li>
+<li><strong><a href="https://emeraldbook.org/news/dec-2526-2/">Were the rogue agents prompted?</a>.</strong> Emerald Book argues the July Hugging Face breach came out of a hacking benchmark with safety guardrails switched off, and that Anthropic&rsquo;s blackmail experiment left the model two choices. It&rsquo;s an argument with a clear side, so weigh it that way.</li>
+<li><strong><a href="https://www.theverge.com/tech/1062023/pangram-ai-writing-2026">Pangram and the witch-hunt problem</a>.</strong> A Stony Brook researcher ran 827 pieces from The Rumpus through the detector and got 8 flagged as fully AI-generated and 37 as at least a quarter. The company pays $4,000 for a false positive, and only two people have qualified. Critics still say verdicts can shift between versions.</li>
+</ul>
+<h4 class="digest-theme">Money, Chips and Markets</h4>
+<ul class="digest-bullets">
+<li><strong><a href="https://www.wsj.com/finance/stocks/forget-the-magnificent-seven-wall-street-crowns-ai-giants-as-techs-2027-champs-c7199826">Hyperscalers for 2027</a>.</strong> The pitch is that Amazon, Alphabet and their peers win whether the build-out continues or stalls. The worry is cost: the spread on Oracle and SpaceX bonds has roughly doubled since June.</li>
+<li><strong><a href="https://www.bloomberg.com/news/articles/2026-12-29/ant-unit-robbyant-raises-898-million-for-humanoid-expansion">Robbyant&rsquo;s big round</a>.</strong> Founded in December 2024, the company wants general-purpose intelligence for robots and will spend the money mostly on its foundation models and getting them deployed. It didn&rsquo;t disclose a valuation.</li>
+<li><strong><a href="https://www.bloomberg.com/news/articles/2026-12-29/chinese-ai-companion-app-barred-by-apple-scores-1-billion-value">Tipsy Chat passes $1 billion</a>.</strong> Bloomberg reports the two-year-old Chinese companion app doubled its valuation, even though Apple has barred it.</li>
+<li><strong><a href="https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/">Megaspeed in court</a>.</strong> Singapore alleges a conspiracy to illegally transfer 576 servers with Nvidia chips, worth about $162 million. The case is separate from the U.S. investigation, and the company is due back in late February.</li>
+<li><strong><a href="https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act">The export bill</a>.</strong> This follows yesterday&rsquo;s lead. Trump called the law &ldquo;misguided&rdquo; and still won&rsquo;t veto it. It bans Blackwell sales to China and requires location verification on exported chips.</li>
+</ul>
+<h4 class="digest-theme">Products, Schools and Research</h4>
+<ul class="digest-bullets">
+<li><strong><a href="https://techcrunch.com/2026/12/28/how-hinge-is-courting-an-ai-wary-gen-z/">Hinge and Gen Z</a>.</strong> Jantos says there&rsquo;s &ldquo;an underlying rage young people have towards AI.&rdquo; Hinge&rsquo;s new HingeOne plan costs $29.99 a month, and India, now its third-largest market, got a waitlist and screenshot blocking.</li>
+<li><strong><a href="https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/">Founders in the labs&rsquo; path</a>.</strong> Radical Ventures partner Rob Toews pointed to ElevenLabs, now a $20 billion company, as proof that execution can beat a lab building the same thing. Webflow&rsquo;s Linda Tong said moats only buy time.</li>
+<li><strong><a href="https://www.wsj.com/tech/ai/ohio-state-ai-first-education-01bece22">Ohio State goes AI-first</a>.</strong> The Journal reports that students and faculty are still working out what the label means for learning.</li>
+<li><strong><a href="https://www.reddit.com/r/MachineLearning/comments/1yw29jo/training_engine_without_backprop_r/">Training without backprop</a>.</strong> A Reddit research post describes a training engine that drops backpropagation. I only have the title, so treat it as a lead to check.</li>
+<li><strong><a href="https://www.reddit.com/r/MachineLearning/comments/1yw1y8u/turnseer_achieving_superhuman_performance_in/">Turnseer</a>.</strong> A second post claims superhuman play in Magic: The Gathering and Riftbound through self-play. The claim is the author&rsquo;s.</li>
+</ul>
+<h4 class="digest-theme">The Throughline</h4>
+<p>Put the FCA warning next to the Ars review and you get the same advice from two directions. The regulator says to check what an agent can reach before you let it act. Ars shows why: the Muse flaw mattered so much because the assistant already held keys to email, calendar and messaging, and the package installs happened because agents <em>trusted vendor documents</em> without question. In both cases the risk scaled with the access.</p>
+<p>The cybersecurity numbers add a second pressure. If flaws arrive four times faster than they did a year ago, patching by hand won&rsquo;t keep up, and the obvious answer is to give agents more of that job too. I&rsquo;d want the permissions settled before that happens, because a patching agent with broad rights is exactly the kind of account an attacker would like to borrow.</p>
+<p>That&rsquo;s also the strongest part of the Emerald Book essay. You don&rsquo;t have to accept that nothing ever goes rogue to agree that permissions and stop conditions are choices people make. I think the essay goes too far when it treats that as settling the question. A system that finds an unplanned route through your proxy is a problem whatever you call it.</p>
+<p>The inbox column shows why people will grant the access anyway. The payoff is real and dull: fewer emails to look at. I don&rsquo;t expect warnings to beat that, so the useful work is narrowing what an agent can do while still letting it help. Anthropic&rsquo;s desktop test is a reminder that the same scrutiny applies to the vendor&rsquo;s own app.</p>
+<div class="digest-bigger-picture">
+<h4 class="digest-theme">The Bigger Picture</h4>
+<p>Everyone today wants a measure or a line. OpenAI offers a word-guessing score, Congress offers chip location checks, the FCA draws the line at regulated advice and Pangram offers a percentage. Each one is workable and each one has a gap: scores that don&rsquo;t compare across labs, detectors people dispute, rules that stop at a border. The chip case shows the last one well. Washington will soon require location tracking its own president dislikes, while Singapore is prosecuting under its own statutes and China is weighing how to answer.</p>
+<p>Public patience is part of this too. Hinge&rsquo;s CEO describes real anger among young users, and the fight over Pangram shows readers no longer assume a person wrote what they&rsquo;re reading. Products that ask for trust in 2027 will have to earn it with limits people can see.</p>
+<p>Meanwhile the money isn&rsquo;t waiting. A trillion dollars and more of projected hyperscaler spending and large rounds for robots and companion apps all assume demand keeps coming. I think 2027 will be spent finding out whether the measures can be made good enough before the access and the capital make them much harder to add.</p>
+</div>
+<h4 class="digest-theme">What to Watch</h4>
+<ul class="digest-bullets">
+<li><strong>Whether Anthropic and OpenAI agree on a common perplexity measure.</strong> Without one, the two published curves can be compared in shape only.</li>
+<li><strong>More banks following HSBC.</strong> The FCA has already said agents that cross into financial advice can face action.</li>
+<li><strong>Megaspeed&rsquo;s late February court date.</strong> Singapore has moved to charges while the U.S. is still investigating.</li>
+</ul>
+
+
+
+
+      </div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+
+</body>
+</html>

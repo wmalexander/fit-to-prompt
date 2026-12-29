@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-28",
-        lastPuzzleType: "acronym",
-        puzzleHistory: ["acronym"]
+        lastUpdated: "2026-12-29",
+        lastPuzzleType: "scramble",
+        puzzleHistory: ["acronym", "scramble"]
     },
     issues: [
+        {
+            date: "2026-12-29",
+            volume: 1,
+            issueNumber: 189,
+            title: "2026 Was the Year AI Changed Security for Good",
+            description: "Daily AI news roundup - December 29, 2026. AI's year in security, a UK warning about AI agents and bank logins, a word-guessing game proposed as a speed limit, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-29.html",
+            storyCount: 19,
+            puzzleType: "scramble"
+        },
         {
             date: "2026-12-28",
             volume: 1,
