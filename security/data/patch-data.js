@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-28"
+        lastUpdated: "2026-12-29"
     },
     issues: [
+        {
+            date: "2026-12-29",
+            issueNumber: 56,
+            title: "Attackers are reading mail through a mailcow flaw, so update to 2026-12b",
+            summary: "A mailcow webmail flaw under attack, PaperCut’s fixes and two node-forge certificate bugs lead today.",
+            url: "https://fittoprompt.com/security/issues/2026-12-29.html",
+            pressure: "high",
+            itemCount: 16
+        },
         {
             date: "2026-12-28",
             issueNumber: 55,

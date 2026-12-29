@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attackers are reading mail through a mailcow flaw, so update to 2026-12b | Fit to Patch No. 56, December 29, 2026</title>
+  <meta name="description" content="A mailcow webmail flaw under attack, PaperCut’s fixes and two node-forge certificate bugs lead today.">
+  <meta property="og:title" content="Fit to Patch No. 56: Attackers are reading mail through a mailcow flaw, so update to 2026-12b">
+  <meta property="og:description" content="A mailcow webmail flaw under attack, PaperCut’s fixes and two node-forge certificate bugs lead today.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-29.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Tuesday, December 29, 2026</span>
+        <span>No. 56</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>Attackers are reported to be exploiting a mailcow webmail flaw that can lead to every mailbox on the server, so update to 2026-12b.</li>
+<li>PaperCut has released fixes for the print server flaws used in attacks, and it wants every server checked for compromise.</li>
+<li>The <code>node-forge</code> library has two certificate checking bugs, so move to 1.5.0 or later.</li>
+<li>Ansible Galaxy was broken into and is offline, so revoke its access to your GitHub account if you ever signed in that way.</li>
+</ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">No login</span><span class="tag ">Webmail</span></div>
+<h3><a href="https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b">A mailcow webmail flaw can open every mailbox on the server</a></h3>
+<p>A bug in SOGo, the webmail that mailcow turns on by default, lets anyone read files in its container with no login, and those files can lead to all mail. The project says it has reports of exploitation. No CVE number is assigned yet. A version check will not show the fix, because the old and new builds both report SOGo 5.12.14.</p>
+<p class="do"><strong>Do</strong>Run <code>./update.sh</code> to reach 2026-12b, and change <code>DOVECOT_MASTER_PASS</code> if you set it by hand. If you cannot update, set <code>SKIP_SOGO=y</code>. SOGo run on its own has no fixed release for this bug yet; it should still be on 5.12.13 or later for a separate SQL injection (CVE-2026-160954).</p>
+<div class="sources">Sources: <a href="https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b">mailcow release notes</a> · <a href="https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160954">NVD 160954</a></div>
+</article>
+<article class="card ">
+<div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.2</span><span class="tag mono">CVE-2026-160620</span><span class="tag ">PaperCut</span></div>
+<h3><a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/">PaperCut fixes are out, and every server needs a check</a></h3>
+<p>Versions 26.0.8 and 25.0.15 fix seven flaws in NG and MF, two critical: one lets a new user take on an administrator’s rights, and one (CVE-2026-160619) can run code on MF. The company says attackers chained up to four flaws in a small number of targeted attacks. Version 24.x and older get no fix.</p>
+<p class="do"><strong>Do</strong>Install 26.0.8 (preferred on Linux and macOS) or 25.0.15, then look for signs of compromise, even on servers that are not on the internet.</p>
+<div class="sources">Sources: <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/">PaperCut bulletin</a> · <a href="https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160620">NVD 160620</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160619">NVD 160619</a></div>
+</article>
+<article class="card ">
+<div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-161211</span><span class="tag ">HTML checker</span></div>
+<h3><a href="https://github.com/advisories/GHSA-h42g-x9f9-rgvr">A self-hosted Nu HTML Checker can be made to run commands</a></h3>
+<p>When the validator runs as a web service (the Docker image, <code>vnu.war</code> or the servlet), a request with no login can point it at an attacker’s schema and run commands or read files. Running the command-line checker on your own files is not affected by itself. We found no report of attacks.</p>
+<p class="do"><strong>Do</strong>Update to 26.12.22. The Maven Central package is not updated yet, so use the GitHub release there, or block unknown <code>schema</code> and <code>preset</code> values at your proxy.</p>
+<div class="sources">Sources: <a href="https://github.com/advisories/GHSA-h42g-x9f9-rgvr">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161211">NVD 161211</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag crit">CVSS 10.0</span><span class="tag mono">CVE-2026-81735</span><span class="tag ">No npm fix</span><span class="tag ">MCP</span></div>
+<h3><a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html">ByteDance’s UI-TARS tool servers are reported under attack</a></h3>
+<p>Its command and file MCP servers listen on every network interface with no password. The Hacker News reports exploitation, citing the research firm VulnCheck; CISA has not listed it. The fix was merged on GitHub but never published to npm, and the project is archived. <code>@agent-infra/mcp-server-commands</code> and <code>mcp-server-filesystem</code> 1.2.29 are still vulnerable.</p>
+<p class="do"><strong>Do</strong>Remove these packages. If you must keep one, start it with <code>--host 127.0.0.1</code>, know that a second browser-based attack can still reach it, and look for unexpected child processes.</p>
+<div class="sources">Sources: <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81735">NVD 81735</a></div>
+</article>
+</div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-84255</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://wpscan.com/vulnerability/6d45e49b-6ee0-4371-8de2-aa4c9f127058/">PrivateContent lets a stranger sign in as any user</a></h3>
+<p>The membership plugins PrivateContent Free before 1.6.0 and PrivateContent before 9.11.0 hand out a login cookie without properly checking the request, including for administrators. We found no report of attacks.</p>
+<p class="do"><strong>Do</strong>Update the free plugin to 1.6.0 or the paid one to 9.11.0, then review administrator accounts.</p>
+<div class="sources">Sources: <a href="https://wpscan.com/vulnerability/6d45e49b-6ee0-4371-8de2-aa4c9f127058/">WPScan</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-84255">NVD 84255</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag high">CVSS 8.7</span><span class="tag mono">CVE-2026-161361</span><span class="tag wp">WordPress core library</span></div>
+<h3><a href="https://github.com/JamesHeinrich/getID3/security/advisories/GHSA-f3rf-5wmq-2q9p">WordPress 7.2 still ships a media library with a new memory bug</a></h3>
+<p>getID3 before 1.9.29 can use up all of PHP’s memory on a tiny crafted ASF or FLV file, ending that request. WordPress uses getID3 to read uploaded audio and video, and the 7.2 release carries 1.9.28, while its development copy already has 1.9.29. We found no WordPress advisory or attack report.</p>
+<p class="do"><strong>Do</strong>Do not patch core files by hand. Limit who can upload media, watch for the next WordPress release, and update to 1.9.29 anywhere you install getID3 yourself.</p>
+<div class="sources">Sources: <a href="https://github.com/JamesHeinrich/getID3/security/advisories/GHSA-f3rf-5wmq-2q9p">getID3 advisory</a> · <a href="https://github.com/WordPress/WordPress/blob/7.2/wp-includes/ID3/getid3.php">WordPress 7.2 copy</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161361">NVD 161361</a></div>
+</article>
+<div class="brief ">
+<div class="tags"><span class="tag high">Plugins</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-74924">Store and file plugins fix no-login access bugs</a></h3>
+<p>Update MultiVendorX to 5.0.18 (anyone could read and change store records, CVE-2026-74924), WPFunnels to 3.13.0 and Pro to 2.10.0 (other customers’ orders, CVE-2026-79628), and File Manager for Google Drive to 1.6.8 (anyone could delete Drive files, CVE-2026-88906).</p>
+</div>
+<div class="brief ">
+<div class="tags"><span class="tag crit">CVSS 9.2</span><span class="tag ">PHP library</span></div>
+<h3><a href="https://github.com/gggeek/phpxmlrpc/security/advisories/GHSA-fcqg-mxvm-h8v9">phpxmlrpc can run code sent by a hostile server</a></h3>
+<p>Before 4.11.8, a malicious XML-RPC server could slip PHP into client code built with the <code>Wrapper</code> class’s returned source (CVE-2026-160850). Update to 4.11.8.</p>
+</div>
+</div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">CVSS 7.4</span><span class="tag mono">CVE-2026-161164</span><span class="tag mono">CVE-2026-159117</span><span class="tag ">npm</span></div>
+<h3><a href="https://github.com/advisories/GHSA-q5xr-2c22-5qfr">node-forge fixes two ways to fool certificate checks</a></h3>
+<p>Before 1.4.6, altered certificate data could still pass its signature check while being read differently. From 1.4.3 up to 1.5.0, <code>forge.http</code> and <code>forge.xhr</code> checked the wrong name field, which also affects TLS code copied from the old README. Both attacks need special conditions, such as a certificate from an authority your app already trusts.</p>
+<p class="do"><strong>Do</strong>Run <code>npm ls node-forge</code> and move every copy to 1.5.0 or later. Copies pulled in by other tools may need an override.</p>
+<div class="sources">Sources: <a href="https://github.com/advisories/GHSA-q5xr-2c22-5qfr">Signature advisory</a> · <a href="https://github.com/advisories/GHSA-9qhm-wq3j-j774">Host name advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161164">NVD 161164</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159117">NVD 159117</a></div>
+</article>
+<div class="brief ">
+<div class="tags"><span class="tag high">CVSS 8.4</span><span class="tag ">Apache mod_perl</span></div>
+<h3><a href="https://lists.apache.org/thread.html/nmnrjw665osqhjpn6mltx8kvzfbfjcvf">mod_perl’s status page can run Perl code</a></h3>
+<p>Apache2::Status in mod_perl 1.99_09 through 2.0.14 allows code execution (CVE-2026-154396). Update to 2.0.15, and do not leave <code>/perl-status</code> open to the public.</p>
+</div>
+<div class="brief ">
+<div class="tags"><span class="tag high">Still open</span><span class="tag ">Node.js</span></div>
+<h3><a href="https://github.com/socketio/socket.io/commit/6bc7358f591ad08cb3dbf1f7eee2a2b2ef01982c">No new Node.js or React advisories today</a></h3>
+<p>The newest <code>engine.io</code> 6.x release is still 6.6.13, which lacks the fix for a no-login server crash (CVE-2026-160211). Keep an error listener on the socket in your <code>upgrade</code> handler. Node.js 26 users should be on 26.15.1 or later (CVE-2026-143945).</p>
+</div>
+</div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Registry breach</span><span class="tag ">Ansible Galaxy</span><span class="tag ">CI</span></div>
+<h3><a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure">Ansible Galaxy was broken into and is still offline</a></h3>
+<p>Uploads starting December 7 were built to run on Galaxy’s own servers and collect credentials, including users’ GitHub sign-in tokens. Nothing published shows a token was taken. StepSecurity checked 1,026 collection versions published since then and found no malicious change, but says that is not an all-clear.</p>
+<p class="do"><strong>Do</strong>Revoke “Ansible Galaxy” under GitHub’s Authorized OAuth Apps, replace Galaxy publishing tokens, and keep your CI caches and mirrors instead of downloading again.</p>
+<div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure">StepSecurity</a> · <a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html">The Hacker News</a></div>
+</article>
+<div class="brief ">
+<div class="tags"><span class="tag high">Malware</span><span class="tag ">npm</span></div>
+<h3><a href="https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html">Three npm packages split a Windows trojan between them</a></h3>
+<p>SafeDep found <code>raster-svg</code>, <code>raster-decode</code> and <code>raster-run</code> working together: an installer hidden in an SVG logo, a decoder and a launcher. They have been removed from npm. Check your lockfiles for those names.</p>
+</div>
+<div class="brief ">
+<div class="tags"><span class="tag crit">CVSS 9.1</span><span class="tag ">SAML</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160694">A .NET sign-on library can accept forged logins</a></h3>
+<p>ITfoxtec.Identity.Saml2 before 4.23.1 can be tricked into reading an unsigned message while checking a genuine one (CVE-2026-160694). Update to 4.23.1.</p>
+</div>
+</div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+<article class="card kev wide">
+<div class="tags"><span class="tag kev">Exploited</span><span class="tag ">LiteLLM</span><span class="tag ">Next.js</span></div>
+<h3><a href="https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html">Attackers are draining AI provider keys from LiteLLM gateways</a></h3>
+<p>The firm Lupovis describes two operators. One broke into a company’s Next.js app with React2Shell (CVE-2025-55182), then took the LiteLLM master key from the same cluster and went on to its secrets manager. The other used a fixed SQL injection (CVE-2026-42208) against gateways open to the internet.</p>
+<p class="do"><strong>Do</strong>Run LiteLLM 1.83.7 or later and patched Next.js and React Server Components. If either was exposed while unpatched, replace the master key and every provider key.</p>
+<div class="sources">Sources: <a href="https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-55182">NVD 55182</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42208">NVD 42208</a></div>
+</article>
+<div class="brief wide">
+<div class="tags"><span class="tag ">Worth reading</span></div>
+<h3><a href="https://github.com/advisories/GHSA-q5xr-2c22-5qfr">An AI model helped find today’s node-forge signature bug</a></h3>
+<p>The <a href="https://github.com/advisories/GHSA-q5xr-2c22-5qfr">advisory</a> credits a researcher at Ada Logics, working with Anthropic’s Claude. It is a short, clear example of how one unchecked character can separate what gets signed from what gets read.</p>
+</div>
+</div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Update mailcow to 2026-12b, or turn SOGo off.</li>
+<li>Update PaperCut NG or MF and check the server for compromise.</li>
+<li>Update PrivateContent and any of the store or Drive plugins listed.</li>
+<li>Move <code>node-forge</code> to 1.5.0 or later.</li>
+<li>Revoke Ansible Galaxy’s GitHub access if you ever signed in with it.</li>
+<li>Remove the UI-TARS MCP servers, and update LiteLLM.</li>
+</ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-55182">CVE-2025-55182</a> <span class="kev-yes">KEV 12-05</span><span class="meta">React Server Components 19.0.0 to 19.2.0 · 10.0 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42208">CVE-2026-42208</a> <span class="kev-yes">KEV 05-08</span><span class="meta">LiteLLM 1.81.16 to before 1.83.7 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160954">CVE-2026-160954</a> <span class="meta">SOGo before 5.12.13 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160620">CVE-2026-160620</a> <span class="meta">PaperCut NG/MF · 9.2 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160619">CVE-2026-160619</a> <span class="meta">PaperCut MF · 9.2 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161211">CVE-2026-161211</a> <span class="meta">Nu HTML Checker before 26.12.22 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81735">CVE-2026-81735</a> <span class="meta">UI-TARS MCP servers · 10.0 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-84255">CVE-2026-84255</a> <span class="meta">PrivateContent plugins · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161361">CVE-2026-161361</a> <span class="meta">getID3 before 1.9.29 · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-74924">CVE-2026-74924</a> <span class="meta">MultiVendorX before 5.0.18 · 8.2 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-79628">CVE-2026-79628</a> <span class="meta">WPFunnels before 3.13.0, Pro before 2.10.0 · 8.2 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88906">CVE-2026-88906</a> <span class="meta">File Manager for Google Drive before 1.6.8 · 8.6 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160850">CVE-2026-160850</a> <span class="meta">phpxmlrpc before 4.11.8 · 9.2 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161164">CVE-2026-161164</a> <span class="meta">node-forge before 1.4.6 · 7.4 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159117">CVE-2026-159117</a> <span class="meta">node-forge 1.4.3 to before 1.5.0 · 7.4 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154396">CVE-2026-154396</a> <span class="meta">mod_perl 1.99_09 to 2.0.14 · 8.4 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160211">CVE-2026-160211</a> <span class="meta">Engine.IO 4.0.0 to 6.6.13 and before 3.6.3 · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143945">CVE-2026-143945</a> <span class="meta">Node.js 26 before 26.15.1 · 9.8 v3.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160694">CVE-2026-160694</a> <span class="meta">ITfoxtec.Identity.Saml2 before 4.23.1 · 9.1 v3.1</span></li>
+</ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 29, 2026 04:35 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/commit/"><small>Also from Fit to Prompt</small><strong>Fit to Commit</strong><span>The daily Claude Code briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 33 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
