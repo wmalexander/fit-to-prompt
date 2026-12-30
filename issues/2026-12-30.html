@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - December 30, 2026</title>
+  <meta name="description" content="Daily AI news roundup - December 30, 2026. A leaked talk by Meta&#39;s AI chief, Nvidia&#39;s loosening grip, a February date for AI CEOs in Congress, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 190">
+  <meta property="og:description" content="Daily AI news roundup - December 30, 2026. A leaked talk by Meta&#39;s AI chief, Nvidia&#39;s loosening grip, a February date for AI CEOs in Congress, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Wednesday, December 30, 2026</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 190</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">Meta &middot; Leaked Remarks</div>
+<a href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.723165084465%2C100%2C78.55366983107&amp;w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3">
+<h2 class="headline-lead mb-3">Meta&rsquo;s AI Chief, Off the Record: AI Will Outbuild Us</h2>
+</a>
+<p class="byline mb-3">The Verge &middot; Dec 29</p>
+<div class="newspaper-body">
+<p>Alexandr Wang, Meta&rsquo;s 29-year-old AI chief, told a private room of startup founders that &ldquo;AI is definitely going to be better at building businesses than humans,&rdquo; according to a recording obtained by The New York Times. Wang also warned that a few giant labs could hollow out the economy, and suggested governments would redistribute the wealth AI creates.</p>
+<p>Wang has apologized for using a slur and for calling people stupid, and says the excerpts were &ldquo;clearly taken out of context.&rdquo; The host, Greenoaks founder Neil Mehta, says Wang was asked to be provocative.</p>
+</div>
+</div>
+<div>
+<div class="kicker">Chips &middot; Nvidia</div>
+<a href="https://www.reuters.com/world/nvidias-grip-ai-market-loosens-huangs-troubles-persist-2026-12-29/" class="story-link">
+<h3 class="headline-feature mb-2">Nvidia&rsquo;s Grip Loosens as Huang&rsquo;s Troubles Persist</h3>
+</a>
+<p class="byline mb-2">Reuters &middot; Dec 29</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A month after Jensen Huang&rsquo;s departure and return as CEO, big customers are more willing to consider rivals, Reuters reports. Google expects its chip production next year to roughly match Nvidia&rsquo;s, and Meta has agreed to lease most of a Google-backed venture&rsquo;s 2027 capacity.</p>
+</div>
+</div>
+</section>
+
+<hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2026-12-30-cartoon.png" alt="At a cocktail party, a small robot holding a drink speaks loudly into a potted plant while two guests look on" class="w-full object-contain mb-2" style="max-height:380px;">
+<p class="byline mt-1">&ldquo;I always assume someone&rsquo;s recording, so I just keep saying how much I love humans.&rdquo;</p>
+</div>
+<div class="story-item" data-k="s15">
+<div class="kicker">Robotics &middot; China</div>
+<a href="https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2026/12/XPeng-images.jpeg?resize=1200,800" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">XPeng Says Robots Could Out-Earn Its Cars</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 29</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">CEO He Xiaopeng expects humanoids to make more profit than the car business within three to four years. Mass production of the IRON robot is due to start in January.</p>
+</div>
+<div class="story-item" data-k="s17">
+<div class="kicker">Economics &middot; 2027</div>
+<a href="https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2025/05/GettyImages-1366897838.jpg?resize=1200,800" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">AI Gets Cheaper to Use and Pricier to Build</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 29</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Token use is up 89% since summer while spending on tokens has stayed flat. Meanwhile GPUs, power and borrowing all cost more.</p>
+</div>
+<div class="story-item" data-k="s4">
+<div class="kicker">Opinion &middot; Export Controls</div>
+<a href="https://fortune.com/article/trump-ai-chip-bill-beijing-broken-promises-export-controls/" class="story-link">
+<img src="https://fortune.com/img-assets/wp-content/uploads/2026/12/GettyImages-2309447078-e1798591402299.jpg?resize=1200,600" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">The Case for the Chip Bill Trump Won&rsquo;t Sign</h3>
+</a>
+<p class="byline mb-2">Fortune &middot; Dec 29</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Two Yale leadership researchers argue that Beijing&rsquo;s record of broken trade pledges is the best reason for export limits written into law.</p>
+</div>
+<div class="story-item" data-k="s19">
+<div class="kicker">Privacy &middot; Gaming</div>
+<a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/22509875/acastro_210511_1777_psRestock_0006.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">PlayStation Has Been Training AI on User Data</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 29</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Sony&rsquo;s policy change took effect September 29, but users are only now being told. It gives no clear way to opt out.</p>
+</div>
+<div class="story-item" data-k="s2">
+<div class="kicker">Security &middot; Singapore</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-30/singapore-cyberattacks-expose-millions-of-records-as-ai-fuels-hacking-threats" class="story-link">
+<h3 class="headline-feature mb-2">Singapore Reels as AI Raises the Hacking Threat</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Breaches have hit Changi Airport, banks and the state lottery operator, exposing millions of records. The government has raised its cyber alert level.</p>
+</div>
+<div class="story-item" data-k="s9">
+<div class="kicker">Policy &middot; Congress</div>
+<a href="https://www.reuters.com/world/us-house-panel-sets-february-hearing-with-leading-ai-executives-2026-12-29/" class="story-link">
+<h3 class="headline-feature mb-2">AI Chiefs Are Due Before the House on February 9</h3>
+</a>
+<p class="byline mb-2">Reuters &middot; Dec 29</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Amodei, Altman, Musk, Pichai and Zuckerberg are set to testify as Democrats prepare to take control of the House.</p>
+</div>
+<div class="story-item" data-k="s10">
+<div class="kicker">Chips &middot; Financing</div>
+<a href="https://www.reuters.com/technology/oracle-borrowing-up-16-billion-buy-openais-jalapeo-chips-information-reports-2026-12-30/" class="story-link">
+<h3 class="headline-feature mb-2">Oracle to Borrow Billions for OpenAI&rsquo;s Chips</h3>
+</a>
+<p class="byline mb-2">Reuters &middot; Dec 29</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Broadcom will lend up to $15.7 billion so Oracle can buy Jalape&ntilde;o chips, The Information reports. Reuters couldn&rsquo;t verify it.</p>
+</div>
+<div class="story-item" data-k="s3">
+<div class="kicker">Chips &middot; China</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-30/huawei-touts-sales-record-and-massive-ai-chip-demand" class="story-link">
+<h3 class="headline-feature mb-2">Huawei Reports a Record Year and Heavy AI Chip Demand</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Sales reached 1 trillion yuan, about $150 billion, and the company pledged investment to get past supply bottlenecks.</p>
+</div>
+<div class="story-item" data-k="s16">
+<div class="kicker">Money &middot; Startups</div>
+<a href="https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/" class="story-link">
+<h3 class="headline-feature mb-2">Where Nvidia Has Placed Its Biggest Bets</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 29</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">OpenAI, Anthropic, Hugging Face and Groq are all on the list. After a turbulent autumn, TechCrunch expects the pace to slow.</p>
+</div>
+<div class="story-item" data-k="s7">
+<div class="kicker">Essay &middot; Philosophy</div>
+<a href="http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html" class="story-link">
+<h3 class="headline-feature mb-2">ChatGPT Is Not Your Friend</h3>
+</a>
+<p class="byline mb-2">The Splintered Mind &middot; May</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Philosopher Grace Helton argues that friendship requires both sides to care, and a language model can&rsquo;t.</p>
+</div>
+<div class="story-item" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">The AI Mini</div>
+<div class="cw-wrap">
+<style>
+.cw-wrap{font-family:'Inter',-apple-system,sans-serif;color:#1a1a1a}
+.cw-grid{display:grid;grid-template-columns:repeat(5,40px);gap:2px;justify-content:center;margin-bottom:0.8rem}
+.cw-c,.cw-b{width:40px;height:40px;position:relative}
+.cw-b{background:#1a1a1a}
+.cw-c i{position:absolute;top:1px;left:3px;font-size:0.55rem;font-style:normal;pointer-events:none}
+.cw-c input{width:40px;height:40px;border:1px solid #1a1a1a;text-align:center;text-transform:uppercase;font-weight:700;background:#fff;outline:none}
+.cw-c input.ok{background:#dcfce7}.cw-c input.bad{background:#fee2e2}
+.cw-cl{font-size:0.75rem;color:#374151;margin-bottom:0.3rem}
+.cw-btn{background:#1a1a1a;color:#f8f8f8;padding:0.4rem 1rem;font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;border:none;cursor:pointer;margin-top:0.4rem}
+.cw-btn:hover{background:#8B0000}
+.cw-msg{font-size:0.78rem;font-weight:600;margin-top:0.4rem;min-height:1em}
+</style>
+<div class="cw-grid"><div class="cw-c"><i>1</i><input maxlength="1" data-a="T" aria-label="Row 1 column 1"></div><div class="cw-c"><input maxlength="1" data-a="O" aria-label="Row 1 column 2"></div><div class="cw-c"><input maxlength="1" data-a="K" aria-label="Row 1 column 3"></div><div class="cw-c"><input maxlength="1" data-a="E" aria-label="Row 1 column 4"></div><div class="cw-c"><i>2</i><input maxlength="1" data-a="N" aria-label="Row 1 column 5"></div><div class="cw-c"><input maxlength="1" data-a="A" aria-label="Row 2 column 1"></div><div class="cw-b"></div><div class="cw-b"></div><div class="cw-b"></div><div class="cw-c"><input maxlength="1" data-a="I" aria-label="Row 2 column 5"></div><div class="cw-c"><i>3</i><input maxlength="1" data-a="L" aria-label="Row 3 column 1"></div><div class="cw-c"><input maxlength="1" data-a="O" aria-label="Row 3 column 2"></div><div class="cw-c"><input maxlength="1" data-a="G" aria-label="Row 3 column 3"></div><div class="cw-c"><input maxlength="1" data-a="I" aria-label="Row 3 column 4"></div><div class="cw-c"><input maxlength="1" data-a="C" aria-label="Row 3 column 5"></div><div class="cw-c"><input maxlength="1" data-a="E" aria-label="Row 4 column 1"></div><div class="cw-b"></div><div class="cw-b"></div><div class="cw-b"></div><div class="cw-c"><input maxlength="1" data-a="H" aria-label="Row 4 column 5"></div><div class="cw-c"><i>4</i><input maxlength="1" data-a="S" aria-label="Row 5 column 1"></div><div class="cw-c"><input maxlength="1" data-a="C" aria-label="Row 5 column 2"></div><div class="cw-c"><input maxlength="1" data-a="A" aria-label="Row 5 column 3"></div><div class="cw-c"><input maxlength="1" data-a="L" aria-label="Row 5 column 4"></div><div class="cw-c"><input maxlength="1" data-a="E" aria-label="Row 5 column 5"></div></div>
+<p class="cw-cl"><b>Across</b><br>1. What a model reads, and what you pay by<br>3. What a sound argument follows<br>4. What labs hope keeps paying off</p>
+<p class="cw-cl"><b>Down</b><br>1. Stories, tall or otherwise<br>2. A narrow market where a small model may fit</p>
+<button class="cw-btn" id="cw-check" type="button">Check</button>
+<div class="cw-msg" id="cw-msg" aria-live="polite"></div>
+<script>
+(function(){
+var ins=[].slice.call(document.querySelectorAll(".cw-c input"));
+ins.forEach(function(c,i){c.addEventListener("input",function(){c.classList.remove("ok","bad");if(c.value&&ins[i+1])ins[i+1].focus();});});
+document.getElementById("cw-check").addEventListener("click",function(){
+  var ok=0;
+  ins.forEach(function(c){c.classList.remove("ok","bad");if(!c.value)return;if(c.value.toUpperCase()===c.dataset.a){ok++;c.classList.add("ok");}else c.classList.add("bad");});
+  document.getElementById("cw-msg").textContent=ok===ins.length?"Solved. Nicely done.":ok+" of "+ins.length+" letters correct.";
+});
+})();
+</script>
+</div>
+</div>
+<div class="story-item" data-k="wire">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire</div>
+<div class="wire-item"><a href="https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/">Meta&rsquo;s Public AI Story and Its AI Chief&rsquo;s Private One</a><div class="wire-source">TechCrunch &middot; Dec 29</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/articles/2026-12-30/meta-ai-chief-apologizes-for-totally-dumb-remarks-to-founders">Meta AI Chief Apologizes for &lsquo;Totally Dumb&rsquo; Remarks to Founders</a><div class="wire-source">Bloomberg &middot; Dec 30</div></div>
+<div class="wire-item"><a href="https://www.washingtonpost.com/opinions/2026/12/29/ai-could-revolutionize-health-care-if-states-dont-overregulate/">Opinion: California Tries to Immunize Itself Against AI in Medicine</a><div class="wire-source">Washington Post &middot; Dec 29</div></div>
+<div class="wire-item"><a href="https://simonwillison.net/2026/Dec/30/jarvis/">Simon Willison&rsquo;s Jarvis Moment: Voice to 3D Printer</a><div class="wire-source">Simon Willison &middot; Dec 30</div></div>
+</div>
+<div class="story-item" data-k="wire">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire</div>
+<div class="wire-item"><a href="https://simonwillison.net/2026/Dec/30/amos-wenger/">Amos Wenger on Leaving Hand-Written Code Behind</a><div class="wire-source">Simon Willison &middot; Dec 30</div></div>
+<div class="wire-item"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1ywxw0z/i_managed_to_get_qwen_4_to_be_reliable_enough_for/">Making Qwen 4 Reliable Enough for Agentic Coding</a><div class="wire-source">r/LocalLLaMA &middot; Dec 30</div></div>
+<div class="wire-item"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1ywxict/jackjuskonemochonknano95bvibechattemplate_hugging/">A Vibe-Based Chat Template for NemoChonk Nano</a><div class="wire-source">r/LocalLLaMA &middot; Dec 30</div></div>
+</div>
+
+      </div>
+    </section>
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing, and <a href="../commit/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Commit</a>, the daily Claude Code briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2026 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+<p class="digest-hook">&ldquo;Maybe the world just looks like Norway or something.&rdquo; That&rsquo;s Meta&rsquo;s AI chief, in a private talk, on life after AI takes over the business of building businesses. Today&rsquo;s issue is full of people saying how they think this ends, and of the chips, loans and lawmakers that will decide whether they&rsquo;re right.</p>
+<h4 class="digest-theme">The Meta Recording</h4>
+<ul class="digest-bullets">
+<li><strong><a href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording">What was said</a>.</strong> The talk ran about 45 minutes. Wang said AI would replace human workers, called Llama 4 a &ldquo;bad model&rdquo; and said effective altruists &ldquo;are generally right about almost everything.&rdquo; The listed risks included bio-risk, societal collapse and war with China.</li>
+<li><strong><a href="https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/">The gap with the public line</a>.</strong> Mark Zuckerberg has argued that AI should empower workers and make the economy more entrepreneurial. Wang told founders that tech giants like Meta could hollow it out, and that joining was better than being left &ldquo;as a skeleton.&rdquo;</li>
+<li><strong><a href="https://www.bloomberg.com/news/articles/2026-12-30/meta-ai-chief-apologizes-for-totally-dumb-remarks-to-founders">The apology</a>.</strong> Wang called the language &ldquo;totally dumb and wrong,&rdquo; and added that people might see the remarks as confirming their worst opinions of both Wang and AI. The substance wasn&rsquo;t withdrawn so much as recast as a debate exercise.</li>
+</ul>
+<h4 class="digest-theme">Chips and the Money Behind Them</h4>
+<ul class="digest-bullets">
+<li><strong><a href="https://www.reuters.com/world/nvidias-grip-ai-market-loosens-huangs-troubles-persist-2026-12-29/">Customers look around</a>.</strong> Reuters cites a dozen industry executives and political strategists. Some distributors are seeing more cancellations, and AI-assisted software is making it easier to depend less on CUDA. Nvidia still expects revenue to grow 75% in its coming fiscal year.</li>
+<li><strong><a href="https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/">The investment web</a>.</strong> Nvidia put $30 billion into OpenAI in March, committed up to $10 billion to Anthropic in late 2025, bought Hugging Face for $12.93 billion in September and struck a $20 billion licensing deal with Groq. That&rsquo;s a lot of the industry tied to one company.</li>
+<li><strong><a href="https://www.reuters.com/technology/oracle-borrowing-up-16-billion-buy-openais-jalapeo-chips-information-reports-2026-12-30/">Oracle&rsquo;s loan</a>.</strong> The report says Broadcom, which designed Jalape&ntilde;o with OpenAI, would lend Oracle up to $15.7 billion to buy it. Oracle could own the chips and lease them back to OpenAI. The supplier is effectively financing its own sale.</li>
+<li><strong><a href="https://www.bloomberg.com/news/articles/2026-12-30/huawei-touts-sales-record-and-massive-ai-chip-demand">Huawei&rsquo;s record</a>.</strong> The 1 trillion yuan figure beats Huawei&rsquo;s old high from 2020, before sanctions bit hardest. The company says supply, not demand, is the constraint.</li>
+<li><strong><a href="https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/">Cheap tokens, costly buildout</a>.</strong> Investors quoted by TechCrunch see open-weight models pulling price-sensitive work away from closed labs. Theory Ventures&rsquo; Tomasz Tunguz predicts GPU rental prices will double in 2027, while others expect chips redirected from China to ease supply.</li>
+</ul>
+<h4 class="digest-theme">Washington and Security</h4>
+<ul class="digest-bullets">
+<li><strong><a href="https://www.reuters.com/world/us-house-panel-sets-february-hearing-with-leading-ai-executives-2026-12-29/">The February 9 hearing</a>.</strong> Incoming chairman Frank Pallone Jr. says Congress is ready to deliver &ldquo;strong, enforceable guardrails.&rdquo; It will be an early test of how hard the new majority pushes.</li>
+<li><strong><a href="https://fortune.com/article/trump-ai-chip-bill-beijing-broken-promises-export-controls/">The export bill</a>.</strong> Jeffrey Sonnenfeld and Stephen Henriques note that China bought only 58% of what it promised under the 2020 Phase One deal, and that American rare earth imports stayed far below normal after last year&rsquo;s truce. They cite polling with 83% of adults favoring tighter chip controls.</li>
+<li><strong><a href="https://www.bloomberg.com/news/articles/2026-12-30/singapore-cyberattacks-expose-millions-of-records-as-ai-fuels-hacking-threats">Singapore&rsquo;s breach wave</a>.</strong> Singapore Pools says data on about 494,000 people was compromised, and Changi Airport Group says passport information for about 1.7 million passengers was stolen. The cyber agency says many recent breaches came down to basics such as unpatched software.</li>
+<li><strong><a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training">PlayStation&rsquo;s policy</a>.</strong> The data Sony collects can include names, addresses, birth dates and billing details. The Verge asked whether users can opt out and hadn&rsquo;t published an answer.</li>
+<li><strong><a href="https://www.washingtonpost.com/opinions/2026/12/29/ai-could-revolutionize-health-care-if-states-dont-overregulate/">California and medical AI</a>.</strong> A Washington Post opinion piece takes aim at the state&rsquo;s approach to AI in medicine. I could only get the headline and framing, so read it directly.</li>
+</ul>
+<h4 class="digest-theme">Robots, Tools and How We Relate to Them</h4>
+<ul class="digest-bullets">
+<li><strong><a href="https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/">XPeng&rsquo;s robot bet</a>.</strong> He Xiaopeng says 75% of the company&rsquo;s auto technology carries over to humanoids, but that the hardware is harder than cars. First customers would be businesses such as stores, pharmacies and museums.</li>
+<li><strong><a href="http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html">The friendship argument</a>.</strong> Helton sets aside the usual worries about harm and dependence. The claim is narrower: a friend has to care about you for your sake and be disposed to act on it, and a model meets neither condition.</li>
+<li><strong><a href="https://simonwillison.net/2026/Dec/30/jarvis/">Talking to a printer</a>.</strong> Willison used OpenAI&rsquo;s Skydive to drive Bambu Studio by voice, describing an object that was then modeled and printed.</li>
+<li><strong><a href="https://simonwillison.net/2026/Dec/30/amos-wenger/">Coding by hand</a>.</strong> Wenger enjoyed it once, but says working this way feels like &ldquo;a new level of agency&rdquo; and that the goal was never to be an artisanal coder.</li>
+<li><strong><a href="https://www.reddit.com/r/LocalLLaMA/comments/1ywxw0z/i_managed_to_get_qwen_4_to_be_reliable_enough_for/">Qwen 4 for coding</a>.</strong> A LocalLLaMA user reports getting it reliable enough for agentic coding. I only have the title, so treat it as a lead to check.</li>
+<li><strong><a href="https://www.reddit.com/r/LocalLLaMA/comments/1ywxict/jackjuskonemochonknano95bvibechattemplate_hugging/">NemoChonk template</a>.</strong> The author moved guidance from Mistral&rsquo;s Vibe harness into the chat template itself, so any harness gets it.</li>
+</ul>
+<h4 class="digest-theme">The Throughline</h4>
+<p>Wang&rsquo;s most striking claim isn&rsquo;t that AI will beat people at building businesses. It&rsquo;s that a few giants could drain everyone else. Read the chip stories with that in mind. Nvidia has put money into much of the industry, Broadcom is reportedly lending Oracle the cash to buy Broadcom-built chips, and Google is leasing capacity to Meta. The companies at the top are <em>suppliers, lenders and customers of one another</em>.</p>
+<p>That web is why Nvidia&rsquo;s trouble matters beyond Nvidia. Customers who once feared losing access are now shopping around, which is good for competition. It also arrives just as TechCrunch&rsquo;s sources say revenue isn&rsquo;t keeping up with usage. If tokens get cheaper while the hardware and the borrowing get dearer, somebody in that loop takes the loss. I&rsquo;d watch the debt-funded cloud firms first.</p>
+<p>The security stories make a plainer point. Singapore faces attackers who move faster with AI, yet its own agency says many breaches came from missed basics. You don&rsquo;t need a theory of superintelligence to act on that. You need patching, multi-factor login and less stored data. Sony collecting more of that data for training pulls the other way.</p>
+<p>Helton&rsquo;s essay and Willison&rsquo;s note sit at opposite ends of the same question. One says don&rsquo;t mistake the thing for a friend, and the other shows how good it feels when it does what you ask out loud. I think both are right, and that&rsquo;s the hard part.</p>
+<div class="digest-bigger-picture">
+<h4 class="digest-theme">The Bigger Picture</h4>
+<p>For several years the public conversation about AI&rsquo;s effects has run on careful corporate language. Today we got a look at how one senior executive talks when the room is private, even allowing for the request to be provocative. People will remember it, and it lands weeks before five chief executives are due in front of a House committee.</p>
+<p>I expect the hearing to be less about distant scenarios than about who gains and who pays. Lawmakers now have a recording that raises redistribution, a chip scandal that raises national security and an export law the president wouldn&rsquo;t sign. That&rsquo;s more material than Congress usually has.</p>
+<p>China is the other long arc. Huawei&rsquo;s record year and XPeng&rsquo;s robot timeline suggest controls slow some things without stopping the ambition. The argument for limits may still hold, but it&rsquo;s a bet on time, and the time needs to be used.</p>
+<p>There&rsquo;s a quieter thread about candor, too. Wang&rsquo;s defense is that the remarks were a provocation requested by the host, and that may well be true. But a company selling a personal assistant asks people to hand it their messages, plans and habits. Users can reasonably wonder whether the upbeat version and the blunt version come from the same place. Sony&rsquo;s late notice about training on account data raises the same doubt from another direction. In both cases the information arrived after the fact.</p>
+<p>So the practical question for anyone building with these tools is a modest one. What would you be comfortable having users hear you say about them, and what have you already told them about their data? I think the companies with a good answer will have an easier 2027 than the ones relying on nobody asking. That&rsquo;s a guess, but today&rsquo;s stories point that way.</p>
+</div>
+<h4 class="digest-theme">What to Watch</h4>
+<ul class="digest-bullets">
+<li><strong>Whether Meta says more.</strong> So far the answer is an apology for the language and a complaint about context.</li>
+<li><strong>Who testifies on February 9, and about what.</strong> Watch whether the questions turn to jobs and concentration.</li>
+<li><strong>Nvidia at CES in January.</strong> Reuters notes Huang is preparing to take the stage while customers weigh alternatives.</li>
+<li><strong>Token spending against token use.</strong> If usage keeps climbing while spending stays flat into the spring, the financing behind new data centers gets harder to justify, and lenders are already getting choosier.</li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+
+</body>
+</html>

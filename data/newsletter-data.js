@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-29",
-        lastPuzzleType: "scramble",
-        puzzleHistory: ["acronym", "scramble"]
+        lastUpdated: "2026-12-30",
+        lastPuzzleType: "crossword",
+        puzzleHistory: ["acronym", "scramble", "crossword"]
     },
     issues: [
+        {
+            date: "2026-12-30",
+            volume: 1,
+            issueNumber: 190,
+            title: "Meta's AI Chief, Off the Record",
+            description: "Daily AI news roundup - December 30, 2026. A leaked talk by Meta's AI chief, Nvidia's loosening grip, a February date for AI CEOs in Congress, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-30.html",
+            storyCount: 19,
+            puzzleType: "crossword"
+        },
         {
             date: "2026-12-29",
             volume: 1,
