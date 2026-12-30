@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Livewire lets strangers run code on Laravel sites, so update to 4.4.14 | Fit to Patch No. 57, December 30, 2026</title>
+  <meta name="description" content="A no-login Laravel Livewire flaw, a remote Linux kernel bug and newly exploited GLPI and HTML checker flaws lead today.">
+  <meta property="og:title" content="Fit to Patch No. 57: Livewire lets strangers run code on Laravel sites, so update to 4.4.14">
+  <meta property="og:description" content="A no-login Laravel Livewire flaw, a remote Linux kernel bug and newly exploited GLPI and HTML checker flaws lead today.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-30.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Wednesday, December 30, 2026</span>
+        <span>No. 57</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>Laravel sites using Livewire should update to 4.4.14 now, because a stranger can run code through a paginated component.</li>
+<li>A new Linux kernel flaw, ConfusedTCP, can crash web servers remotely, and several older kernel branches have no fix yet.</li>
+<li>An exploited Brotli bug reaches code-server and Bun, so check your Node.js and Bun versions.</li>
+<li>CISA has listed GLPI and Nu HTML Checker flaws as exploited, and the latter was used to break into the W3C.</li>
+</ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag crit">Critical</span><span class="tag crit">No login</span><span class="tag ">Laravel</span></div>
+<h3><a href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p">A Livewire flaw lets a stranger run PHP on your Laravel server</a></h3>
+<p>In <code>livewire/livewire</code> 4.3.2 through 4.4.13, an attacker with no login can get the server to sign data it later trusts, then read the <code>APP_KEY</code> and database and run code. It applies if they can reach any component that uses <code>WithPagination</code>, including one behind open sign-up. No CVE number is assigned, and we found no report of attacks.</p>
+<p class="do"><strong>Do</strong>Update to 4.4.14; there is no workaround. If you think you were targeted, replace <code>APP_KEY</code> and other secrets in your config.</p>
+<div class="sources">Sources: <a href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p">Livewire advisory</a> · <a href="https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html">The Hacker News</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag crit">No login</span><span class="tag mono">CVE-2026-157840</span><span class="tag ">Linux servers</span></div>
+<h3><a href="https://www.openwall.com/lists/oss-security/2026/12/29/9">“ConfusedTCP” can crash Linux web servers from the internet</a></h3>
+<p>A remote attacker can corrupt kernel memory on a server that uses both IPv4 and IPv6 and has a TCP port open. It takes guessing a value first; in the researcher’s test, crashing a default Ubuntu 24.04 nginx server took 48 minutes. Code execution was shown only in a lab with a key protection turned off. Fixes are in 7.4, 7.3.11 and 6.18.71; the 6.12, 6.6 and 6.1 branches had none on December 29.</p>
+<p class="do"><strong>Do</strong>Install your distribution’s fixed kernel when it lands and reboot. Until then, apply the researcher’s firewall rule from the <a href="https://agus.red/ConfusedTCP#mitigation">mitigation notes</a> (it does not survive a reboot).</p>
+<div class="sources">Sources: <a href="https://www.openwall.com/lists/oss-security/2026/12/29/9">oss-security post</a> · <a href="https://agus.red/ConfusedTCP">Researcher write-up</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157840">NVD 157840</a></div>
+</article>
+<article class="card kev">
+<div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.2</span><span class="tag mono">CVE-2026-111497</span><span class="tag ">Node.js</span></div>
+<h3><a href="https://github.com/advisories/GHSA-gcvg-jpfh-4xm8">An old Brotli bug means code-server and Bun need updates</a></h3>
+<p>CISA has listed this Brotli decoder flaw as exploited since October 27. New advisories show code-server passed requests with no login into the copy inside Node.js, and that Bun 1.4.3 and earlier bundle it too. Any Node app that unpacks <code>br</code> data from outside has the same exposure.</p>
+<p class="do"><strong>Do</strong>Run Node.js 22.23.4, 24.22.1 or 26.12.1 or later, Bun 1.4.4 and code-server 4.141.1. Rebuild Bun compiled binaries.</p>
+<div class="sources">Sources: <a href="https://github.com/advisories/GHSA-gcvg-jpfh-4xm8">code-server advisory</a> · <a href="https://github.com/advisories/GHSA-663w-cv8g-jj2p">Bun advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111497">NVD 111497</a></div>
+</article>
+<article class="card kev">
+<div class="tags"><span class="tag kev">Exploited</span><span class="tag mono">CVE-2026-52728</span><span class="tag mono">CVE-2020-15175</span><span class="tag ">PHP</span></div>
+<h3><a href="https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html">CISA says two GLPI help desk flaws are being exploited</a></h3>
+<p>One, in the GenericObject plugin (2.12.0 through 2.14.14), lets a user with permission to edit object types run PHP, and CISA says it has been chained with another flaw to need no login. The other is a 2020 bug in GLPI before 9.5.2 that can expose logs and user sessions without a login.</p>
+<p class="do"><strong>Do</strong>Update GLPI to a current release and GenericObject to 2.14.15 or later, then check for unfamiliar administrator sessions and PHP files.</p>
+<div class="sources">Sources: <a href="https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52728">NVD 52728</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-15175">NVD 15175</a></div>
+</article>
+
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag crit">CVSS 9.3 to 9.8</span><span class="tag crit">No login</span><span class="tag wp">WordPress</span></div>
+<h3><a href="https://patchstack.com/database/wordpress/plugin/gutenverse/vulnerability/wordpress-gutenverse-plugin-4-2-6-sql-injection-vulnerability">Update Gutenverse, the Responsive theme and two other add-ons</a></h3>
+<p>Patchstack lists no-login SQL injection in the Gutenverse plugin up to 4.2.6 (CVE-2026-157129), the Responsive theme up to 6.5.5 (CVE-2026-159675) and DirectoryPress up to 3.7.1 (CVE-2026-159735). A Hungarian WooCommerce pickup point plugin up to 4.3.5 has PHP object injection (CVE-2026-159722). We found no report of attacks, though Patchstack expects bugs like these to be targeted.</p>
+<p class="do"><strong>Do</strong>Move to Gutenverse 4.2.8, Responsive 6.5.6, DirectoryPress 3.7.2 and the pickup point plugin 4.3.7, or later.</p>
+<div class="sources">Sources: <a href="https://patchstack.com/database/wordpress/plugin/gutenverse/vulnerability/wordpress-gutenverse-plugin-4-2-6-sql-injection-vulnerability">Gutenverse</a> · <a href="https://patchstack.com/database/wordpress/theme/responsive/vulnerability/wordpress-responsive-theme-6-5-5-sql-injection-vulnerability">Responsive</a> · <a href="https://patchstack.com/database/wordpress/plugin/directorypress/vulnerability/wordpress-directorypress-plugin-3-7-1-sql-injection-vulnerability">DirectoryPress</a> · <a href="https://patchstack.com/database/wordpress/plugin/hungarian-pickup-points-for-woocommerce/vulnerability/wordpress-csomagpontok-es-szallitasi-cimkek-woocommerce-hez-plugin-4-3-5-php-object-injection-vulnerability">Pickup points</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157129">NVD 157129</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159675">NVD 159675</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159735">NVD 159735</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159722">NVD 159722</a></div>
+</article>
+
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">CVSS 7.5</span><span class="tag mono">CVE-2026-162048</span><span class="tag mono">CVE-2026-162092</span><span class="tag ">npm</span></div>
+<h3><a href="https://github.com/advisories/GHSA-q6pp-gp3x-fc7h">node-tar can leak other users’ data or crash your service</a></h3>
+<p>In <code>tar</code> 8.x, <code>ReadEntry.arrayBuffer()</code> and <code>bytes()</code> can return far more memory than the file holds, including other uploads or tokens. Separately, a cut-off gzip upload can exit the whole process in a way <code>try/catch</code> cannot stop.</p>
+<p class="do"><strong>Do</strong>Move every copy of <code>tar</code> 8.x to 8.1.5 or later.</p>
+<div class="sources">Sources: <a href="https://github.com/advisories/GHSA-q6pp-gp3x-fc7h">Memory leak advisory</a> · <a href="https://github.com/advisories/GHSA-qxp6-2fh7-hvwj">Crash advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162048">NVD 162048</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162092">NVD 162092</a></div>
+</article>
+<div class="brief ">
+<div class="tags"><span class="tag high">More fixes</span><span class="tag ">npm</span></div>
+<h3><a href="https://github.com/advisories/GHSA-wh4r-fjr5-fj52">node-forge publishes another batch of advisories</a></h3>
+<p>New ones include a TLS client that can skip server certificate checks on a resumed session (CVE-2026-161284) and a slow certificate chain attack (CVE-2026-159083). Version 1.5.0, yesterday’s target, covers them; 1.6.0 is now the latest.</p>
+</div>
+<div class="brief ">
+<div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag ">Meteor</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162164">Meteor apps can leak password reset tokens</a></h3>
+<p>Two flaws let someone with no login pull reset tokens and 2FA secrets (CVE-2026-162163, CVE-2026-162164). Update to 3.4.4, 3.5.5 or later.</p>
+</div>
+<article class="card wide">
+<div class="tags"><span class="tag high">CVSS 7.2</span><span class="tag mono">CVE-2026-149407</span><span class="tag ">Apache Syncope</span></div>
+<h3><a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html">Apache was broken into through its own Syncope demo</a></h3>
+<p>The foundation says an intruder reached internal systems, backups and stored credentials through a public demo that handed out administrator access. A connector shipped by default lets an administrator run commands. It does not believe any project source code or releases were affected.</p>
+<p class="do"><strong>Do</strong>Upgrade to Syncope 4.1.5 or 4.2.0, remove the ConnId CMD connector JAR if it is still there, and restart. Never publish a demo with real admin rights next to real data.</p>
+<div class="sources">Sources: <a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149407">NVD 149407</a></div>
+</article>
+
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+<article class="card kev wide">
+<div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-161211</span><span class="tag ">HTML checker</span></div>
+<h3><a href="https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html">The Nu HTML Checker flaw was used to break into the W3C</a></h3>
+<p>Yesterday we had seen no attacks. CISA has now listed the flaw, and the W3C says attackers ran commands on its validator server, then used SSH keys and passwords found there to reach many more.</p>
+<p class="do"><strong>Do</strong>If you run the checker as a web service, update to 26.12.22 (check that your install channel has it) and replace any keys that server could read.</p>
+<div class="sources">Sources: <a href="https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html">The Hacker News</a> · <a href="https://github.com/advisories/GHSA-h42g-x9f9-rgvr">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161211">NVD 161211</a></div>
+</article>
+<div class="brief ">
+<div class="tags"><span class="tag high">CVSS 7.8</span><span class="tag ">Vite+</span></div>
+<h3><a href="https://github.com/advisories/GHSA-9hp4-wvx6-pwcw">Vite+ could run code from a cloned repository</a></h3>
+<p>Several flaws let a hostile repository choose the code that runs on your machine (CVE-2026-162180, CVE-2026-162118, CVE-2026-162119, CVE-2026-162142). Update <code>vite-plus</code> to 1.12.0 or later.</p>
+</div>
+<div class="brief ">
+<div class="tags"><span class="tag high">CVSS 8.1</span><span class="tag ">Build tools</span></div>
+<h3><a href="https://github.com/advisories/GHSA-fqqw-8w82-9whr">HTML Minifier can turn escaped text into template code</a></h3>
+<p>This matters if minified output goes through a template engine (CVE-2026-162103). Use <code>html-minifier</code> 5.6.4. No fix is known for <code>html-minifier-terser</code>.</p>
+</div>
+<div class="brief wide">
+<div class="tags"><span class="tag high">Firewall bypass</span><span class="tag mono">CVE-2026-157642</span><span class="tag ">Linux</span></div>
+<h3><a href="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html">“BunkerBuster” gets past IPv6 firewall rules</a></h3>
+<p>Traffic from the internet can reach a port your host firewall blocks, such as SSH; the service’s own login still applies. It needs a separate fix from this month’s earlier IPv6 bypass. Kernels 6.6.166, 6.12.123, 6.18.69 and 7.3.10 have it, but major distributions had not shipped it on December 29.</p>
+</div>
+
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-82515</span><span class="tag ">MCP</span></div>
+<h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-82515">Pulumi’s MCP server can be taken over across the network</a></h3>
+<p>In HTTP mode, <code>@pulumi/mcp-server</code> 0.1.6 up to 0.3.0 listens on every interface with no password. A stranger can make it fetch and run a provider they pick, with access to your Pulumi token and cloud credentials.</p>
+<p class="do"><strong>Do</strong>Update to 0.3.0. If an older copy was reachable, replace the Pulumi access token and cloud keys.</p>
+<div class="sources">Sources: <a href="https://www.vulncheck.com/advisories/pulumi-mcp-server-0.3.0-unauthenticated-remote-code-execution-via-http-transport">VulnCheck</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-82515">NVD 82515</a></div>
+</article>
+<div class="brief ">
+<div class="tags"><span class="tag ">Privacy</span><span class="tag ">Claude Desktop</span></div>
+<h3><a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html">Anthropic removes a hidden device scanner from Claude Desktop</a></h3>
+<p>The company says the fraud test ran on under 10% of personal accounts and collected device details, not chats or documents. Update to 20.3155.2 (stable), 20.9373.0 (latest) or 19.39161.8 (staggered) or later.</p>
+</div>
+<div class="brief ">
+<div class="tags"><span class="tag ">Breach</span><span class="tag ">Cloud</span></div>
+<h3><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google says Gemini code was taken from a test environment</a></h3>
+<p>An attacker used a flaw involving an employee credential to copy code for two Gemini 4 models. Google reports no access to customer data. Check what your own test accounts can reach.</p>
+</div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Update Livewire to 4.4.14.</li>
+<li>Patch Linux kernels, or add the ConfusedTCP firewall rule until a fix ships.</li>
+<li>Update Node.js, Bun and code-server for the Brotli flaw.</li>
+<li>Update GLPI and its GenericObject plugin, and the Nu HTML Checker if you host it.</li>
+<li>Update the listed WordPress theme and plugins.</li>
+<li>Move <code>tar</code> to 8.1.5 and <code>node-forge</code> to 1.5.0 or later.</li>
+</ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111497">CVE-2026-111497</a> <span class="kev-yes">KEV 10-27</span><span class="meta">Brotli 1.0.3 to 1.2.0 (not 1.0.10 or 1.1.1) · 9.2 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52728">CVE-2026-52728</a> <span class="kev-yes">KEV 12-29</span><span class="meta">GLPI GenericObject 2.12.0 to 2.14.14 · 8.9 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-15175">CVE-2020-15175</a> <span class="kev-yes">KEV 12-29</span><span class="meta">GLPI before 9.5.2 · 7.4 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161211">CVE-2026-161211</a> <span class="kev-yes">KEV 12-29</span><span class="meta">Nu HTML Checker before 26.12.22 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157840">CVE-2026-157840</a> <span class="meta">Linux kernel · no NVD score yet</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157129">CVE-2026-157129</a> <span class="meta">Gutenverse up to 4.2.6 · 9.3 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159675">CVE-2026-159675</a> <span class="meta">Responsive theme up to 6.5.5 · 9.3 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159735">CVE-2026-159735</a> <span class="meta">DirectoryPress up to 3.7.1 · 9.3 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159722">CVE-2026-159722</a> <span class="meta">Hungarian pickup points for WooCommerce up to 4.3.5 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162048">CVE-2026-162048</a> <span class="meta">tar 8.0.0 to before 8.1.5 · 7.5 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162092">CVE-2026-162092</a> <span class="meta">tar 8.0.0 to before 8.1.4 · 7.1 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161284">CVE-2026-161284</a> <span class="meta">node-forge before 1.4.6 · 7.4 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159083">CVE-2026-159083</a> <span class="meta">node-forge before 1.5.0 · 7.5 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162163">CVE-2026-162163</a> <span class="meta">Meteor before 3.3.4, 3.4.3, 3.5.4 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162164">CVE-2026-162164</a> <span class="meta">Meteor before 3.4.4, 3.5.5 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149407">CVE-2026-149407</a> <span class="meta">Apache Syncope 3.0.0 to 4.1.4 · 7.2 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162180">CVE-2026-162180</a> <span class="meta">vite-plus 1.2.0 to before 1.11.1 · 7.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162118">CVE-2026-162118</a> <span class="meta">vite-plus before 1.12.0 · 7.0 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162119">CVE-2026-162119</a> <span class="meta">vite-plus before 1.11.1 · 7.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162142">CVE-2026-162142</a> <span class="meta">vite-plus before 1.11.1 · 7.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162103">CVE-2026-162103</a> <span class="meta">HTML Minifier before 5.6.4 · 8.1 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157642">CVE-2026-157642</a> <span class="meta">Linux kernel · no NVD score yet</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-82515">CVE-2026-82515</a> <span class="meta">Pulumi MCP server 0.1.6 to before 0.3.0 · 9.3 v4.0</span></li>
+</ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 30, 2026 04:37 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/commit/"><small>Also from Fit to Prompt</small><strong>Fit to Commit</strong><span>The daily Claude Code briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 33 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

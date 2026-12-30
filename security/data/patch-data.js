@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-29"
+        lastUpdated: "2026-12-30"
     },
     issues: [
+        {
+            date: "2026-12-30",
+            issueNumber: 57,
+            title: "Livewire lets strangers run code on Laravel sites, so update to 4.4.14",
+            summary: "A no-login Laravel Livewire flaw, a remote Linux kernel bug and newly exploited GLPI and HTML checker flaws lead today.",
+            url: "https://fittoprompt.com/security/issues/2026-12-30.html",
+            pressure: "high",
+            itemCount: 16
+        },
         {
             date: "2026-12-29",
             issueNumber: 56,
