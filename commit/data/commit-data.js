@@ -6,9 +6,18 @@ const COMMIT_DATA = {
     meta: {
         title: "Fit to Commit",
         subtitle: "How developers are working with Claude Code right now",
-        lastUpdated: "2026-12-29"
+        lastUpdated: "2026-12-30"
     },
     issues: [
+        {
+            date: "2026-12-30",
+            issueNumber: 9,
+            title: "A developer traced what changed in Claude Code's compaction",
+            summary: "One developer's traces of thinner compaction summaries, how to control what survives, the software factory debate, video editing with agents and Google's Workspace MCP cap.",
+            url: "https://fittoprompt.com/commit/issues/2026-12-30.html",
+            version: "2.1.358",
+            itemCount: 5
+        },
         {
             date: "2026-12-29",
             issueNumber: 8,

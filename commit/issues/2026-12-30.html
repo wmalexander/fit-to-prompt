@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A developer traced what changed in Claude Code's compaction | Fit to Commit No. 9, December 30, 2026</title>
+  <meta name="description" content="One developer's traces of thinner compaction summaries, how to control what survives, the software factory debate, video editing with agents and Google's Workspace MCP cap.">
+  <meta property="og:title" content="Fit to Commit No. 9: A developer traced what changed in Claude Code's compaction">
+  <meta property="og:description" content="One developer's traces of thinner compaction summaries, how to control what survives, the software factory debate, video editing with agents and Google's Workspace MCP cap.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/commit/issues/2026-12-30.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/commit.css">
+  <script src="../assets/commit.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/commit</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">$_</div>
+        <h1>Fit to <span>Commit</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Wednesday, December 30, 2026</span>
+        <span>No. 9</span>
+        <span class="pressure normal">Claude Code 2.1.358</span>
+      </div>
+    </header>
+
+    <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>A developer's session logs show Claude Code's compaction summaries now keep much less file detail, at least with Opus 5.6 in their projects.</li>
+<li>You can steer what survives with a section in <code>CLAUDE.md</code>, a focused <code>/compact</code> or a hook.</li>
+<li>A Hacker News thread asks whether anyone needs a "software factory" of autonomous agents, and opinions split.</li>
+<li>Google's Workspace MCP servers cap standard-tier projects at 5,000 requests a day per product.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="try-this">
+          <div class="block-head"><span class="num">01</span><h2>Try this today</h2><p>One technique you can use in the next ten minutes</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Context</span><span class="tag mono">Compaction</span></div>
+<h3><a href="https://code.claude.com/docs/en/context-window">Tell compaction what to keep</a></h3>
+<p>Compaction replaces your conversation with a summary. Your project-root <code>CLAUDE.md</code> is reloaded from disk afterward, but something you only said in chat can get lost. Add a short section like this to <code>CLAUDE.md</code>, and edit it to match your work:</p>
+<pre class="snippet"><code># Compact instructions
+
+When you summarize, keep the goal of this session, what I ruled out and why,
+the key code from files you changed, and the last test command and its result.</code></pre>
+<p>Before a long new step, you can also run <code>/compact focus on the auth bug fix</code> with your own topic. For facts that must come back word for word, the docs show a <code>SessionStart</code> hook with a <code>compact</code> matcher, whose output is added after every compaction. When you switch to unrelated work, <code>/clear</code> is the better choice.</p>
+<p class="do"><strong>Do</strong>Add the section to one active repo today, and move any rule you keep repeating in chat into <code>CLAUDE.md</code>.</p>
+<div class="sources">Sources: <a href="https://code.claude.com/docs/en/context-window">Docs: context window</a> · <a href="https://code.claude.com/docs/en/costs">Docs: compact instructions</a> · <a href="https://code.claude.com/docs/en/hooks-guide">Docs: hooks guide</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="in-the-wild">
+          <div class="block-head"><span class="num">02</span><h2>In the wild</h2><p>How developers are actually working, and what they are arguing about</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Analysis</span><span class="tag mono">Opus 5.6</span></div>
+<h3><a href="https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html">Compaction summaries got shorter on file detail, and Opus 5.6 rereads more</a></h3>
+<p>Drew Breunig went through their own session traces and Claude Code's source after long sessions started to feel off. By Breunig's account, the compaction prompt lost its separate analysis step on December 9. Their median compaction time with Opus 5.5 was 62 seconds with that step, and 33 seconds with Opus 5.6 without it.</p>
+<p>The summaries changed too. In Breunig's data, the median "Files and Code" section fell from 4,972 characters with Opus 5.5 to 2,658 with Opus 5.6, and the share with a code snippet fell from 56% to 9%. Opus 5.6 then pulled in far more file content right after compacting. Breunig's worry is that files in a messy repo can then outweigh what you told Claude. These are one person's projects, the comparison mixes a prompt change with a model change, and Breunig says they cannot be sure this explains the behavior.</p>
+<p class="do"><strong>Do</strong>After a compaction, ask Claude to restate the goal and constraints before it continues, and correct anything it lost.</p>
+<div class="sources">Sources: <a href="https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html">Drew Breunig: Can you master a tool you can't understand?</a> · <a href="https://news.ycombinator.com/item?id=51110228">Hacker News discussion</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag med">Discussion</span><span class="tag mono">HN 80+</span></div>
+<h3><a href="https://news.ycombinator.com/item?id=51103021">Who needs a software factory?</a></h3>
+<p>A developer with 25 years of experience says two or three parallel Claude Code sessions already work well, and asks why anyone would hand the job to a larger autonomous setup. Some replies call it extra orchestration that burns tokens. Others say factories pay off on repetitive work such as integrations and maintenance, or that building one ended the burnout of babysitting agents.</p>
+<p class="do"><strong>Do</strong>Before automating a pipeline, name the repeated task it will handle and how you will check the output.</p>
+<div class="sources">Sources: <a href="https://news.ycombinator.com/item?id=51103021">Hacker News discussion</a></div>
+</article>
+<article class="card">
+<div class="tags"><span class="tag low">Workflow</span><span class="tag mono">Video</span></div>
+<h3><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/">Using a coding agent to edit demo videos</a></h3>
+<p>Simon Willison published a short daily video from December 1 to 25, some of them made by Alex Garcia, and says the last few of Willison's own were edited entirely by GPT-6.3 Astra and Claude Opus 5.6. Willison's method is to give Claude Code or Codex the MP4 and a subtitle file to work from. Willison rates the results as comparable to their own editing, and says they are not experienced at it.</p>
+<p class="do"><strong>Do</strong>Try it on a copy of one screen recording: export subtitles, then ask for specific cuts.</p>
+<div class="sources">Sources: <a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/">Simon Willison: advent calendar retrospective</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="tools">
+          <div class="block-head"><span class="num">03</span><h2>Tools, talks &amp; plugins</h2><p>New things to install or watch, with a skeptical eye</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag med">Limits</span><span class="tag mono">MCP</span></div>
+<h3><a href="https://developers.google.com/workspace/guides/quota-usage-tiers">Check your quota tier if Claude Code talks to Gmail or Drive</a></h3>
+<p>Google's usage tiers page says standard-tier projects using its Workspace MCP servers are capped at 5,000 requests per day, per project, per product, and some tools count as more than one request. Higher limits need the paid scaled tier or an internal-use exception that a Workspace super administrator turns on.</p>
+<p>A Hacker News post titled it a ban on Claude Code and Codex scripts, but the page quoted there describes limits. One commenter says Google support told them that letting an AI use the API directly breaks the terms. That is one unconfirmed account, and another commenter disputes it.</p>
+<p class="do"><strong>Do</strong>If you have a heavy agent job against Workspace, estimate its daily requests and read the eligibility rules before you rely on it.</p>
+<div class="sources">Sources: <a href="https://developers.google.com/workspace/guides/quota-usage-tiers">Google Workspace usage tiers</a> · <a href="https://news.ycombinator.com/item?id=51109874">Hacker News discussion</a></div>
+</article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="col-side">
+        <section class="subscribe" id="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with what shipped and one thing to try.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittocommit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittocommit', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Add compact instructions to one repo's <code>CLAUDE.md</code>.</li>
+<li>Have Claude restate the goal after your next compaction.</li>
+<li>Check your Workspace quota tier if agents use it.</li>
+          </ul>
+        </section>
+
+        <section class="side-box" id="versions">
+          <h2>Current versions</h2>
+          <ul class="ledger">
+<li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code 2.1.358</a><span class="meta">Dec 23 · Windows <code>rm</code> checks in auto mode</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.358">Agent SDK (TypeScript) 0.3.358</a><span class="meta">Dec 23 · matches Claude Code 2.1.358</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205">Agent SDK (Python) 0.2.205</a><span class="meta">Dec 23</span></li>
+          </ul>
+          <p class="fine">No new Claude Code releases since Dec 23, and nothing notable from Codex CLI, Gemini CLI or Cursor.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/security/"><small>Also from Fit to Prompt</small><strong>Fit to Patch</strong><span>The daily web security briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this issue is made: candidates come from the Claude Code changelog and docs, Anthropic, the Agent SDK repos, practitioner blogs, Hacker News, YouTube and the release feeds of other coding agents. Every command, flag, setting and version named here was checked against the release notes, the Claude Code docs or the installed CLI on Dec 30, 2026 05:17 ET. Benchmark figures are the vendor's own.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All issues</a> · Fit to Commit is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
