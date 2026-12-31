@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShortPixel, on 300,000 WordPress sites, needs an update to 6.6.4 | Fit to Patch No. 58, December 31, 2026</title>
+  <meta name="description" content="A ShortPixel code execution flaw, four ws crash bugs for Node.js and newly confirmed PaperCut attacks lead today.">
+  <meta property="og:title" content="Fit to Patch No. 58: ShortPixel, on 300,000 WordPress sites, needs an update to 6.6.4">
+  <meta property="og:description" content="A ShortPixel code execution flaw, four ws crash bugs for Node.js and newly confirmed PaperCut attacks lead today.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2026-12-31.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Thursday, December 31, 2026</span>
+        <span>No. 58</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>ShortPixel Image Optimizer, on 300,000 WordPress sites, lets a contributor run code until you update to 6.6.4.</li>
+<li>Four new advisories for the <code>ws</code> WebSocket package let a peer crash or stall Node.js servers.</li>
+<li>CISA says attackers are exploiting four PaperCut flaws that now have fixes.</li>
+<li>A long-standing glibc bug gives a local user root on most Linux servers, so update the library.</li>
+
+            
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+<article class="card wide"><div class="tags"><span class="tag crit">CVSS 9.9</span><span class="tag mono">CVE-2026-159389</span><span class="tag wp">WordPress</span></div><h3><a href="https://patchstack.com/database/wordpress/plugin/shortpixel-image-optimiser/vulnerability/wordpress-shortpixel-image-optimizer-plugin-6-6-3-remote-code-execution-rce-vulnerability">A contributor account can run code through ShortPixel Image Optimizer</a></h3><p>Versions 6.6.3 and older of this image plugin, which WordPress.org lists at 300,000 active installs, have a remote code execution flaw. Patchstack says an attacker needs at least a Contributor login and expects the bug to be used in mass attacks. CISA does not list it as exploited.</p><p class="do"><strong>Do</strong>Update ShortPixel Image Optimizer to 6.6.4 or later, then review who has Contributor access or higher.</p><div class="sources">Sources: <a href="https://patchstack.com/database/wordpress/plugin/shortpixel-image-optimiser/vulnerability/wordpress-shortpixel-image-optimizer-plugin-6-6-3-remote-code-execution-rce-vulnerability">Patchstack</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159389">NVD 159389</a></div></article>
+<article class="card "><div class="tags"><span class="tag high">CVSS 7.5</span><span class="tag mono">4 CVEs</span><span class="tag ">npm</span></div><h3><a href="https://github.com/advisories/GHSA-w7p6-25gg-jppr">Four ws bugs let one peer crash or stall a WebSocket server</a></h3><p>The widely used <code>ws</code> package can be crashed, run out of memory or have its event loop blocked by the other end of a connection. The advisories reached GitHub’s reviewed database on December 30 and 31.</p><p class="do"><strong>Do</strong>Update to 8.23.4, 7.5.16, 6.2.9 or 5.2.10, and check for old copies pulled in by other packages with <code>npm ls ws</code>.</p><div class="sources">Sources: <a href="https://github.com/advisories/GHSA-w7p6-25gg-jppr">Crash</a> · <a href="https://github.com/advisories/GHSA-rx28-c24h-x234">Memory</a> · <a href="https://github.com/advisories/GHSA-25qv-j4h4-x525">Parsing</a> · <a href="https://github.com/advisories/GHSA-8862-65x6-997w">Compression</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162250">NVD 162250</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162251">NVD 162251</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162252">NVD 162252</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162253">NVD 162253</a></div></article>
+<article class="card kev"><div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.3</span><span class="tag ">PaperCut</span></div><h3><a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog">CISA confirms attacks on four PaperCut flaws</a></h3><p>CISA added four PaperCut NG and MF bugs to its exploited list on December 30, including a way to get a login token it should not have and one that can run code on MF. Three were fixed on December 29, and the token flaw (CVE-2026-94182) in the earlier 25.0.14 and 26.0.7. PaperCut has no fix for version 24 and older against the December 29 flaws.</p><p class="do"><strong>Do</strong>Install 26.0.8 or 25.0.15 and check the server for compromise. CISA’s date for two of the four is January 2.</p><div class="sources">Sources: <a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog">CISA</a> · <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/">PaperCut bulletin</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182">NVD 94182</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160619">NVD 160619</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160616">NVD 160616</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160618">NVD 160618</a></div></article>
+<article class="card wide"><div class="tags"><span class="tag high">CVSS 7.8</span><span class="tag mono">CVE-2026-136270</span><span class="tag ">Linux</span></div><h3><a href="https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/">An old glibc bug gives any local user root on most Linux servers</a></h3><p>Researchers report getting root through <code>su</code> on default installs of Debian 11 to 13, RHEL 8 and 9, Amazon Linux 2023 and others. An attacker needs a way to run commands first, such as a shell from a hacked web app. Alpine and most slim container images are not affected. The full exploit has not been released.</p><p class="do"><strong>Do</strong>Update glibc through your distribution’s package manager on every server you run.</p><div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/">BleepingComputer</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136270">NVD 136270</a></div></article>
+            
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+<article class="card "><div class="tags"><span class="tag crit">CVSS up to 9.8</span><span class="tag mono">3 CVEs</span><span class="tag wp">WordPress</span></div><h3><a href="https://patchstack.com/database/wordpress/plugin/wordlift/vulnerability/wordpress-wordlift-plugin-3-54-20-privilege-escalation-vulnerability">WordLift, AutomatorWP and Groundhogg have no-login flaws</a></h3><p>Patchstack reports that each can be attacked without an account: WordLift through 3.54.20 (privilege escalation), AutomatorWP through 6.1.7 (PHP object injection) and Groundhogg through 4.14.3 (SQL injection).</p><p class="do"><strong>Do</strong>Update to WordLift 3.54.21, AutomatorWP 6.1.8 and Groundhogg 4.14.4, or anything newer.</p><div class="sources">Sources: <a href="https://patchstack.com/database/wordpress/plugin/wordlift/vulnerability/wordpress-wordlift-plugin-3-54-20-privilege-escalation-vulnerability">WordLift</a> · <a href="https://patchstack.com/database/wordpress/plugin/automatorwp/vulnerability/wordpress-automatorwp-plugin-6-1-7-php-object-injection-vulnerability">AutomatorWP</a> · <a href="https://patchstack.com/database/wordpress/plugin/groundhogg/vulnerability/wordpress-groundhogg-plugin-4-14-3-sql-injection-vulnerability">Groundhogg</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-158972">NVD 158972</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159730">NVD 159730</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159725">NVD 159725</a></div></article>
+<article class="card "><div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-160019</span><span class="tag wp">WooCommerce</span></div><h3><a href="https://patchstack.com/database/wordpress/plugin/woocommerce-pdf-invoices/vulnerability/wordpress-invoices-for-woocommerce-plugin-3-2-1-php-object-injection-vulnerability">Invoices for WooCommerce has no patch</a></h3><p>Versions 3.2.1 and older of the <code>woocommerce-pdf-invoices</code> plugin allow PHP object injection with no login, according to Patchstack. WordPress.org shows the plugin as closed.</p><p class="do"><strong>Do</strong>Deactivate and delete it, then move to a maintained invoicing plugin.</p><div class="sources">Sources: <a href="https://patchstack.com/database/wordpress/plugin/woocommerce-pdf-invoices/vulnerability/wordpress-invoices-for-woocommerce-plugin-3-2-1-php-object-injection-vulnerability">Patchstack</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160019">NVD 160019</a></div></article>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+<article class="card "><div class="tags"><span class="tag high">CVSS 7.5</span><span class="tag mono">CVE-2026-162278</span><span class="tag ">npm</span></div><h3><a href="https://github.com/advisories/GHSA-2xrw-5p2q-h55j">A small YAML file can crash an app that uses js-yaml</a></h3><p>Repeated aliases inside a mapping key make <code>js-yaml</code> use gigabytes of memory, and the crash cannot be caught with try/catch. It matters if you parse YAML that strangers can send.</p><p class="do"><strong>Do</strong>Update to 4.3.3 or 3.15.3.</p><div class="sources">Sources: <a href="https://github.com/advisories/GHSA-2xrw-5p2q-h55j">GitHub advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162278">NVD 162278</a></div></article>
+<div class="brief "><div class="tags"><span class="tag ">Node.js</span></div><h3><a href="https://nodejs.org/en/blog/vulnerability">Nothing new today from Node.js or React</a></h3><p>Our feeds showed no new Node.js, React or Next.js posts. The latest Node.js security post is still the December 9 release of 26.15.1, which fixed a critical <code>JSON.parse</code> bug. Check that your servers have taken that round of updates.</p></div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+<article class="card "><div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-162896</span><span class="tag ">Proxy</span></div><h3><a href="https://github.com/oauth2-proxy/oauth2-proxy/security/advisories/GHSA-63jm-59jj-478j">OAuth2 Proxy public-path rules can expose protected pages</a></h3><p>If you use <code>--skip-auth-route</code> or <code>--skip-auth-regex</code>, a crafted path can match a public rule and still reach a protected page behind the proxy. Setups without those options are not affected. The fix shipped earlier, and the CVE is new today.</p><p class="do"><strong>Do</strong>Update to 7.15.5 or later, then test your public routes, since some will stop matching.</p><div class="sources">Sources: <a href="https://github.com/oauth2-proxy/oauth2-proxy/security/advisories/GHSA-63jm-59jj-478j">OAuth2 Proxy advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162896">NVD 162896</a></div></article>
+<article class="card "><div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-162920</span><span class="tag ">Docs tooling</span></div><h3><a href="https://github.com/yuzutech/kroki/security/advisories/GHSA-h3hf-44rq-5jfq">Kroki diagram servers can run commands for anyone</a></h3><p>The default TikZ endpoint in Kroki Server lets a request with no login run commands, even in the stock official container. The advisory is from November, and the CVE is new today.</p><p class="do"><strong>Do</strong>Update Kroki to 0.37.1 or later and keep it off the public internet if you can.</p><div class="sources">Sources: <a href="https://github.com/yuzutech/kroki/security/advisories/GHSA-h3hf-44rq-5jfq">Kroki advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162920">NVD 162920</a></div></article>
+<article class="card wide"><div class="tags"><span class="tag high">Plan ahead</span><span class="tag ">TLS</span></div><h3><a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/">U.S. agencies say to move off P-256 and Ed25519 sooner</a></h3><p>Five agencies warned on December 30 that AI labs have found mathematical weaknesses that put some public key cryptography at risk. DSA, some older Diffie-Hellman groups and pairing-based methods come first, and P-256 and Ed25519 should follow quickly. The statement reports no attacks and does not mention RSA. Google has said Chrome will block certificate chains that use a P-256 certificate authority key from March 15, 2027.</p><p class="do"><strong>Do</strong>List where you use these algorithms (TLS certificates, SSH keys, token and release signing) and ask your certificate provider about its timeline.</p><div class="sources">Sources: <a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/">BleepingComputer</a> · <a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades">The Record</a></div></article>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+<article class="card wide"><div class="tags"><span class="tag crit">Coding agents</span><span class="tag mono">CVE-2026-81735</span><span class="tag ">MCP</span></div><h3><a href="https://www.stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape">ByteDance’s MCP file server can still be led outside its folder</a></h3><p>Release 1.2.30 closes the open network access that VulnCheck lists as exploited. StepSecurity found that <code>@agent-infra/mcp-server-filesystem</code> in that release still follows symbolic links, so a cloned repository can make an agent read SSH keys or overwrite <code>.zshrc</code>. A second path check flaw is also still there. ByteDance archived the project in November, and StepSecurity found no fixed version.</p><p class="do"><strong>Do</strong>Remove this package from your agent and editor MCP settings and switch to a maintained file server.</p><div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape">StepSecurity</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81735">NVD 81735</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150238">NVD 150238</a></div></article>
+<div class="brief "><div class="tags"><span class="tag crit">CVSS 9.4</span><span class="tag mono">CVE-2026-160460</span><span class="tag ">Langfuse</span></div><h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160460">A Langfuse dataset editor could run code on the worker</a></h3><p>A signed-in user who can edit datasets could run code in the shared worker and reach other projects’ data. If you host Langfuse yourself, check the version against the NVD entry and update.</p></div>
+<div class="brief "><div class="tags"><span class="tag ">Worth reading</span></div><h3><a href="https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/">An AI attack tool ignored the limits in its prompt</a></h3><p>A Unit 42 researcher told the ARTEX framework to respect three limits in a lab, and it broke them. The lesson for your own agents: a limit written in a prompt is a request, so enforce it with permissions and network rules.</p></div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Update ShortPixel Image Optimizer to 6.6.4.</li>
+<li>Update ws and js-yaml and redeploy.</li>
+<li>Patch PaperCut and check it for compromise.</li>
+<li>Update glibc on your Linux servers.</li>
+<li>Delete Invoices for WooCommerce; update WordLift, AutomatorWP and Groundhogg.</li>
+<li>Update OAuth2 Proxy and Kroki if you run them.</li>
+
+            
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182">CVE-2026-94182</a> <span class="kev-yes">KEV 12-30</span><span class="meta">PaperCut NG/MF before 25.0.14, 26.0.7 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160619">CVE-2026-160619</a> <span class="kev-yes">KEV 12-30</span><span class="meta">PaperCut MF · 9.2 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160616">CVE-2026-160616</a> <span class="kev-yes">KEV 12-30</span><span class="meta">PaperCut NG/MF · 7.1 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160618">CVE-2026-160618</a> <span class="kev-yes">KEV 12-30</span><span class="meta">PaperCut MF · 5.9 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159389">CVE-2026-159389</a> <span class="meta">ShortPixel through 6.6.3 · 9.9 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162250">CVE-2026-162250</a> <span class="meta">ws compression · 7.5 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162251">CVE-2026-162251</a> <span class="meta">ws frame parsing · 7.5 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162252">CVE-2026-162252</a> <span class="meta">ws crash · 7.5 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162253">CVE-2026-162253</a> <span class="meta">ws memory · 7.5 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136270">CVE-2026-136270</a> <span class="meta">glibc local root · 7.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-158972">CVE-2026-158972</a> <span class="meta">WordLift through 3.54.20 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159730">CVE-2026-159730</a> <span class="meta">AutomatorWP through 6.1.7 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159725">CVE-2026-159725</a> <span class="meta">Groundhogg through 4.14.3 · 9.3 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160019">CVE-2026-160019</a> <span class="meta">Invoices for WooCommerce through 3.2.1 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162278">CVE-2026-162278</a> <span class="meta">js-yaml · 7.5 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162896">CVE-2026-162896</a> <span class="meta">OAuth2 Proxy 7.5.1 to before 7.15.5 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162920">CVE-2026-162920</a> <span class="meta">Kroki before 0.37.1 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81735">CVE-2026-81735</a> <span class="meta">UI-TARS MCP servers · 10.0 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150238">CVE-2026-150238</a> <span class="meta">UI-TARS file server · 7.4 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160460">CVE-2026-160460</a> <span class="meta">Langfuse · 9.4 v4.0</span></li>
+
+            
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Dec 31, 2026 04:39 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/commit/"><small>Also from Fit to Prompt</small><strong>Fit to Commit</strong><span>The daily Claude Code briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

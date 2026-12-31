@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-30"
+        lastUpdated: "2026-12-31"
     },
     issues: [
+        {
+            date: "2026-12-31",
+            issueNumber: 58,
+            title: "ShortPixel, on 300,000 WordPress sites, needs an update to 6.6.4",
+            summary: "A ShortPixel code execution flaw, four ws crash bugs for Node.js and newly confirmed PaperCut attacks lead today.",
+            url: "https://fittoprompt.com/security/issues/2026-12-31.html",
+            pressure: "high",
+            itemCount: 14
+        },
         {
             date: "2026-12-30",
             issueNumber: 57,
