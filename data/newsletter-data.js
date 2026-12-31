@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-30",
-        lastPuzzleType: "crossword",
-        puzzleHistory: ["acronym", "scramble", "crossword"]
+        lastUpdated: "2026-12-31",
+        lastPuzzleType: "wordsearch",
+        puzzleHistory: ["acronym", "scramble", "crossword", "wordsearch"]
     },
     issues: [
+        {
+            date: "2026-12-31",
+            volume: 1,
+            issueNumber: 191,
+            title: "How Elon Musk Copied Anthropic\u2019s A.I. and Got Caught",
+            description: "Daily AI news roundup - December 31, 2026. SpaceX's use of Claude to train Grok, a spy warning about Nvidia's best customer, an urgent encryption deadline, and more.",
+            url: "https://fittoprompt.com/issues/2026-12-31.html",
+            storyCount: 20,
+            puzzleType: "wordsearch"
+        },
         {
             date: "2026-12-30",
             volume: 1,

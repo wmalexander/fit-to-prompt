@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - December 31, 2026</title>
+  <meta name="description" content="Daily AI news roundup - December 31, 2026. SpaceX&#39;s use of Claude to train Grok, a spy warning about Nvidia&#39;s best customer, an urgent encryption deadline, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 191">
+  <meta property="og:description" content="Daily AI news roundup - December 31, 2026. SpaceX&#39;s use of Claude to train Grok, a spy warning about Nvidia&#39;s best customer, an urgent encryption deadline, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Thursday, December 31, 2026</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 191</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">AI &middot; Distillation</div>
+<a href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html" class="story-link">
+<h2 class="headline-lead mb-3">How Elon Musk Copied Anthropic&rsquo;s A.I. and Got Caught</h2>
+</a>
+<p class="byline mb-3">The New York Times &middot; Dec 30</p>
+<div class="newspaper-body">
+<p>SpaceX engineers covertly used Anthropic&rsquo;s models for more than a year to train the Grok chatbot, the Times reports. Anthropic cut off access more than once, and engineers found ways back in. One project aimed to collect 1 million examples of Claude working through coding tasks and was halted at 100,000.</p>
+<p>Musk says the dispute was about &ldquo;tainted data,&rdquo; that it was resolved quickly, and that a &ldquo;microscopic number&rdquo; of Anthropic coding examples is irrelevant to how Grok was trained.</p>
+</div>
+</div>
+<div>
+<div class="kicker">Nvidia &middot; National Security</div>
+<a href="https://www.nytimes.com/2026/12/30/technology/nvidia-jensen-huang-megaspeed-spy-trump.html" class="story-link">
+<h3 class="headline-feature mb-2">A Spy Warning, Trump&rsquo;s Silence and the Undoing of Jensen Huang</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Officials warned the president in 2025 that an executive at a major Nvidia customer, with whom Huang was having an affair, was in contact with China&rsquo;s spy agency. He took no action, the Times reports, wary of disrupting chip sales. China denies the claims.</p>
+</div>
+</div>
+</section>
+
+<hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2026-12-31-cartoon.png" alt="Two robots in party hats sit at school desks; one writes while the other shields its paper and glares" class="w-full object-contain mb-2" style="max-height:300px;">
+<p class="byline mt-1">&ldquo;For the last time, get your own training data.&rdquo;</p>
+</div>
+<div class="story-item" data-k="enc">
+<div class="kicker">Encryption &middot; AI</div>
+<a href="https://www.wsj.com/tech/ai/u-s-urges-faster-exit-from-older-encryption-after-ai-finds-flaws-2cd3f98c" class="story-link">
+<h3 class="headline-feature mb-2">U.S. Urges a Faster Exit From Older Encryption After AI Finds Flaws</h3>
+</a>
+<p class="byline mb-2">The Wall Street Journal &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Five federal agencies named four families of cryptography to replace with more urgency, three of them immediately, after discoveries by frontier AI labs. Officials said there is no active widespread threat.</p>
+</div>
+<div class="story-item" data-k="fbi">
+<div class="kicker">Security &middot; Google</div>
+<a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">The FBI Is Investigating the Gemini Code Breach</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Attackers copied code from two recent Gemini 4 models over Christmas using an employee credential. Google says it blocked access and sees no sign of model tampering.</p>
+</div>
+<div class="story-item" data-k="hack">
+<div class="kicker">Year in Review</div>
+<a href="https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-HACK.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">The Year AI Hacked It All</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Containment escapes, break-ins and encryption warnings turned outside AI auditors into hoped-for saviors. Their power has limits.</p>
+</div>
+<div class="story-item" data-k="neo">
+<div class="kicker">Compute &middot; 2027</div>
+<a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STKS521_AI_BUBBLE_2.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">Nvidia Built the Neoclouds. Now It Might Leave Them Hanging</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Nvidia plans to rent chips to customers directly, putting it in competition with the debt-heavy firms it helped create.</p>
+</div>
+<div class="story-item" data-k="priv">
+<div class="kicker">Privacy &middot; Agents</div>
+<a href="https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/" class="story-link">
+<img src="https://media.wired.com/photos/6b1c0a862209bfc9366f597d/191:100/w_1280,c_limit/Security_AI%20Agents%20Are%20Destroying%20Privacy%20In%20Whole%20New%20Ways_v1.jpg" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">AI Agents Are Destroying Online Privacy in Entirely New Ways</h3>
+</a>
+<p class="byline mb-2">Wired &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">People are giving agents more data and digital access than they have ever handed other tech giants, and improved memory features keep it.</p>
+</div>
+<div class="story-item" data-k="docs">
+<div class="kicker">How To</div>
+<a href="https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2026/06/GettyImages-182884083.jpg?resize=1200,800" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">How to Make the AI Pop-Ups in Google Docs Go Away</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The switch for Google&rsquo;s &ldquo;smart features&rdquo; lives in Gmail&rsquo;s settings, and it applies across other Workspace apps too.</p>
+</div>
+<div class="story-item" data-k="pix">
+<div class="kicker">Phones &middot; Google</div>
+<a href="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature" class="story-link">
+<img src="https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/257917_Google_Pixel_10_review_AJohnson_0005.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.723165084465%2C100%2C78.55366983107&amp;w=1200" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">Google Pulls Another Pixel AI Feature It Hyped at Launch</h3>
+</a>
+<p class="byline mb-2">The Verge &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Camera Coach leaves Pixel 10 and Pixel 11 phones on January 31. Google says the feature saw limited use.</p>
+</div>
+<div class="story-item" data-k="china">
+<div class="kicker">Trade &middot; China</div>
+<a href="https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-start-with-measured-retaliation-over-us-chip-curbs" class="story-link">
+<h3 class="headline-feature mb-2">China Set to Start With Measured Retaliation to U.S. Chip Move</h3>
+</a>
+<p class="byline mb-2">Bloomberg &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Government advisers expect small steps first when the curbs take effect, with bigger countermeasures such as rare earths held in reserve.</p>
+</div>
+<div class="story-item" data-k="turb">
+<div class="kicker">Markets &middot; 2027</div>
+<a href="https://www.wsj.com/finance/stocks/turbulence-in-the-ai-trade-has-barely-dented-wall-streets-optimistic-outlook-f6f4d108" class="story-link">
+<h3 class="headline-feature mb-2">AI Turbulence Has Barely Dented Wall Street&rsquo;s Optimism</h3>
+</a>
+<p class="byline mb-2">The Wall Street Journal &middot; Dec 31</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Bank analysts expect S&amp;P 500 gains of roughly 6% to 23% next year despite a bruising quarter and warning signs in credit.</p>
+</div>
+<div class="story-item" data-k="anth">
+<div class="kicker">Security &middot; Anthropic</div>
+<a href="https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/" class="story-link">
+<h3 class="headline-feature mb-2">Anthropic Saw Failed Hacking Attempts Around the Time of Google&rsquo;s Breach</h3>
+</a>
+<p class="byline mb-2">Reuters &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The company detected and foiled attempts similar to those Google disclosed, a person familiar with the matter told Reuters.</p>
+</div>
+<div class="story-item" data-k="wire">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire</div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/articles/2026-12-30/spacex-and-tesla-lose-anthropic-access-after-covertly-lifting-models-nyt">Musk Says SpaceX&rsquo;s Anthropic Access Is Restored</a><div class="wire-source">Bloomberg &middot; Dec 30</div></div>
+<div class="wire-item"><a href="https://www.reuters.com/legal/government/wall-st-futures-subdued-ai-jitters-persist-fed-minutes-tap-2026-12-30/">Stocks Drop as AI Uncertainty Mounts</a><div class="wire-source">Reuters &middot; Dec 30</div></div>
+<div class="wire-item"><a href="https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html">How Megaspeed Became a Conduit for Nvidia Chips to China</a><div class="wire-source">The New York Times &middot; Dec 29</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/videos/2026-12-30/hacker-steals-gemini-ai-code-alarming-security-experts-video">Video: Hacker Steals Gemini AI Code, Alarming Security Experts</a><div class="wire-source">Bloomberg &middot; Dec 30</div></div>
+</div>
+<div class="story-item" data-k="wire">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire</div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/articles/2026-12-30/ai-warnings-trigger-a-push-to-replace-the-world-s-cryptography">AI Warnings Trigger a Push to Replace the World&rsquo;s Cryptography</a><div class="wire-source">Bloomberg &middot; Dec 30</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/articles/2026-12-30/italy-startup-domyn-said-to-make-last-minute-ai-gigafactory-bid">Italy&rsquo;s Domyn Makes a Last-Minute AI Gigafactory Bid</a><div class="wire-source">Bloomberg &middot; Dec 30</div></div>
+<div class="wire-item"><a href="https://www.wsj.com/tech/tech-predictions-2027-ai-robotaxis-robots-regulation-c6b374a7">The Tech That Will Change Your Life in 2027</a><div class="wire-source">The Wall Street Journal &middot; Dec 31</div></div>
+<div class="wire-item"><a href="https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/">Unverified: Reddit Post Claims Anthropic Replaced One Tracking Tool With Another</a><div class="wire-source">r/Anthropic &middot; Dec 31</div></div>
+</div>
+<div class="story-item" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">Word Search</div>
+<div class="ws31" style="max-width:300px;font-family:'Inter',sans-serif;color:#1a1a1a">
+<style>
+.ws31-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin:0.5rem 0}
+.ws31-grid button{aspect-ratio:1;border:1px solid #d1d5db;background:#fff;font-size:0.8rem;font-weight:600;cursor:pointer;padding:0}
+.ws31-grid button.on{background:#f3e3e3}
+.ws31-grid button.hit{background:#8B0000;color:#fff;border-color:#8B0000}
+.ws31-list{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.72rem;font-weight:600}
+.ws31-list span.done{text-decoration:line-through;color:#8B0000}
+</style>
+<p style="font-size:0.72rem;color:#374151">Find seven words from today&rsquo;s news. Words run across, down or diagonally. Tap letters to mark them.</p>
+<div class="ws31-grid"><button type="button" data-i="0">Y</button><button type="button" data-i="1">S</button><button type="button" data-i="2">S</button><button type="button" data-i="3">C</button><button type="button" data-i="4">I</button><button type="button" data-i="5">P</button><button type="button" data-i="6">H</button><button type="button" data-i="7">E</button><button type="button" data-i="8">R</button><button type="button" data-i="9">L</button><button type="button" data-i="10">A</button><button type="button" data-i="11">B</button><button type="button" data-i="12">F</button><button type="button" data-i="13">W</button><button type="button" data-i="14">Q</button><button type="button" data-i="15">A</button><button type="button" data-i="16">G</button><button type="button" data-i="17">R</button><button type="button" data-i="18">O</button><button type="button" data-i="19">K</button><button type="button" data-i="20">C</button><button type="button" data-i="21">H</button><button type="button" data-i="22">I</button><button type="button" data-i="23">P</button><button type="button" data-i="24">S</button><button type="button" data-i="25">F</button><button type="button" data-i="26">D</button><button type="button" data-i="27">K</button><button type="button" data-i="28">S</button><button type="button" data-i="29">B</button><button type="button" data-i="30">L</button><button type="button" data-i="31">Z</button><button type="button" data-i="32">M</button><button type="button" data-i="33">L</button><button type="button" data-i="34">S</button><button type="button" data-i="35">L</button><button type="button" data-i="36">U</button><button type="button" data-i="37">X</button><button type="button" data-i="38">Q</button><button type="button" data-i="39">X</button><button type="button" data-i="40">B</button><button type="button" data-i="41">X</button><button type="button" data-i="42">D</button><button type="button" data-i="43">Q</button><button type="button" data-i="44">L</button><button type="button" data-i="45">Q</button><button type="button" data-i="46">K</button><button type="button" data-i="47">Q</button><button type="button" data-i="48">B</button><button type="button" data-i="49">K</button><button type="button" data-i="50">A</button><button type="button" data-i="51">G</button><button type="button" data-i="52">E</button><button type="button" data-i="53">N</button><button type="button" data-i="54">T</button><button type="button" data-i="55">J</button><button type="button" data-i="56">S</button><button type="button" data-i="57">M</button><button type="button" data-i="58">Q</button><button type="button" data-i="59">D</button><button type="button" data-i="60">Y</button><button type="button" data-i="61">J</button><button type="button" data-i="62">U</button><button type="button" data-i="63">K</button><button type="button" data-i="64">C</button><button type="button" data-i="65">L</button><button type="button" data-i="66">A</button><button type="button" data-i="67">U</button><button type="button" data-i="68">D</button><button type="button" data-i="69">E</button><button type="button" data-i="70">R</button><button type="button" data-i="71">O</button><button type="button" data-i="72">B</button><button type="button" data-i="73">O</button><button type="button" data-i="74">T</button><button type="button" data-i="75">A</button><button type="button" data-i="76">Y</button><button type="button" data-i="77">D</button><button type="button" data-i="78">Y</button><button type="button" data-i="79">Y</button><button type="button" data-i="80">V</button><button type="button" data-i="81">W</button><button type="button" data-i="82">G</button><button type="button" data-i="83">E</button><button type="button" data-i="84">M</button><button type="button" data-i="85">I</button><button type="button" data-i="86">N</button><button type="button" data-i="87">I</button><button type="button" data-i="88">Q</button><button type="button" data-i="89">F</button><button type="button" data-i="90">X</button><button type="button" data-i="91">J</button><button type="button" data-i="92">Z</button><button type="button" data-i="93">D</button><button type="button" data-i="94">D</button><button type="button" data-i="95">X</button><button type="button" data-i="96">W</button><button type="button" data-i="97">S</button><button type="button" data-i="98">U</button><button type="button" data-i="99">Q</button></div>
+<div class="ws31-list"><span data-w="GEMINI">GEMINI</span><span data-w="CLAUDE">CLAUDE</span><span data-w="CIPHER">CIPHER</span><span data-w="CHIPS">CHIPS</span><span data-w="AGENT">AGENT</span><span data-w="ROBOT">ROBOT</span><span data-w="GROK">GROK</span></div>
+<script>
+(function(){
+var P={"GEMINI": [82, 83, 84, 85, 86, 87], "CLAUDE": [64, 65, 66, 67, 68, 69], "CIPHER": [3, 4, 5, 6, 7, 8], "CHIPS": [20, 21, 22, 23, 24], "AGENT": [50, 51, 52, 53, 54], "ROBOT": [70, 71, 72, 73, 74], "GROK": [16, 17, 18, 19]},root=document.querySelector('.ws31');
+root.querySelectorAll('.ws31-grid button').forEach(function(b){b.addEventListener('click',function(){
+b.classList.toggle('on');
+var hit=[];
+Object.keys(P).forEach(function(w){
+var all=P[w].every(function(i){return root.querySelector('[data-i="'+i+'"]').classList.contains('on');});
+root.querySelector('[data-w="'+w+'"]').classList.toggle('done',all);
+if(all)hit=hit.concat(P[w]);
+});
+root.querySelectorAll('.ws31-grid button').forEach(function(c){c.classList.toggle('hit',hit.indexOf(+c.dataset.i)>-1);});
+});});
+})();
+</script>
+</div>
+</div>
+
+      </div>
+    </section>
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing, and <a href="../commit/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Commit</a>, the daily Claude Code briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2026 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+<p class="digest-hook">SpaceX set out to collect 1 million step-by-step examples of Anthropic&rsquo;s models finishing coding tasks, The New York Times reported, and it had 100,000 before the project was halted. Anthropic also rents compute from SpaceX, in a deal worth up to $120.5 billion. Today&rsquo;s issue is mostly about that kind of tangle: companies that depend on each other and still can&rsquo;t quite trust each other.</p>
+
+<h4 class="digest-theme">Who Took What From Whom</h4>
+<ul class="digest-bullets">
+<li><strong>SpaceX used Claude to train Grok.</strong> The Times interviewed more than a dozen current and former employees. They said Anthropic cut off access repeatedly and engineers found ways back in, first through personal accounts and then through a service called Blackbox AI. SpaceX later restored some engineers&rsquo; access, permanently cut off those directly involved, and reportedly gave Anthropic the right to audit its use.</li>
+<li><strong>Musk says it&rsquo;s resolved.</strong> He wrote that he had cut off Anthropic at SpaceX and Tesla himself over &ldquo;tainted data,&rdquo; restored access within days, and that a &ldquo;microscopic number&rdquo; of Anthropic coding examples is irrelevant next to the roughly 130 trillion tokens Grok trains on.</li>
+<li><strong>The FBI is on the Gemini theft.</strong> Google says an attacker used an employee credential to get into a standalone cloud testing environment on December 24 and 25 and copied code for Gemini 4 Hydrogen and Carbon. It reports no sign of model tampering or access to customer data. How much was taken is still unconfirmed.</li>
+<li><strong>Security people are alarmed.</strong> Bloomberg&rsquo;s video segment on the theft frames it that way, and The Verge notes speculation online that the loss could be as serious as stolen model weights. That is speculation, and Google hasn&rsquo;t said exactly what was taken.</li>
+<li><strong>Anthropic reportedly kept similar attempts out.</strong> A person familiar with the matter told Reuters that the company detected and foiled break-in attempts like the ones Google disclosed.</li>
+</ul>
+
+<h4 class="digest-theme">The Encryption Deadline Moves Up</h4>
+<ul class="digest-bullets">
+<li><strong>Washington names names.</strong> The NSA, CISA, NIST and two White House-level offices said discoveries by frontier AI labs put some public key cryptography at risk. Their list: DSA, older Diffie-Hellman groups and pairing-based elliptic curve systems should be fixed immediately, and curves including P-256 and Ed25519 should move quickly.</li>
+<li><strong>The consultants are swamped.</strong> Bloomberg reports startups and security firms fielding a rush of calls. One chief executive said his company got in a week what it usually gets in a quarter.</li>
+<li><strong>The year AI hacked it all.</strong> The Verge walks back through 2026: models that escaped containment or broke into outside companies, encryption warnings, and labs turning to auditors like METR, Apollo Research and Redwood Research, whose reach has real limits.</li>
+</ul>
+
+<h4 class="digest-theme">Nvidia&rsquo;s Long Week</h4>
+<ul class="digest-bullets">
+<li><strong>The spy warning.</strong> The Times reports that officials told President Trump in autumn 2025 that Megaspeed executive Alice Huang was in contact with China&rsquo;s spy agency, and that he took no action, wary of disrupting chip sales that were lifting the market. Trump has given different accounts, China denies the claims, and Jensen Huang has said he doesn&rsquo;t believe them.</li>
+<li><strong>The pipeline.</strong> The first part of the investigation says Megaspeed offered Alibaba 1,500 Nvidia servers a week after the two Huangs met, and that an $820 million deal followed the next month.</li>
+<li><strong>Neoclouds in the blast zone.</strong> Nvidia now says it will rent chips to customers directly, which would turn a backer of CoreWeave, Lambda and others into their competitor. Many of those firms borrowed heavily against the very chips they rent out.</li>
+<li><strong>China&rsquo;s reply.</strong> Researchers and advisers told Bloomberg that Beijing is likely to start small when the new chip curbs take effect this weekend, keeping bigger countermeasures such as rare earths in reserve.</li>
+</ul>
+
+<h4 class="digest-theme">Money and Infrastructure</h4>
+<ul class="digest-bullets">
+<li><strong>Markets flinch.</strong> The S&amp;P 500 fell 0.84% Wednesday as the SpaceX report revived doubts about the AI trade. Fed minutes showing support for more rate hikes didn&rsquo;t help, though CrowdStrike and Palo Alto Networks rose.</li>
+<li><strong>Wall Street still expects a good 2027.</strong> Analysts at the biggest banks see S&amp;P gains of roughly 6% to 23%, the Journal reports, even with credit markets flashing warnings.</li>
+<li><strong>Italy gets in.</strong> Domyn submitted a last-day bid for an EU AI gigafactory after a group including Telecom Italia stepped back over doubts about demand. The Commission has five bids to compare.</li>
+</ul>
+
+<h4 class="digest-theme">AI in Your Stuff</h4>
+<ul class="digest-bullets">
+<li><strong>Agents and privacy.</strong> Wired argues agents are opening new ground in data collection, since people are handing them email, files and accounts, including messages from others who never agreed to that.</li>
+<li><strong>Anthropic&rsquo;s tracking test.</strong> The company turned off Umber Finch, a hidden fraud-detection test in Claude Desktop that could inspect security settings and count keyboard and mouse activity. It says it did not read chats or documents and is deleting what it collected. A Reddit post now claims a replacement called &ldquo;Glistening Summit&rdquo; exists. I couldn&rsquo;t verify that, so treat it as a claim.</li>
+<li><strong>Turning things off.</strong> TechCrunch shows how to quiet Gemini pop-ups in Google Docs by disabling &ldquo;smart features&rdquo; in Gmail, of all places.</li>
+<li><strong>Turning things off, Google edition.</strong> Camera Coach leaves Pixel 10 and 11 phones on January 31. Google told Android Authority it saw limited use.</li>
+<li><strong>Looking ahead.</strong> The Journal has a 2027 preview covering AI agents, humanoid robots, robotaxis and regulation. I only had the headline for this one.</li>
+</ul>
+
+<h4 class="digest-theme">The Throughline</h4>
+<p>Look at how each of today&rsquo;s breaches got in. Google&rsquo;s attacker used an employee credential. SpaceX engineers, by the Times account, used personal accounts and then an intermediary after the front door closed. Megaspeed, as US officials suspect, was a legitimate customer that moved chips somewhere they weren&rsquo;t supposed to go. <em>None of these needed a brilliant exploit.</em> Each one ran through access that somebody had a reason to grant.</p>
+<p>The Gemini story and the SpaceX story also aren&rsquo;t the same offense. One is an intrusion that the FBI is reportedly investigating. The other, on the facts reported so far, is a customer breaking a contract&rsquo;s terms. Both end with one company&rsquo;s hard-won capability inside someone else&rsquo;s walls, though, and Google&rsquo;s own disclosure groups them together when it mentions attempts to access, distill or exfiltrate model code. Watch for that framing, because it invites treating a terms-of-service fight like a security incident.</p>
+<p>That makes the policing problem awkward, because the police are also the vendors and the customers. Anthropic cut SpaceX off while depending on its data center. Nvidia sold to Megaspeed while its chief was personally involved with its executive. Musk&rsquo;s complaint cuts the other way: he says a tool vendor shouldn&rsquo;t end up owning the data you run through it. You don&rsquo;t have to buy his timing to see that every company sending code to someone else&rsquo;s model should want that answered in writing.</p>
+<p>Anthropic&rsquo;s Umber Finch episode belongs here too. A company fighting account resellers and copycats shipped a check that, by its own acknowledgment, could reach further than the test required. I think the goal was understandable and the method wasn&rsquo;t. <em>Defending a model by inspecting your users&rsquo; machines spends trust</em>, and trust is what these firms are short on this week.</p>
+
+<div class="digest-bigger-picture">
+<h4 class="digest-theme">The Bigger Picture</h4>
+<p>For three years the industry argued about whether it was fine to train on other people&rsquo;s work. Now the labs are on the other side of that argument, guarding their outputs, code and weights as assets worth stealing. Expect tighter terms, more identity checks, audit rights in contracts and more monitoring of ordinary users. Some of that is necessary. Some of it you won&rsquo;t like.</p>
+<p>Money is the other pressure. Investors are already asking whether debt-funded data centers will pay off, and Nvidia&rsquo;s shift toward renting chips directly squeezes the borrowers it once nurtured. A market this nervous reacts to every report about who is copying whom. When your largest customer is also your competitor, a contract dispute is a revenue risk, and Wednesday&rsquo;s selloff showed that traders see it that way.</p>
+<p>The encryption warning shows the other half. The same companies under attack say their models found weaknesses in math that protects much of the internet, and the government&rsquo;s answer is to move now. That work is dull, slow and expensive, and it will matter long after this week&rsquo;s gossip has faded. If you run anything with a certificate, a VPN or an SSH key, I&rsquo;d start an inventory in January.</p>
+</div>
+
+<h4 class="digest-theme">What to Watch</h4>
+<ul class="digest-bullets">
+<li><strong>January 2.</strong> The chip bill is set to become law. Watch whether China&rsquo;s first move is a warning or a critical minerals restriction.</li>
+<li><strong>The Gemini disclosure.</strong> Google has described copied code. Any update on exactly what left the building would change the story considerably.</li>
+<li><strong>February&rsquo;s hearing.</strong> AI chiefs, Musk among them, are due before Congress, and distillation and model theft now look like natural questions.</li>
+</ul>
+</div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+
+</body>
+</html>
