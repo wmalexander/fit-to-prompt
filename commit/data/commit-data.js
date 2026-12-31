@@ -6,9 +6,18 @@ const COMMIT_DATA = {
     meta: {
         title: "Fit to Commit",
         subtitle: "How developers are working with Claude Code right now",
-        lastUpdated: "2026-12-30"
+        lastUpdated: "2026-12-31"
     },
     issues: [
+        {
+            date: "2026-12-31",
+            issueNumber: 10,
+            title: "One developer says Opus 5.6 removed project features without asking",
+            summary: "An unverified report of unasked removals, a review prompt that checks a diff against your request, a genealogy false positive, a privacy claim about Claude Desktop and FastAPI's MCP support.",
+            url: "https://fittoprompt.com/commit/issues/2026-12-31.html",
+            version: "2.1.358",
+            itemCount: 5
+        },
         {
             date: "2026-12-30",
             issueNumber: 9,
