@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI the News That's Fit to Prompt - January 1, 2027</title>
+  <meta name="description" content="Daily AI news roundup - January 1, 2027. Meta's AI chief apologizes, Grok 5 arrives, a new kind of AI math, record South Korean chip exports, and more.">
+  <meta property="og:title" content="AI the News That's Fit to Prompt - Issue No. 192">
+  <meta property="og:description" content="Daily AI news roundup - January 1, 2027. Meta's AI chief apologizes, Grok 5 arrives, a new kind of AI math, record South Korean chip exports, and more.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://wfu-cer-ait-ua-internal.s3.us-east-1.amazonaws.com/wm/ai-newsletter/assets/favicon-180x180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1a1a1a',
+            paper: '#f8f8f8',
+            rule: '#d1d5db',
+            accent: '#8B0000'
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', 'sans-serif'],
+            masthead: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8f8f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Masthead */
+    .masthead-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .masthead-motto {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: #6b7280;
+    }
+    .masthead-info {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .masthead-info span {
+      margin: 0 0.75rem;
+    }
+
+    /* Rules */
+    .rule-double {
+      border: none;
+      border-top: 3px double #1a1a1a;
+    }
+    .rule-thin {
+      border: none;
+      border-top: 1px solid #d1d5db;
+    }
+    .rule-thick {
+      border: none;
+      border-top: 2px solid #1a1a1a;
+    }
+    .rule-accent {
+      border: none;
+      border-top: 2px solid #8B0000;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Headlines */
+    .headline-lead {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #1a1a1a;
+    }
+    .headline-feature {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+    }
+    .headline-standard {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #1a1a1a;
+    }
+
+    /* Kicker */
+    .kicker {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8B0000;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Byline */
+    .byline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    .newspaper-body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .newspaper-body p {
+      margin-bottom: 0.85em;
+    }
+    .newspaper-body p + p {
+      text-indent: 1.5em;
+    }
+
+    /* Lead story grid */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .lead-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Grid layout */
+    .masonry-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .masonry-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-flow {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .masonry-flow .story-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+    .masonry-flow .story-wide {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+    .masonry-flow .story-span-2 {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+      grid-column: span 2;
+    }
+    @media (max-width: 767px) {
+      .masonry-flow .story-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Wire items */
+    .wire-item {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .wire-item:last-child {
+      border-bottom: none;
+    }
+    .wire-item a {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      color: #1a1a1a;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .wire-item a:hover {
+      color: #8B0000;
+    }
+    .wire-source {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.6rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Links */
+    a.story-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    a.story-link:hover .headline-lead,
+    a.story-link:hover .headline-feature,
+    a.story-link:hover .headline-standard {
+      color: #8B0000;
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      background: linear-gradient(145deg, #e0e0e0 0%, #d0d0d0 50%, #c4c4c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+      );
+    }
+
+    /* Subscribe box */
+    .subscribe-box {
+      background: white;
+      border: 2px solid #1a1a1a;
+      padding: 2rem;
+      text-align: center;
+    }
+    .subscribe-box input {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      background: #f8f8f8;
+    }
+    .subscribe-box input:focus {
+      border-color: #1a1a1a;
+    }
+    .subscribe-box button {
+      background: #1a1a1a;
+      color: #f8f8f8;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .subscribe-box button:hover {
+      background: #8B0000;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .subscribe-section, footer { display: none; }
+      a { color: #000 !important; }
+    }
+
+    .wire-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+    @media (min-width:768px){.wire-grid{grid-template-columns:repeat(3,1fr)}}
+      .wire-grid.w4{grid-template-columns:1fr}
+    @media (min-width:768px){.wire-grid.w4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
+    <header class="text-center mb-0">
+      <hr class="rule-accent mb-3">
+      <p class="masthead-motto mb-2">Your daily AI news digest</p>
+      <h1 class="masthead-title mb-3"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></h1>
+      <div class="masthead-info flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mb-3">
+        <span>Vol. I</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Friday, January 1, 2027</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span>Issue No. 192</span>
+      </div>
+      <hr class="rule-double">
+    </header>
+
+<section class="mt-6 mb-4">
+<div class="lead-grid">
+<div>
+<div class="kicker">Meta &middot; AI and Work</div>
+<a href="https://www.nytimes.com/2026/12/31/science/meta-ai-chief-apologizes.html" class="story-link">
+<h2 class="headline-lead mb-3">Meta&rsquo;s AI Chief Apologizes for Comments About AI and Human Workers</h2>
+</a>
+<p class="byline mb-3">The New York Times &middot; Dec 31</p>
+<div class="newspaper-body">
+<p>&ldquo;Humans are so stupid,&rdquo; Alexandr Wang told startup founders at a private retreat this summer, according to a recording the Times obtained. He predicted that AI would be better at building businesses than people are, and he used a slur along the way.</p>
+<p>Wang has since written that the language was &ldquo;totally dumb and wrong.&rdquo; He says the excerpts lacked context, and the retreat&rsquo;s host says he deliberately pushed Wang to explore uncomfortable possibilities.</p>
+</div>
+</div>
+<div>
+<div class="kicker">Models &middot; SpaceX</div>
+<a href="https://latent.space/p/ainews-grok-5/" class="story-link">
+<img src="https://latent.space/og/card/post/ainews-grok-5/ea57a88135908474f4bcff972c14fd5c4bd18097638fd258511e5879a9f141bb.png" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">Grok 5 Puts SpaceX Back Near the Frontier</h3>
+</a>
+<p class="byline mb-2">Latent Space &middot; Dec 31</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Artificial Analysis scores the new model 60, up 25 points from Grok 4.7 and level with Gemini 4 Neon. It also tops a test of AI research tasks, though Latent Space asks how much of that comes from tasks Claude refused.</p>
+</div>
+</div>
+</section>
+
+<hr class="rule-thin my-4">
+    <section class="mb-2">
+      <div class="masonry-flow">
+<div class="story-span-2" data-k="cartoon">
+<div class="section-label" style="margin-bottom:0.75rem;">The Cartoon</div>
+<img src="assets/2027-01-01-cartoon.png" alt="A robot in a party hat writes a list at a kitchen table, eyeing a microphone, while a person in a bathrobe sips coffee" class="w-full object-contain mb-2" style="max-height:330px;">
+<p class="byline mt-1">&ldquo;Resolution one: assume the microphone is always on.&rdquo;</p>
+</div>
+<div class="story-item" data-k="puzzle">
+<div class="section-label" style="margin-bottom:0.75rem;">Cryptogram</div>
+<div class="cg" style="font-family:'Inter',sans-serif;color:#1a1a1a">
+<style>
+.cg-words{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0.6rem 0}
+.cg-w{display:flex;gap:2px;align-items:flex-start}
+.cg-c{display:flex;flex-direction:column;align-items:center;width:19px}
+.cg-c input{width:19px;height:23px;border:0;border-bottom:1px solid #1a1a1a;background:#fff;text-align:center;text-transform:uppercase;font-size:0.85rem;font-weight:700;padding:0;border-radius:0}
+.cg-c input[readonly]{color:#8B0000}
+.cg-c b{font-size:0.65rem;font-weight:500;color:#6b7280}
+.cg button{border:1px solid #1a1a1a;background:#fff;font-size:0.72rem;font-weight:600;padding:4px 12px;cursor:pointer}
+</style>
+<p style="font-size:0.72rem;color:#374151">Each letter stands for another. Decode this 1950 line about thinking machines. Three letters are filled in for you.</p>
+<div class="cg-words"><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="U" data-a="W" value="" aria-label="cipher letter U"><b>U</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="N" data-a="C" value="" aria-label="cipher letter N"><b>N</b></span><span class="cg-c"><input maxlength="1" data-x="J" data-a="A" value="" aria-label="cipher letter J"><b>J</b></span><span class="cg-c"><input maxlength="1" data-x="C" data-a="N" value="N" readonly aria-label="cipher letter C"><b>C</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="E" data-a="O" value="" aria-label="cipher letter E"><b>E</b></span><span class="cg-c"><input maxlength="1" data-x="C" data-a="N" value="N" readonly aria-label="cipher letter C"><b>C</b></span><span class="cg-c"><input maxlength="1" data-x="F" data-a="L" value="" aria-label="cipher letter F"><b>F</b></span><span class="cg-c"><input maxlength="1" data-x="W" data-a="Y" value="" aria-label="cipher letter W"><b>W</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="I" data-a="S" value="" aria-label="cipher letter I"><b>I</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="J" data-a="A" value="" aria-label="cipher letter J"><b>J</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="I" data-a="S" value="" aria-label="cipher letter I"><b>I</b></span><span class="cg-c"><input maxlength="1" data-x="B" data-a="H" value="" aria-label="cipher letter B"><b>B</b></span><span class="cg-c"><input maxlength="1" data-x="E" data-a="O" value="" aria-label="cipher letter E"><b>E</b></span><span class="cg-c"><input maxlength="1" data-x="Q" data-a="R" value="" aria-label="cipher letter Q"><b>Q</b></span><span class="cg-c"><input maxlength="1" data-x="V" data-a="T" value="T" readonly aria-label="cipher letter V"><b>V</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="Z" data-a="D" value="" aria-label="cipher letter Z"><b>Z</b></span><span class="cg-c"><input maxlength="1" data-x="L" data-a="I" value="" aria-label="cipher letter L"><b>L</b></span><span class="cg-c"><input maxlength="1" data-x="I" data-a="S" value="" aria-label="cipher letter I"><b>I</b></span><span class="cg-c"><input maxlength="1" data-x="V" data-a="T" value="T" readonly aria-label="cipher letter V"><b>V</b></span><span class="cg-c"><input maxlength="1" data-x="J" data-a="A" value="" aria-label="cipher letter J"><b>J</b></span><span class="cg-c"><input maxlength="1" data-x="C" data-a="N" value="N" readonly aria-label="cipher letter C"><b>C</b></span><span class="cg-c"><input maxlength="1" data-x="N" data-a="C" value="" aria-label="cipher letter N"><b>N</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="J" data-a="A" value="" aria-label="cipher letter J"><b>J</b></span><span class="cg-c"><input maxlength="1" data-x="B" data-a="H" value="" aria-label="cipher letter B"><b>B</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span><span class="cg-c"><input maxlength="1" data-x="J" data-a="A" value="" aria-label="cipher letter J"><b>J</b></span><span class="cg-c"><input maxlength="1" data-x="Z" data-a="D" value="" aria-label="cipher letter Z"><b>Z</b></span><span class="cg-p">,</span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="O" data-a="B" value="" aria-label="cipher letter O"><b>O</b></span><span class="cg-c"><input maxlength="1" data-x="Y" data-a="U" value="" aria-label="cipher letter Y"><b>Y</b></span><span class="cg-c"><input maxlength="1" data-x="V" data-a="T" value="T" readonly aria-label="cipher letter V"><b>V</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="U" data-a="W" value="" aria-label="cipher letter U"><b>U</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="N" data-a="C" value="" aria-label="cipher letter N"><b>N</b></span><span class="cg-c"><input maxlength="1" data-x="J" data-a="A" value="" aria-label="cipher letter J"><b>J</b></span><span class="cg-c"><input maxlength="1" data-x="C" data-a="N" value="N" readonly aria-label="cipher letter C"><b>C</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="I" data-a="S" value="" aria-label="cipher letter I"><b>I</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="T" data-a="P" value="" aria-label="cipher letter T"><b>T</b></span><span class="cg-c"><input maxlength="1" data-x="F" data-a="L" value="" aria-label="cipher letter F"><b>F</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span><span class="cg-c"><input maxlength="1" data-x="C" data-a="N" value="N" readonly aria-label="cipher letter C"><b>C</b></span><span class="cg-c"><input maxlength="1" data-x="V" data-a="T" value="T" readonly aria-label="cipher letter V"><b>V</b></span><span class="cg-c"><input maxlength="1" data-x="W" data-a="Y" value="" aria-label="cipher letter W"><b>W</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="V" data-a="T" value="T" readonly aria-label="cipher letter V"><b>V</b></span><span class="cg-c"><input maxlength="1" data-x="B" data-a="H" value="" aria-label="cipher letter B"><b>B</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span><span class="cg-c"><input maxlength="1" data-x="Q" data-a="R" value="" aria-label="cipher letter Q"><b>Q</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="V" data-a="T" value="T" readonly aria-label="cipher letter V"><b>V</b></span><span class="cg-c"><input maxlength="1" data-x="B" data-a="H" value="" aria-label="cipher letter B"><b>B</b></span><span class="cg-c"><input maxlength="1" data-x="J" data-a="A" value="" aria-label="cipher letter J"><b>J</b></span><span class="cg-c"><input maxlength="1" data-x="V" data-a="T" value="T" readonly aria-label="cipher letter V"><b>V</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="C" data-a="N" value="N" readonly aria-label="cipher letter C"><b>C</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span><span class="cg-c"><input maxlength="1" data-x="Z" data-a="D" value="" aria-label="cipher letter Z"><b>Z</b></span><span class="cg-c"><input maxlength="1" data-x="I" data-a="S" value="" aria-label="cipher letter I"><b>I</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="V" data-a="T" value="T" readonly aria-label="cipher letter V"><b>V</b></span><span class="cg-c"><input maxlength="1" data-x="E" data-a="O" value="" aria-label="cipher letter E"><b>E</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="O" data-a="B" value="" aria-label="cipher letter O"><b>O</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span></span><span class="cg-w"><span class="cg-c"><input maxlength="1" data-x="Z" data-a="D" value="" aria-label="cipher letter Z"><b>Z</b></span><span class="cg-c"><input maxlength="1" data-x="E" data-a="O" value="" aria-label="cipher letter E"><b>E</b></span><span class="cg-c"><input maxlength="1" data-x="C" data-a="N" value="N" readonly aria-label="cipher letter C"><b>C</b></span><span class="cg-c"><input maxlength="1" data-x="A" data-a="E" value="E" readonly aria-label="cipher letter A"><b>A</b></span><span class="cg-p">.</span></span></div>
+<button type="button">Check</button> <span class="cg-msg" style="font-size:0.72rem;font-weight:600;color:#8B0000"></span>
+<script>
+(function(){
+var root=document.querySelector('.cg'),ins=root.querySelectorAll('input');
+ins.forEach(function(i){i.addEventListener('input',function(){var v=i.value.toUpperCase();ins.forEach(function(o){if(o.dataset.x===i.dataset.x&&!o.readOnly)o.value=v;});});});
+root.querySelector('button').addEventListener('click',function(){
+var ok=Array.prototype.every.call(ins,function(i){return i.value.toUpperCase()===i.dataset.a;});
+root.querySelector('.cg-msg').textContent=ok?'Solved. The line is Alan Turing\u2019s.':'Not yet. Keep going.';
+});
+})();
+</script>
+</div>
+</div>
+<div class="story-item" data-k="math">
+<div class="kicker">Research &middot; Math</div>
+<a href="https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2021/10/GettyImages-1194975129.jpg?resize=1200,900" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">AI Is Coming Up With Math That Even Experts Find Strange</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 31</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">TechCrunch, citing a New York Times report, says OpenAI&rsquo;s agents used a method being called &ldquo;tensor geometry&rdquo; to crack the Riemann hypothesis, weeks after an Anthropic researcher announced a proof using Claude. Top mathematicians say they don&rsquo;t fully understand the new approach.</p>
+</div>
+<div class="story-item" data-k="scribe">
+<div class="kicker">Health &middot; AI Scribes</div>
+<a href="https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/" class="story-link">
+<img src="https://media.wired.com/photos/6b1abfd1a3350a7aaacbc3d7/191:100/w_1280,c_limit/GettyImages-1405875628.jpg" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">A Nurse on What Patients Should Know About AI Medical Scribes</h3>
+</a>
+<p class="byline mb-2">Wired &middot; Dec 31</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The scribes may save nurses about 21 minutes a shift, but they can record things nobody said. You can decline, and you can ask for the recording to be turned off at any time.</p>
+</div>
+<div class="story-item" data-k="grave">
+<div class="kicker">Startups &middot; 2026</div>
+<a href="https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/" class="story-link">
+<img src="https://techcrunch.com/wp-content/uploads/2019/12/GettyImages-95927766-1.jpg?resize=1200,797" alt="" class="w-full aspect-[16/9] object-cover mb-3"><h3 class="headline-feature mb-2">The AI Graveyard: Projects and Startups That Didn&rsquo;t Make It</h3>
+</a>
+<p class="byline mb-2">TechCrunch &middot; Dec 31</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Character.ai filed for bankruptcy, Mem and Rocket announced shutdowns, and OpenAI and Google dropped products of their own.</p>
+</div>
+<div class="story-item" data-k="korea">
+<div class="kicker">Trade &middot; Chips</div>
+<a href="https://www.reuters.com/world/asia-pacific/south-korea-exports-post-best-year-more-than-half-century-ai-boom-2027-01-01/" class="story-link">
+<h3 class="headline-feature mb-2">South Korea&rsquo;s Exports Post Their Best Year in More Than Half a Century</h3>
+</a>
+<p class="byline mb-2">Reuters &middot; Jan 1</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">Exports rose 68.2% in 2026 to $1.19 trillion. In December alone, semiconductor shipments jumped 258.5% to a record $74.45 billion on demand for AI infrastructure.</p>
+</div>
+<div class="story-item" data-k="sov">
+<div class="kicker">Money &middot; Sovereign Funds</div>
+<a href="https://www.reuters.com/world/china/sovereign-funds-cut-us-investments-asia-ai-attract-more-capital-2027-01-01/" class="story-link">
+<h3 class="headline-feature mb-2">Sovereign Funds Cut U.S. Investments as Asia and AI Attract More Capital</h3>
+</a>
+<p class="byline mb-2">Reuters &middot; Jan 1</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">State-owned investors put $107 billion into the U.S. in 2026, down from $132 billion, a Global SWF report found. Money for China and Hong Kong quadrupled to $20 billion.</p>
+</div>
+<div class="story-item" data-k="calif">
+<div class="kicker">Courts &middot; Social Media</div>
+<a href="https://www.nytimes.com/2026/12/30/technology/google-meta-tiktok-california-law-judge.html" class="story-link">
+<h3 class="headline-feature mb-2">Judge Rejects Google, Meta and TikTok Bid to Block California Restrictions</h3>
+</a>
+<p class="byline mb-2">The New York Times &middot; Dec 30</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A law limiting addictive feeds and autoplay for children under 16 takes effect today. The judge held that personalized feed algorithms are not protected expression. Google says it will appeal.</p>
+</div>
+<div class="story-item" data-k="scam">
+<div class="kicker">Safety &middot; Chatbots</div>
+<a href="https://www.washingtonpost.com/business/2026/12/31/ai-scams-scam-compound-cambodia-trafficking/48ff5162-051a-11f2-8f0a-79edf4db0f21_story.html" class="story-link">
+<h3 class="headline-feature mb-2">Trapped in a Scam Compound, He Turned to ChatGPT for Help</h3>
+</a>
+<p class="byline mb-2">The Washington Post &middot; Dec 31</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A man held in Cambodia asked the chatbot what to do before he could be sold for $15,000, and he eventually got out. An AP and Frontline investigation also found flaws in its advice, and AI tools used on the scammers&rsquo; side.</p>
+</div>
+<div class="story-item" data-k="faa">
+<div class="kicker">Government &middot; Aviation</div>
+<a href="https://www.reuters.com/business/aerospace-defense/faa-finalizes-deal-potential-10-stake-ai-startup-air-space-intelligence-wsj-2026-12-31/" class="story-link">
+<h3 class="headline-feature mb-2">FAA Finalizes Deal for a Potential Stake in an AI Air Traffic Startup</h3>
+</a>
+<p class="byline mb-2">Reuters &middot; Dec 31</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">The agency gets a warrant to buy up to a 10% stake in Air Space Intelligence, along with priority access to its technology. It is not obligated to exercise the option.</p>
+</div>
+<div class="story-item" data-k="zvi">
+<div class="kicker">Analysis &middot; Security</div>
+<a href="https://thezvi.substack.com/p/ai-201-deepmind-hacked" class="story-link">
+<h3 class="headline-feature mb-2">AI #201: DeepMind Hacked</h3>
+</a>
+<p class="byline mb-2">Zvi Mowshowitz &middot; Dec 31</p>
+<p class="font-serif text-sm text-gray-500 leading-relaxed">A quiet week still included a break-in at a Google DeepMind testing environment that exposed Gemini code. Mowshowitz asks what that says about security at every other lab.</p>
+</div>
+<div class="story-item" data-k="w1">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire</div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/newsletters/2026-12-31/the-year-ahead-in-ai-more-agents-ipos-and-wake-up-calls">The Year Ahead in AI: More Agents, IPOs and Wake-Up Calls</a><div class="wire-source">Bloomberg &middot; Dec 31</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/newsletters/2026-12-31/meta-pushes-muse-out-front-as-ai-s-next-big-thing">Meta Pushes Muse Out Front as AI&rsquo;s Next Big Thing</a><div class="wire-source">Bloomberg &middot; Dec 31</div></div>
+<div class="wire-item"><a href="https://www.bloomberg.com/news/videos/2026-12-31/why-ai-chip-supply-constraints-may-persist-through-2027-video">Video: AI Chip Supply Constraints May Persist Through 2027</a><div class="wire-source">Bloomberg &middot; Dec 31</div></div>
+</div>
+<div class="story-item" data-k="w2">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire</div>
+<div class="wire-item"><a href="https://garymarcus.substack.com/p/2026-is-ending-with-a-fizzle-rather">Gary Marcus: 2026 Is Ending With a Fizzle Rather Than a Bang</a><div class="wire-source">Marcus on AI &middot; Dec 31</div></div>
+<div class="wire-item"><a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/">Grok 5 and River-1-Base Arrive on the Year&rsquo;s Last Day</a><div class="wire-source">Simon Willison &middot; Dec 31</div></div>
+<div class="wire-item"><a href="https://simonwillison.net/2026/Dec/31/unkernel/">unkernel Runs a Real Linux Kernel in WebAssembly</a><div class="wire-source">Simon Willison &middot; Dec 31</div></div>
+</div>
+<div class="story-item" data-k="w3">
+<div class="section-label" style="margin-bottom:0.75rem;">The Wire</div>
+<div class="wire-item"><a href="https://www.washingtonpost.com/opinions/2026/12/31/kj-lamb-cartoon-artificial-intelligence-jobs/">Opinion Cartoon: &ldquo;Oh Well, Back to Watching AI Work&rdquo;</a><div class="wire-source">The Washington Post &middot; Jan 1</div></div>
+<div class="wire-item"><a href="https://www.wired.com/story/expired-tired-wired-2026-news-quiz/">WIRED&rsquo;s 2026 News Quiz: From Robotic Ducks to Viral Raccoons</a><div class="wire-source">Wired &middot; Dec 31</div></div>
+<div class="wire-item"><a href="https://simonwillison.net/2027/Jan/1/ben-collins/">A New Year&rsquo;s Resolution Worth Borrowing: Compliments Are Free</a><div class="wire-source">Simon Willison, quoting Ben Collins &middot; Jan 1</div></div>
+</div>
+      </div>
+    </section>
+    <!-- ============================================ -->
+    <!-- SUBSCRIBE CTA                                 -->
+    <!-- ============================================ -->
+    <section class="subscribe-section my-8">
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/fittoprompt"
+        method="post"
+        target="popupwindow"
+        class="subscribe-box"
+      >
+        <p class="font-sans text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Get every issue free</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="font-sans text-xs text-gray-400 mt-3">No spam. Unsubscribe anytime.</p>
+      </form>
+    </section>
+
+    <hr class="rule-double my-6">
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer class="text-center pb-8">
+      <hr class="rule-thin mb-6">
+      <p class="font-masthead text-2xl font-bold text-ink mb-2"><a href="../index.html" style="color:inherit;text-decoration:none;">AI the News That's Fit to Prompt</a></p>
+      <p class="font-sans text-xs text-gray-400 uppercase tracking-widest mb-4">A curated AI news digest</p>
+      <p class="font-sans text-xs text-gray-400 mb-2"><a href="../index.html" class="underline hover:text-gray-600" style="color:inherit;">View all issues</a></p>
+      <p class="font-sans text-xs text-gray-400 mb-2">Also from Fit to Prompt: <a href="../security/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Patch</a>, the daily web security briefing, and <a href="../commit/" class="underline hover:text-gray-600" style="color:inherit;">Fit to Commit</a>, the daily Claude Code briefing</p>
+      <p class="font-sans text-xs text-gray-300">&copy; 2027 AI the News That's Fit to Prompt. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- THE BIG PICTURE - Expert Digest              -->
+  <!-- ============================================ -->
+  <button id="digest-cta" class="digest-cta" aria-label="Open expert summary digest">&#10022; The Big Picture</button>
+  <div id="digest-modal" class="digest-overlay" aria-hidden="true">
+    <div class="digest-container">
+      <div class="digest-header">
+        <span class="digest-header-label">&#10022; The Big Picture</span>
+        <button id="digest-close" class="digest-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="digest-body">
+<p class="digest-hook">&ldquo;Humans are so stupid. AI is definitely going to be better at building businesses than humans.&rdquo; That&rsquo;s Alexandr Wang, who runs AI at Meta, speaking to a private room of founders this summer. He has now apologized. The rest of today&rsquo;s issue shows why the remark landed so hard: the money, the models and the machinery around AI all grew enormously in 2026, while the question of what it does to ordinary people is still wide open.</p>
+
+<h4 class="digest-theme">Saying the Quiet Part</h4>
+<ul class="digest-bullets">
+<li><strong><a href="https://www.nytimes.com/2026/12/31/science/meta-ai-chief-apologizes.html">Wang apologizes.</a></strong> The New York Times obtained a 45-minute recording. Besides the slur and the line about stupidity, Wang described a few giant companies becoming a &ldquo;siphon&rdquo; on the rest of the economy, and Meta was among the companies he worried about. He wrote that his wording was &ldquo;totally dumb and wrong,&rdquo; and that his team works on reducing those risks. Greenoaks&rsquo; Neil Mehta, who hosted, said he deliberately pushed Wang toward uncomfortable scenarios.</li>
+<li><strong><a href="https://simonwillison.net/2027/Jan/1/ben-collins/">Compliments are free.</a></strong> Simon Willison opened the year by quoting Ben Collins, whose best resolution was to tell people when their work moved them. Collins says it always made their day, and that people who make things aren&rsquo;t drowning in praise.</li>
+<li><strong><a href="https://www.washingtonpost.com/opinions/2026/12/31/kj-lamb-cartoon-artificial-intelligence-jobs/">A cartoonist&rsquo;s take.</a></strong> The Washington Post ran an opinion cartoon by the headline &ldquo;Oh well, back to watching AI work.&rdquo; We couldn&rsquo;t load the page, so we&rsquo;re going on the headline alone.</li>
+</ul>
+
+<h4 class="digest-theme">The Models Keep Coming</h4>
+<ul class="digest-bullets">
+<li><strong><a href="https://latent.space/p/ainews-grok-5/">Grok 5 is back in the race.</a></strong> SpaceX&rsquo;s AI arm released it in a request-only beta. Artificial Analysis scores it 60, which is 25 points above Grok 4.7. Latent Space reports 83.44 out of 150 on FrontierRSI, a set of 24 AI research tasks, ahead of GPT-6.3 Astra at 80.41. It ranks third on SemiAnalysis&rsquo; knowledge-work test at 29.9%, behind Claude Opus 5.6 and GPT-Ada. SpaceX is also advertising that Grok 5 isn&rsquo;t restricted on AI research, cybersecurity or biology.</li>
+<li><strong><a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/">River-1-Base arrived the same day.</a></strong> River, led by xAI co-founder Igor Babuschkin, released a 2.66 trillion parameter open-weight model that it says four people built in about 60 days, for roughly $7.5 million in compute. Willison welcomed both labs for saying what their training runs took. He hasn&rsquo;t tried River-1 yet.</li>
+<li><strong><a href="https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/">The math is getting strange.</a></strong> TechCrunch, summarizing the Times, reports that OpenAI&rsquo;s agents cracked the Riemann hypothesis with an approach now being called tensor geometry. An Anthropic researcher had announced a very different proof with Claude three weeks earlier, and a Stanford researcher posted one described as AI-free the same day. Oxford&rsquo;s James Maynard, a former skeptic, says the systems are starting to build real theories that look totally strange to him.</li>
+<li><strong><a href="https://garymarcus.substack.com/p/2026-is-ending-with-a-fizzle-rather">Marcus sees a fizzle.</a></strong> Gary Marcus grants that combining neural networks with symbolic AI produced huge strides in math and coding in 2026, but calls the last few months rough in other ways. Only his opening is free to read.</li>
+<li><strong><a href="https://simonwillison.net/2026/Dec/31/unkernel/">A small, clever release.</a></strong> unkernel is a real Linux kernel compiled to WebAssembly, from Nitro creator Pooya Parsa. Willison likes it as a possible sandbox for running code safely on a server.</li>
+</ul>
+
+<h4 class="digest-theme">Follow the Money</h4>
+<ul class="digest-bullets">
+<li><strong><a href="https://www.reuters.com/world/asia-pacific/south-korea-exports-post-best-year-more-than-half-century-ai-boom-2027-01-01/">South Korea had a historic year.</a></strong> December exports rose 103.3% to a record $141.3 billion. Chips were $74.45 billion of that, and computer sales surged 421.9% on AI server demand. Display panels and wireless devices fell, partly because pricier memory chips hurt demand.</li>
+<li><strong><a href="https://www.reuters.com/world/china/sovereign-funds-cut-us-investments-asia-ai-attract-more-capital-2027-01-01/">State money is shifting.</a></strong> The U.S. share of sovereign and state investor dollars fell from 48% to 35%, though it&rsquo;s still the top destination. Technology, including AI, took $62.3 billion, a fifth of everything deployed.</li>
+<li><strong><a href="https://www.reuters.com/business/aerospace-defense/faa-finalizes-deal-potential-10-stake-ai-startup-air-space-intelligence-wsj-2026-12-31/">Washington wants a piece.</a></strong> The FAA holds a warrant for up to 10% of Air Space Intelligence, which raised money at a $3 billion valuation in October. SiliconANGLE notes that buying the stake at full price could cost about $300 million.</li>
+<li><strong><a href="https://www.bloomberg.com/news/videos/2026-12-31/why-ai-chip-supply-constraints-may-persist-through-2027-video">Chips may stay tight.</a></strong> Former Intel data center chief Sandra Rivera told Bloomberg she expects demand to keep running well ahead of supply in 2027.</li>
+<li><strong><a href="https://www.bloomberg.com/news/newsletters/2026-12-31/the-year-ahead-in-ai-more-agents-ipos-and-wake-up-calls">Bloomberg&rsquo;s five predictions.</a></strong> The newsletter looks ahead to more agents, IPOs and wake-up calls. It&rsquo;s paywalled to us, so we can&rsquo;t report the details.</li>
+<li><strong><a href="https://www.bloomberg.com/news/newsletters/2026-12-31/meta-pushes-muse-out-front-as-ai-s-next-big-thing">Meta leads with Muse.</a></strong> Bloomberg says the company is betting its consumer agent will change how people engage online. We only have the summary.</li>
+<li><strong><a href="https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/">Not everyone made it.</a></strong> TechCrunch&rsquo;s graveyard includes Character.ai&rsquo;s October bankruptcy, OpenAI&rsquo;s retreat from its &ldquo;super app&rdquo; redesign and Apple&rsquo;s long-delayed Siri. It cites a 2025 S&amp;P Global finding that 42% of companies abandon most AI projects before production.</li>
+</ul>
+
+<h4 class="digest-theme">Where It Touches People</h4>
+<ul class="digest-bullets">
+<li><strong><a href="https://www.washingtonpost.com/business/2026/12/31/ai-scams-scam-compound-cambodia-trafficking/48ff5162-051a-11f2-8f0a-79edf4db0f21_story.html">A lifeline, with caveats.</a></strong> A man identified as Cheng asked ChatGPT for help from inside a Cambodian scam compound. It told him to stay alive and get out, and later to contact news organizations. The AP and Frontline investigation also found earlier advice about aid groups that could have endangered him, and showed Gemini producing targeting tips for the scam itself when the request was framed as market research.</li>
+<li><strong><a href="https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/">AI scribes reach the bedside.</a></strong> In tests by Ontario&rsquo;s auditor general, 12 of 20 mock visits produced notes naming a different drug from the one prescribed. The author, a nursing professor, also warns that freed-up minutes could just become more patients per nurse.</li>
+<li><strong><a href="https://www.nytimes.com/2026/12/30/technology/google-meta-tiktok-california-law-judge.html">California&rsquo;s law takes effect.</a></strong> Assembly Bill 1709 bars features like personalized recommendations and autoplay for underage users. Judge Edward Davila found the companies unlikely to win on First Amendment or Section 230 grounds.</li>
+<li><strong><a href="https://thezvi.substack.com/p/ai-201-deepmind-hacked">Security is the story Zvi can&rsquo;t shake.</a></strong> Hackers got code from Gemini Carbon and Gemini Hydrogen. Google isn&rsquo;t saying model weights were stolen, and it isn&rsquo;t saying they weren&rsquo;t. Mowshowitz reports that Anthropic&rsquo;s Dario Amodei now calls security the company&rsquo;s top 2027 priority.</li>
+<li><strong><a href="https://www.wired.com/story/expired-tired-wired-2026-news-quiz/">Test your memory.</a></strong> WIRED&rsquo;s twelve-question quiz runs through a year of rogue agents, data center fights and one unusually shaped raccoon.</li>
+</ul>
+
+<h4 class="digest-theme">The Throughline</h4>
+<p>Look at what Wang actually predicted: AI gets better at building businesses, and a handful of companies collect the gains. Today&rsquo;s numbers don&rsquo;t prove that, but they don&rsquo;t make it sound silly either. KoreaKorea&rsquo;s chip exports more than tripled in a year.rsquo;s December chip exports were more than triple the year before. State investors put a fifth of their money into technology. Nobody in those figures is waiting to find out how it goes.</p>
+<p>The capability stories point the same way, with a catch. Grok 5 jumped 25 points in one release, and River says four people built a giant model in two months. Yet TechCrunch&rsquo;s graveyard shows that having a model isn&rsquo;t the same as having a business. Character.ai raised money at a $1 billion valuation and still ended up in bankruptcy court.</p>
+<p>The human stories are where it gets <em>uneven</em>. The same kind of tool that helped Cheng think about escape also helped profile lonely people. A scribe that gives a nurse 21 minutes back can also write down the wrong drug. None of this says the tools are good or bad. It says the <em>checking</em> matters, and checking is the part that&rsquo;s easiest to cut when everyone is in a hurry.</p>
+
+<div class="digest-bigger-picture">
+<h4 class="digest-theme">The Bigger Picture</h4>
+<p>I think 2027 starts with a trust problem more than a capability problem. The capability curve is steep, and you can argue about the benchmarks but not really about the direction. What&rsquo;s shakier is whether people believe the builders are on their side. A private remark like Wang&rsquo;s does more damage than any critic could, because it sounds like confirmation.</p>
+<p>The institutions are starting to act like they have leverage. A federal judge let California&rsquo;s feed restrictions stand, and the FAA negotiated an option on a supplier. Those are small moves next to a $1.19 trillion export year, but they&rsquo;re the kind that accumulate. If you build with these tools, the practical advice is dull and useful: read the draft, keep a human in the loop, and say nothing in private you couldn&rsquo;t explain in public.</p>
+</div>
+
+<h4 class="digest-theme">What to Watch</h4>
+<ul class="digest-bullets">
+<li><strong>The California appeal.</strong> Google says it will appeal, and a higher court&rsquo;s view of feed algorithms as expression would reach well past one state.</li>
+<li><strong>February 9.</strong> Mowshowitz notes that AI chief executives are due before Congress. Expect security and Wang&rsquo;s remarks to come up.</li>
+<li><strong>Whether the proofs hold.</strong> Mathematicians say they don&rsquo;t yet fully understand the new approach, so independent checking is the thing to follow.</li>
+</ul>
+
+</div>
+    </div>
+  </div>
+  <style>
+    .digest-bigger-picture { background: #f2ede2; padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 3px solid #8B0000; }
+    /* Digest CTA Button */
+    .digest-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9998;
+      background: #8B0000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .digest-cta:hover {
+      background: #a00000;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+    }
+    .digest-cta.hidden {
+      display: none;
+    }
+
+    /* Digest Modal Overlay */
+    .digest-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .digest-overlay.active {
+      display: flex;
+    }
+
+    /* Digest Container */
+    .digest-container {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Digest Header */
+    .digest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+    .digest-header-label {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8B0000;
+    }
+    .digest-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .digest-close:hover {
+      color: #1a1a1a;
+    }
+
+    /* Digest Body */
+    .digest-body {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .digest-hook {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #8B0000;
+    }
+    .digest-section-head {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #8B0000;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .digest-theme {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .digest-body p {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 1em;
+    }
+    .digest-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+    }
+    .digest-bullets li {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #374151;
+      padding: 0.35rem 0 0.35rem 1rem;
+      position: relative;
+    }
+    .digest-bullets li::before {
+      content: '\2013';
+      position: absolute;
+      left: 0;
+      color: #8B0000;
+      font-weight: 700;
+    }
+    .digest-bullets li strong {
+      color: #1a1a1a;
+    }
+    .digest-bullets li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .digest-bullets li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .digest-body {
+        padding: 1.25rem 1rem;
+      }
+      .digest-cta {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    /* Podcast player */
+    .digest-podcast {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+    }
+    .digest-podcast-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-bottom: 0.75rem;
+    }
+    .digest-podcast-icon {
+      font-size: 0.65rem;
+    }
+    .digest-podcast-duration {
+      margin-left: auto;
+      color: #999;
+      font-weight: 400;
+    }
+    .digest-podcast-audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media print {
+      .digest-cta,
+      .digest-overlay,
+      .digest-podcast { display: none !important; }
+    }
+  </style>
+  <script>
+  (function() {
+    var cta = document.getElementById('digest-cta');
+    var overlay = document.getElementById('digest-modal');
+    var closeBtn = document.getElementById('digest-close');
+    function openDigest() {
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      cta.classList.add('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDigest() {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      cta.classList.remove('hidden');
+      document.body.style.overflow = '';
+    }
+    cta.addEventListener('click', openDigest);
+    closeBtn.addEventListener('click', closeDigest);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeDigest();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeDigest();
+    });
+  })();
+  </script>
+
+
+</body>
+</html>

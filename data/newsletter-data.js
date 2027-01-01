@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2026-12-31",
-        lastPuzzleType: "wordsearch",
-        puzzleHistory: ["acronym", "scramble", "crossword", "wordsearch"]
+        lastUpdated: "2027-01-01",
+        lastPuzzleType: "cryptogram",
+        puzzleHistory: ["acronym", "scramble", "crossword", "wordsearch", "cryptogram"]
     },
     issues: [
+        {
+            date: "2027-01-01",
+            volume: 1,
+            issueNumber: 192,
+            title: "Meta\u2019s AI Chief Apologizes",
+            description: "Daily AI news roundup - January 1, 2027. Meta's AI chief apologizes, Grok 5 arrives, a new kind of AI math, record South Korean chip exports, and more.",
+            url: "https://fittoprompt.com/issues/2027-01-01.html",
+            storyCount: 20,
+            puzzleType: "cryptogram"
+        },
         {
             date: "2026-12-31",
             volume: 1,
