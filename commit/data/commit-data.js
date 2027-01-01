@@ -6,9 +6,18 @@ const COMMIT_DATA = {
     meta: {
         title: "Fit to Commit",
         subtitle: "How developers are working with Claude Code right now",
-        lastUpdated: "2026-12-31"
+        lastUpdated: "2027-01-01"
     },
     issues: [
+        {
+            date: "2027-01-01",
+            issueNumber: 11,
+            title: "Anthropic confirms Claude Code on Desktop sent chat titles to a vendor",
+            summary: "Anthropic's notice on titles shared with Sift, permission rules that stop an agent before it posts as you, license-check complaints and two notes on staying in the loop.",
+            url: "https://fittoprompt.com/commit/issues/2027-01-01.html",
+            version: "2.1.358",
+            itemCount: 5
+        },
         {
             date: "2026-12-31",
             issueNumber: 10,

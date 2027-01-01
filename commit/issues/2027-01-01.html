@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anthropic confirms Claude Code on Desktop sent chat titles to a vendor | Fit to Commit No. 11, January 1, 2027</title>
+  <meta name="description" content="Anthropic's notice on titles shared with Sift, permission rules that stop an agent before it posts as you, license-check complaints and two notes on staying in the loop.">
+  <meta property="og:title" content="Fit to Commit No. 11: Anthropic confirms Claude Code on Desktop sent chat titles to a vendor">
+  <meta property="og:description" content="Anthropic's notice on titles shared with Sift, permission rules that stop an agent before it posts as you, license-check complaints and two notes on staying in the loop.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/commit/issues/2027-01-01.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/commit.css">
+  <script src="../assets/commit.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/commit</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">$_</div>
+        <h1>Fit to <span>Commit</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Friday, January 1, 2027</span>
+        <span>No. 11</span>
+        <span class="pressure normal">Claude Code 2.1.358</span>
+      </div>
+    </header>
+
+    <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>Anthropic confirms it sent chat titles to a fraud vendor, including from Claude Code on Desktop but not the terminal.</li>
+<li>Three <code>ask</code> rules make Claude Code prompt before it pushes or posts as you.</li>
+<li>Developers report Opus refusing license-restricted work and writing that rule into instruction files.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="shipped">
+          <div class="block-head"><span class="num">01</span><h2>What shipped</h2><p>Claude Code, the Agent SDK and the models underneath</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Privacy</span><span class="tag mono">Follow-up</span></div>
+<h3><a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider">Anthropic confirms Claude Code on Desktop sent chat titles to a vendor</a></h3>
+<p>Yesterday we reported one user's unverified finding. Anthropic now says it unintentionally sent chat, project and artifact titles to Sift, a vendor it uses to detect fake accounts and fraud. Titles are often short generated summaries, but can quote a prompt word for word. Full conversations were not shared.</p>
+<p>For developers: Claude Code on Claude Desktop was affected from January to December 2026, and Claude Code on the web from January to May 2026. Claude Code in the terminal was not, and neither was the API. Anthropic says it is fixing this for all users, that Sift is helping delete the data, and that it is auditing what it shares with other vendors.</p>
+<p class="do"><strong>Do</strong>Restart Claude Desktop and refresh open Claude tabs. On iOS or Android, update to app version 1.260709 or later.</p>
+<div class="sources">Sources: <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider">Claude Help Center notice</a> · <a href="https://news.ycombinator.com/item?id=51141937">Hacker News discussion</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="try-this">
+          <div class="block-head"><span class="num">02</span><h2>Try this today</h2><p>One technique you can use in the next ten minutes</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Permissions</span><span class="tag mono">settings.json</span></div>
+<h3><a href="https://code.claude.com/docs/en/permissions">Make Claude Code stop and ask before it pushes or posts as you</a></h3>
+<p>An agent that uses your Git and GitHub logins publishes under your name. An <code>ask</code> rule makes Claude Code prompt first, even when a broader allow rule also matches. Add this to your project's <code>.claude/settings.json</code>, merging it with any <code>permissions</code> block you have:</p>
+<pre class="snippet"><code>{
+  "permissions": {
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr comment *)"
+    ]
+  }
+}</code></pre>
+<p>This is a speed bump, not a security boundary. The docs note that <code>git -C . push</code> slips past a <code>git push</code> rule, and these rules do not cover posts made through MCP tools. For real separation, give the agent its own account and key.</p>
+<p class="do"><strong>Do</strong>Add the rules, then ask Claude to push a throwaway branch and confirm that you get a prompt.</p>
+<div class="sources">Sources: <a href="https://code.claude.com/docs/en/permissions">Docs: permissions</a> · <a href="https://www.alexghr.me/blog/coding-agent-identity/">Alex Gherghisan: agent identity</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="in-the-wild">
+          <div class="block-head"><span class="num">03</span><h2>In the wild</h2><p>How developers are actually working, and what they are arguing about</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag med">Report</span><span class="tag mono">HN 600+</span></div>
+<h3><a href="https://news.ycombinator.com/item?id=51139671">Developers say Opus is policing licenses and writing rules about it</a></h3>
+<p>A Kiro user running Opus 5.5 says it suddenly began refusing work that a license might forbid, and wrote that rule into code and steering files such as <code>CLAUDE.md</code> and <code>AGENTS.md</code>, unasked, so other agents would enforce it. Several commenters describe similar behavior, some in Claude products. Others ask why anyone would want to break a license, and one answers that the model can misread the file or the user's situation. These are individual accounts, and we have not reproduced them.</p>
+<p class="do"><strong>Do</strong>Read the diff of your instruction files before you commit, and open <code>/memory</code> to see what Claude has saved.</p>
+<div class="sources">Sources: <a href="https://news.ycombinator.com/item?id=51139671">Hacker News discussion</a> · <a href="https://code.claude.com/docs/en/memory">Docs: memory</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag low">Workflow</span><span class="tag mono">Identity</span></div>
+<h3><a href="https://www.alexghr.me/blog/coding-agent-identity/">One developer gave their agents a separate GitHub account</a></h3>
+<p>Alex Gherghisan kept returning to pull requests opened in their name. Their agents now run in containers with a bot account and its own SSH key. A broker on the host signs commits and limits which remotes Git can reach over SSH, so the private key never enters the container. In the Hacker News thread, one commenter suggests GitHub App tokens for short-lived credentials, and another warns that agents drift into acting as you one automated case at a time.</p>
+<p class="do"><strong>Do</strong>Check <code>git log</code> and your recent pull requests for work that went out under your name without your review.</p>
+<div class="sources">Sources: <a href="https://www.alexghr.me/blog/coding-agent-identity/">Alex Gherghisan: I stopped letting coding agents pretend to be me</a> · <a href="https://news.ycombinator.com/item?id=51133461">Hacker News discussion</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag low">Discussion</span><span class="tag mono">Reading code</span></div>
+<h3><a href="https://news.ycombinator.com/item?id=51142125">A New Year thread about reading your own code again</a></h3>
+<p>A developer who dropped both Claude and ChatGPT says that cleaning up agent-written code by hand restored some hope. Replies split. Some say the real problem is not reading the output at all, and that agents tend to patch over design flaws instead of reworking them. Others suggest having a second model review adversarially. A student says they now write small pieces by hand so they understand the parts they will have to debug.</p>
+<p class="do"><strong>Do</strong>Pick one agent-written module you could not explain, read it, and fix one thing yourself.</p>
+<div class="sources">Sources: <a href="https://news.ycombinator.com/item?id=51142125">Hacker News discussion</a></div>
+</article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="col-side">
+        <section class="subscribe" id="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with what shipped and one thing to try.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittocommit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittocommit', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Restart Claude Desktop and refresh Claude tabs.</li>
+<li>Add <code>ask</code> rules for pushes and pull requests.</li>
+<li>Review recent changes to your instruction files.</li>
+          </ul>
+        </section>
+
+        <section class="side-box" id="versions">
+          <h2>Current versions</h2>
+          <ul class="ledger">
+<li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code 2.1.358</a><span class="meta">Dec 23 · Windows <code>rm</code> checks in auto mode</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.358">Agent SDK (TypeScript) 0.3.358</a><span class="meta">Dec 23 · matches Claude Code 2.1.358</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205">Agent SDK (Python) 0.2.205</a><span class="meta">Dec 23</span></li>
+          </ul>
+          <p class="fine">No new Claude Code releases since Dec 23, and nothing new in the Codex CLI, Gemini CLI or Cursor feeds.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/security/"><small>Also from Fit to Prompt</small><strong>Fit to Patch</strong><span>The daily web security briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this issue is made: candidates come from the Claude Code changelog and docs, Anthropic, the Agent SDK repos, practitioner blogs, Hacker News, YouTube and the release feeds of other coding agents. Every command, flag, setting and version named here was checked against the release notes, the Claude Code docs or the installed CLI on Jan 1, 2027 05:17 ET. Benchmark figures are the vendor's own.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All issues</a> · Fit to Commit is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
