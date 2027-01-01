@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Craft CMS sites can be attacked with no login, so update now | Fit to Patch No. 59, January 1, 2027</title>
+  <meta name="description" content="A no-login Craft CMS flaw, a CI compromise at ProjectDiscovery and an exploited HaloPSA bug lead today.">
+  <meta property="og:title" content="Fit to Patch No. 59: Craft CMS sites can be attacked with no login, so update now">
+  <meta property="og:description" content="A no-login Craft CMS flaw, a CI compromise at ProjectDiscovery and an exploited HaloPSA bug lead today.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2027-01-01.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Friday, January 1, 2027</span>
+        <span>No. 59</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>Craft CMS sites with the GraphQL API can be hit with no login, so update to 5.12.10.</li>
+<li>A leaked token let someone backdoor ProjectDiscovery’s GitHub Actions early today, so check your workflows and rotate secrets.</li>
+<li>Attackers are exploiting a HaloPSA flaw, and self-hosted servers should go offline until patched.</li>
+<li>Product Catalog Simple for WordPress has a no-login SQL injection flaw that is fixed in 2.0.0.</li>
+
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+<article class="card wide"><div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-163604</span><span class="tag ">PHP</span></div><h3><a href="https://github.com/craftcms/cms/releases/tag/5.12.8">A GraphQL request with no login can reach Craft CMS internals</a></h3><p>When Dev Mode is off, which is normal on live sites, Craft did not check some arguments in <code>relatedTo</code> GraphQL queries. A request can then run raw SQL or configure PHP objects, and the researcher’s report calls it remote code execution. NVD lists Craft 5 versions before 5.12.8 and 6.0 betas before beta 7. CISA does not list it as exploited.</p><p class="do"><strong>Do</strong>Update to Craft 5.12.10, or at least 5.12.8 (6.0.0-beta.7 on the beta line). If you cannot yet, block public access to the GraphQL API.</p><div class="sources">Sources: <a href="https://github.com/craftcms/cms/releases/tag/5.12.8">Craft 5.12.8 release</a> · <a href="https://www.hckrt.com/hacktivity/HCKRT-WDKKQE">Researcher report</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163604">NVD 163604</a></div></article>
+<article class="card "><div class="tags"><span class="tag crit">Supply chain</span><span class="tag ">GitHub Actions</span></div><h3><a href="https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing">ProjectDiscovery’s GitHub Actions and nuclei templates were tampered with</a></h3><p>StepSecurity reports that a pull request leaked a ProjectDiscovery access token on January 1. It was used to change the company’s GitHub Actions to print secrets into job logs, and to publish signed malicious templates in v10.5.6. ProjectDiscovery says its own red team started it, which StepSecurity has not confirmed for every step.</p><p class="do"><strong>Do</strong>Search workflows for <code>projectdiscovery/</code> and rotate every secret an affected job could read. Remove template release v10.5.6.</p><div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing">StepSecurity</a></div></article>
+<article class="card kev"><div class="tags"><span class="tag kev">Exploited</span><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-160777</span></div><h3><a href="https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html">Attackers are using a HaloPSA login bypass</a></h3><p>HaloPSA is a help desk and service management platform. A request with no login can be treated as a trusted ticket import and run SQL, including creating an administrator API application. CISA added it to its exploited list on December 31, and Halo says some unpatched self-hosted servers were attacked.</p><p class="do"><strong>Do</strong>Take self-hosted instances offline, update to 2.250.115 (stable) or 2.264.9 (beta), then review API applications and admin accounts.</p><div class="sources">Sources: <a href="https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html">The Hacker News</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160777">NVD 160777</a></div></article>
+
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+<article class="card "><div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">2 CVEs</span><span class="tag wp">WordPress</span></div><h3><a href="https://patchstack.com/database/wordpress/plugin/post-type-x/vulnerability/wordpress-product-catalog-simple-plugin-1-9-3-sql-injection-vulnerability">Two WordPress shop plugins need SQL injection updates</a></h3><p>Patchstack says Product Catalog Simple 1.9.3 and older can be attacked with no login, and it expects mass exploitation. APIExperts Square for WooCommerce before 4.8.0 has a lower-priority flaw that needs a Contributor account.</p><p class="do"><strong>Do</strong>Update Product Catalog Simple to 2.0.0 or later and APIExperts Square to 4.8.0 or later.</p><div class="sources">Sources: <a href="https://patchstack.com/database/wordpress/plugin/post-type-x/vulnerability/wordpress-product-catalog-simple-plugin-1-9-3-sql-injection-vulnerability">Product Catalog Simple</a> · <a href="https://patchstack.com/database/wordpress/plugin/woosquare/vulnerability/wordpress-apiexperts-square-for-woocommerce-plugin-4-8-0-sql-injection-vulnerability">APIExperts Square</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152453">NVD 152453</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152486">NVD 152486</a></div></article>
+<article class="card "><div class="tags"><span class="tag high">CVSS 8.2</span><span class="tag mono">CVE-2026-163755</span><span class="tag ">Composer</span></div><h3><a href="https://github.com/php-http/message/security/advisories/GHSA-3586-q26c-8wh6">A PHP HTTP library can send cookies to the wrong site</a></h3><p><code>php-http/message</code> treated <code>attacker-example.com</code> as part of <code>example.com</code>. Apps that use its cookie plugin could hand session cookies to a lookalike host, for example after a redirect.</p><p class="do"><strong>Do</strong>Update to 1.17.0 (the project’s advisory names 1.16.3 as the first fix), and run <code>composer why php-http/message</code> to see what uses it.</p><div class="sources">Sources: <a href="https://github.com/php-http/message/security/advisories/GHSA-3586-q26c-8wh6">Project advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163755">NVD 163755</a></div></article>
+<div class="brief wide"><div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-163740</span><span class="tag ">PHP</span></div><h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163740">Dolibarr LDAP logins can accept an empty password</a></h3><p>Dolibarr ERP 8.0.0 through 24.0.4 can let someone who knows a username sign in with a blank password, if the LDAP directory treats that as a success. It applies to WebDAV, SOAP or OpenID-enabled logins. Upgrade past 24.0.4 and turn off unauthenticated binds in your directory.</p></div>
+
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+<article class="card "><div class="tags"><span class="tag high">CVSS 8.7</span><span class="tag mono">CVE-2026-163744</span><span class="tag ">npm</span></div><h3><a href="https://github.com/tomas/needle/security/advisories/GHSA-6h6v-wwpx-f4wr">A hostile server can crash Node.js apps that use needle</a></h3><p>Odd response headers can crash or freeze a process using the <code>needle</code> HTTP client. The same advisory covers form field injection and cases where credentials could leak. The maintainers say some first fixes were incomplete.</p><p class="do"><strong>Do</strong>Update to needle 4.1.1, 3.5.3 or 2.9.3, and check for indirect copies with <code>npm ls needle</code>.</p><div class="sources">Sources: <a href="https://github.com/tomas/needle/security/advisories/GHSA-6h6v-wwpx-f4wr">Project advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163744">NVD 163744</a></div></article>
+<div class="brief "><div class="tags"><span class="tag ">Node.js</span></div><h3><a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">Nothing new today from Node.js, React or Apache</a></h3><p>Our feeds showed no new posts. The latest Node.js security post is the 26.15.1 fix for <code>JSON.parse</code>, dated December 17. Yesterday’s issue wrongly gave that date as December 9. Apache HTTP Server’s current fixes are in 2.4.72.</p></div>
+
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+<article class="card "><div class="tags"><span class="tag high">Rotate keys</span><span class="tag ">SaaS</span></div><h3><a href="https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html">Zapier says secrets typed into Zap steps may be exposed</a></h3><p>Someone used a Zapier employee’s account to query customer records and Zap settings between March 30 and July 27, 2026. Keys, tokens or passwords typed into Webhooks steps, Code steps or URLs should be treated as exposed. Zapier says credentials kept in standard App Connections show no sign of exposure.</p><p class="do"><strong>Do</strong>Run Zapier’s credential cleanup tool, rotate anything typed into a step and check those services’ logs.</p><div class="sources">Sources: <a href="https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html">The Hacker News</a></div></article>
+<article class="card "><div class="tags"><span class="tag high">Update</span><span class="tag ">SSH</span></div><h3><a href="https://www.openssh.org/releasenotes.html">OpenSSH 10.7 arrives with a large batch of fixes</a></h3><p>Released December 28, it includes fixes with security impact, many from AI-assisted reports. The project says it will ship releases more often for now and plans to phase out SSH compression and older cryptography.</p><p class="do"><strong>Do</strong>Install your distribution’s OpenSSH security updates, and check for reliance on SSH compression or old key types.</p><div class="sources">Sources: <a href="https://www.openssh.org/releasenotes.html">OpenSSH release notes</a></div></article>
+<div class="brief "><div class="tags"><span class="tag ">GitHub Actions</span></div><h3><a href="https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html">GitHub fixed an Actions flaw on its side</a></h3><p>GitHub says it patched a problem that could have let an attacker compromise some workflows, briefly slowing Actions. It says users do not need to do anything, and details will come later.</p></div>
+<div class="brief "><div class="tags"><span class="tag kev">Exploited</span><span class="tag high">CVSS 7.2</span><span class="tag mono">CVE-2026-149566</span></div><h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566">vCenter command injection is under attack</a></h3><p>A user who already has admin rights on VMware vCenter can run system commands. If your team runs it, the fixed releases include 8.0 U3n and 9.1.2.0100.</p></div>
+
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+<article class="card wide"><div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-163684</span><span class="tag ">Coding agents</span></div><h3><a href="https://github.com/madarco/agentbox/releases/tag/v0.39.0">A coding agent could break out of its AgentBox sandbox</a></h3><p>AgentBox runs coding agents in isolated boxes. Before 0.39.0, code inside a box, including an agent fooled by prompt injection, could send a crafted git remote and run commands on the host computer.</p><p class="do"><strong>Do</strong>Update AgentBox to 0.39.0 or later.</p><div class="sources">Sources: <a href="https://github.com/madarco/agentbox/releases/tag/v0.39.0">AgentBox 0.39.0</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163684">NVD 163684</a></div></article>
+<div class="brief wide"><div class="tags"><span class="tag ">Worth reading</span></div><h3><a href="https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html">Stale names in AGENTS.md and CLAUDE.md can be hijacked</a></h3><p>Bloom Security reports that some instruction files tell agents to use names that nobody has registered, so a stranger could claim them. The company says it found 141 such repositories. Check that every package, tool and skill your agent files name really exists and is the one you mean.</p></div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Update Craft CMS to 5.12.10.</li>
+<li>Check workflows for ProjectDiscovery actions and rotate exposed secrets.</li>
+<li>Take self-hosted HaloPSA offline and patch it.</li>
+<li>Update Product Catalog Simple and APIExperts Square.</li>
+<li>Update needle and php-http/message.</li>
+<li>Rotate any secrets typed into Zap steps.</li>
+
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160777">CVE-2026-160777</a> <span class="kev-yes">KEV 12-31</span><span class="meta">HaloPSA before 2.250.115 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566">CVE-2026-149566</a> <span class="kev-yes">KEV 12-30</span><span class="meta">VMware vCenter · 7.2 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163604">CVE-2026-163604</a> <span class="meta">Craft CMS before 5.12.8 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152453">CVE-2026-152453</a> <span class="meta">Product Catalog Simple through 1.9.3 · 9.3 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152486">CVE-2026-152486</a> <span class="meta">APIExperts Square before 4.8.0 · 8.5 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163755">CVE-2026-163755</a> <span class="meta">php-http/message · 8.2 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163740">CVE-2026-163740</a> <span class="meta">Dolibarr 8.0.0 to 24.0.4 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163744">CVE-2026-163744</a> <span class="meta">needle · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163684">CVE-2026-163684</a> <span class="meta">AgentBox before 0.39.0 · 9.3 v4.0</span></li>
+
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Jan 1, 2027 04:33 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/commit/"><small>Also from Fit to Prompt</small><strong>Fit to Commit</strong><span>The daily Claude Code briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

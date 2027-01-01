@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2026-12-31"
+        lastUpdated: "2027-01-01"
     },
     issues: [
+        {
+            date: "2027-01-01",
+            issueNumber: 59,
+            title: "Craft CMS sites can be attacked with no login, so update now",
+            summary: "A no-login Craft CMS flaw, a CI compromise at ProjectDiscovery and an exploited HaloPSA bug lead today.",
+            url: "https://fittoprompt.com/security/issues/2027-01-01.html",
+            pressure: "high",
+            itemCount: 14
+        },
         {
             date: "2026-12-31",
             issueNumber: 58,
