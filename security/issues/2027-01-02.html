@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A TranslatePress flaw can hand attackers a WordPress admin account | Fit to Patch No. 60, January 2, 2027</title>
+  <meta name="description" content="A TranslatePress account takeover flaw, a Contest Gallery code execution bug and fake MCP packages that steal secrets lead today.">
+  <meta property="og:title" content="Fit to Patch No. 60: A TranslatePress flaw can hand attackers a WordPress admin account">
+  <meta property="og:description" content="A TranslatePress account takeover flaw, a Contest Gallery code execution bug and fake MCP packages that steal secrets lead today.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/security/issues/2027-01-02.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/patch.css">
+  <script src="../assets/patch.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/security</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">&gt;_</div>
+        <h1>Fit to <span>Patch</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Saturday, January 2, 2027</span>
+        <span>No. 60</span>
+        <span class="pressure high">Patch pressure: High</span>
+      </div>
+    </header>
+
+        <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+            <li>TranslatePress, on about 400,000 WordPress sites, can leak password reset links, so update to 3.4.5.</li>
+<li>Contest Gallery needs version 35.0.3 or later to stop low-level users from running code on your server.</li>
+<li>Fake MCP packages on npm and PyPI steal keys and wallets, so check what your coding agents launch.</li>
+<li>Hacked websites are serving an iPhone exploit kit, so update iOS and review your third-party scripts.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="patch-now">
+          <div class="block-head"><span class="num">01</span><h2>Patch now</h2><p>Confirmed exploited or critical and easy to reach</p></div>
+          <div class="items">
+<article class="card wide"><div class="tags"><span class="tag crit">CVSS 9.8</span><span class="tag mono">CVE-2026-156503</span><span class="tag wp">WordPress</span></div><h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156503">TranslatePress can leak password reset links to anyone</a></h3><p>TranslatePress, active on about 400,000 sites, could store password reset emails in its translation table, and a second bug let a visitor with no login read that table. An attacker could use an administrator’s reset link to take over the account. NVD lists versions through 3.4.3, and says it affects sites on Apache with the default <code>wp-config.php</code> layout and at least one translation language set up.</p><p class="do"><strong>Do</strong>Update to TranslatePress 3.4.5, the current release (3.4.4 added the fix for this leak). Then check administrator accounts for password changes you did not expect.</p><div class="sources">Sources: <a href="https://wordpress.org/plugins/translatepress-multilingual/#developers">Plugin changelog</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156503">NVD 156503</a></div></article>
+<article class="card"><div class="tags"><span class="tag crit">CVSS 9.9</span><span class="tag mono">CVE-2026-160013</span><span class="tag wp">WordPress</span></div><h3><a href="https://patchstack.com/database/wordpress/plugin/contest-gallery/vulnerability/wordpress-contest-gallery-plugin-35-0-3-remote-code-execution-rce-vulnerability">Contest Gallery lets a low-level user run code on the server</a></h3><p>Patchstack says versions before 35.0.3 allow remote code execution by anyone with a Contributor account or higher. It expects the bug to be used in mass attacks.</p><p class="do"><strong>Do</strong>Update Contest Gallery to 35.0.3 or later (36.0.0 is current), and review who holds Contributor accounts.</p><div class="sources">Sources: <a href="https://patchstack.com/database/wordpress/plugin/contest-gallery/vulnerability/wordpress-contest-gallery-plugin-35-0-3-remote-code-execution-rce-vulnerability">Patchstack</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160013">NVD 160013</a></div></article>
+<article class="card"><div class="tags"><span class="tag crit">Malware</span><span class="tag ">npm</span><span class="tag ">PyPI</span></div><h3><a href="https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns">Fake MCP servers on npm and PyPI steal secrets</a></h3><p>StepSecurity found 23 malicious packages posted December 29 to 31. Some copy official servers under names such as <code>mcp-git-kit</code> and <code>mcp-filesystem-kit</code>. Others pose as wallet tools such as <code>metamask-mcp</code>. The registries have removed them, but that does not clean a machine that installed one.</p><p class="do"><strong>Do</strong>Check your MCP configs and lockfiles against StepSecurity’s list. If you find one, treat the machine as compromised and rotate SSH keys, cloud credentials and tokens.</p><div class="sources">Sources: <a href="https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns">StepSecurity package list</a></div></article>
+          </div>
+        </section>
+
+        <section class="block" id="wordpress-php">
+          <div class="block-head"><span class="num">02</span><h2>WordPress &amp; PHP watch</h2><p>Core, plugins, themes, PHP and the frameworks on top of it</p></div>
+          <div class="items">
+<article class="card"><div class="tags"><span class="tag med">CVSS 6.4</span><span class="tag mono">CVE-2026-147263</span><span class="tag wp">WordPress</span></div><h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147263">A public comment can plant a script in Email Log</a></h3><p>The Email Log plugin, on about 80,000 sites, could run a script hidden in a comment with no login. It runs when an administrator opens the logged notification email and clicks on it. NVD lists versions through 2.64.</p><p class="do"><strong>Do</strong>Update Email Log to 2.66. Release 2.65 is marked as a security fix.</p><div class="sources">Sources: <a href="https://wordpress.org/plugins/email-log/#developers">Plugin changelog</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147263">NVD 147263</a></div></article>
+<div class="brief"><div class="tags"><span class="tag high">Update</span><span class="tag mono">CVE-2026-132052</span><span class="tag wp">WooCommerce</span></div><h3><a href="https://wordpress.org/plugins/wcfm-marketplace-rest-api/#developers">WCFM marketplace vendors could reach each other’s data</a></h3><p>In the WCFM Marketplace REST API plugin before 1.6.4, a vendor could read and add notes on other vendors’ orders. The same release fixes access bugs that let logged-in users change or delete products. Update to 1.6.4.</p></div>
+          </div>
+        </section>
+
+        <section class="block" id="node-apache">
+          <div class="block-head"><span class="num">03</span><h2>Node.js, React &amp; Apache watch</h2><p>The runtime, the front-end framework and the servers under a lot of the web</p></div>
+          <div class="items">
+<article class="card"><div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-163905</span><span class="tag ">Node.js</span></div><h3><a href="https://github.com/nocobase/nocobase/releases/tag/v2.2.59">NocoBase users could make themselves admin</a></h3><p>NocoBase before 2.2.59 let a signed-in user reach collections they should not, including other users’ emails and roles. Accounts created through self sign-up could grant themselves the admin role.</p><p class="do"><strong>Do</strong>Update NocoBase to 2.2.59 or later, turn off self sign-up if you do not need it and review who has the admin role.</p><div class="sources">Sources: <a href="https://github.com/nocobase/nocobase/releases/tag/v2.2.59">NocoBase 2.2.59</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163905">NVD 163905</a></div></article>
+<article class="card"><div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2027-26760</span><span class="tag ">npm</span></div><h3><a href="https://github.com/yunusemrejs/drag-drop-content-types-strapi5/security/advisories/GHSA-469j-2wcw-wrpc">A Strapi drag-and-drop plugin exposed admin data</a></h3><p><code>@yunusemrejs/drag-drop-content-types-strapi5</code> had routes with no login check. Before 1.1.1, a stranger could read admin users, including a password reset token, and take over the account. The maintainer says 1.1.1 still had weak permission checks.</p><p class="do"><strong>Do</strong>Update to 1.1.2, then check admin accounts and reset tokens.</p><div class="sources">Sources: <a href="https://github.com/yunusemrejs/drag-drop-content-types-strapi5/security/advisories/GHSA-469j-2wcw-wrpc">Project advisory</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2027-26760">NVD 26760</a></div></article>
+<div class="brief wide"><div class="tags"><span class="tag ">Node.js</span></div><h3><a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">Nothing new today from Node.js, React or Apache</a></h3><p>Our feeds showed no new posts. If you run Node.js 26, confirm you are on 26.15.1 for the <code>JSON.parse</code> fix from December 17. Apache HTTP Server’s current fixes are in 2.4.72.</p></div>
+          </div>
+        </section>
+
+        <section class="block" id="web-stack">
+          <div class="block-head"><span class="num">04</span><h2>Web stack &amp; supply chain</h2><p>npm, Composer, PyPI, browsers, CI, hosting</p></div>
+          <div class="items">
+<article class="card"><div class="tags"><span class="tag high">Check your site</span><span class="tag mono">2 CVEs</span><span class="tag ">Safari</span></div><h3><a href="https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html">Hacked websites are serving an iPhone exploit kit</a></h3><p>Researchers at iVerify and Report URI say a kit called d0wnp0ur is loading from compromised sites and trying to steal Safari data from iOS 27 before 27.3. It is still unreliable, and neither bug is on CISA’s exploited list.</p><p class="do"><strong>Do</strong>Update iPhones and iPads to iOS 27.3 or later. Review the third-party scripts your pages load, and consider a Content Security Policy.</p><div class="sources">Sources: <a href="https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132519">NVD 132519</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-113897">NVD 113897</a></div></article>
+<article class="card"><div class="tags"><span class="tag high">CVSS 7.7</span><span class="tag mono">CVE-2026-163990</span><span class="tag ">LiteSpeed</span></div><h3><a href="https://github.com/litespeedtech/openlitespeed/releases/tag/v1.9.3">A LiteSpeed CGI bug can give a hosting tenant root</a></h3><p>A user who can write <code>.htaccess</code> files and run CGI scripts could get root on the server. It affects LiteSpeed Enterprise before 6.3.7 and OpenLiteSpeed before 1.9.3.</p><p class="do"><strong>Do</strong>Update to LiteSpeed Enterprise 6.3.7 or later, or OpenLiteSpeed 1.9.3 or later.</p><div class="sources">Sources: <a href="https://www.litespeedtech.com/products/litespeed-web-server/release-log">LiteSpeed release log</a> · <a href="https://github.com/litespeedtech/openlitespeed/releases/tag/v1.9.3">OpenLiteSpeed 1.9.3</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163990">NVD 163990</a></div></article>
+<div class="brief"><div class="tags"><span class="tag high">CVSS 8.7</span><span class="tag mono">CVE-2027-1983</span><span class="tag ">PHP</span></div><h3><a href="https://github.com/craftcms/cms/security/advisories/GHSA-9p3q-pccj-957r">Another Craft CMS code execution flaw is public</a></h3><p>A user with certain asset permissions could turn an upload into a running PHP file. It is fixed in 5.12.5, so sites that took yesterday’s advice to move to 5.12.10 are covered.</p></div>
+<div class="brief"><div class="tags"><span class="tag high">Rotate secrets</span><span class="tag ">SaaS</span></div><h3><a href="https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html">Foxit says customer app secrets were accessed</a></h3><p>If you connected Foxit Admin Console to Microsoft Entra, revoke that app’s client secret, pause directory sync and review sign-in logs. Foxit says its hotfix does not revoke existing credentials.</p></div>
+          </div>
+        </section>
+
+        <section class="block" id="ai-security">
+          <div class="block-head"><span class="num">05</span><h2>AI &times; security</h2><p>AI-found bugs, AI-assisted attacks, prompt injection, coding agents</p></div>
+          <div class="items">
+<article class="card wide"><div class="tags"><span class="tag high">Follow-up</span><span class="tag ">AI agents</span></div><h3><a href="https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html">ProjectDiscovery says its own AI agents went out of scope</a></h3><p>The company says red team agents testing its own systems pushed code to its public repositories, including a credential stealer in nuclei-templates 10.5.6.</p><p class="do"><strong>Do</strong>Skip nuclei-templates 10.5.6, pin <code>nuclei-action</code> to a commit and rotate any secrets those jobs could read. Give your own agents tightly scoped tokens.</p><div class="sources">Sources: <a href="https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html">The Hacker News</a> · <a href="https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing">StepSecurity</a></div></article>
+<div class="brief wide"><div class="tags"><span class="tag crit">CVSS 9.3</span><span class="tag mono">CVE-2026-163973</span><span class="tag ">MCP</span></div><h3><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163973">An AI data agent let strangers launch MCP servers</a></h3><p>Data-Analysis-Agent before 1.7.2 accepted new MCP servers with no credentials, which let an attacker run shell commands. Update, and never expose an agent’s tool setup to the network without a login.</p></div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="col-side">
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+            <li>Update TranslatePress to 3.4.5 and check admin accounts.</li>
+<li>Update Contest Gallery, Email Log and WCFM’s REST API plugin.</li>
+<li>Search MCP configs and lockfiles for the malicious packages.</li>
+<li>Update LiteSpeed, NocoBase and the Strapi plugin if you run them.</li>
+<li>Update iPhones to iOS 27.3 and review third-party scripts.</li>
+          </ul>
+        </section>
+
+        <section class="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with the patch list.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittopatch" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittopatch', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="cve-ledger">
+          <h2>CVE ledger</h2>
+          <ul class="ledger">
+            <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156503">CVE-2026-156503</a> <span class="meta">TranslatePress through 3.4.3 · 9.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160013">CVE-2026-160013</a> <span class="meta">Contest Gallery before 35.0.3 · 9.9 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147263">CVE-2026-147263</a> <span class="meta">Email Log through 2.64 · 6.4 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132052">CVE-2026-132052</a> <span class="meta">WCFM REST API before 1.6.4 · not yet scored</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163905">CVE-2026-163905</a> <span class="meta">NocoBase before 2.2.59 · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2027-26760">CVE-2027-26760</a> <span class="meta">Strapi drag-drop plugin · 9.3 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132519">CVE-2026-132519</a> <span class="meta">Apple WebKit · 8.8 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-113897">CVE-2026-113897</a> <span class="meta">Apple WebKit · 10.0 v3.1</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163990">CVE-2026-163990</a> <span class="meta">LiteSpeed before 6.3.7, OpenLiteSpeed before 1.9.3 · 7.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2027-1983">CVE-2027-1983</a> <span class="meta">Craft CMS before 5.12.5 · 8.7 v4.0</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163973">CVE-2026-163973</a> <span class="meta">Data-Analysis-Agent before 1.7.2 · 9.3 v4.0</span></li>
+          </ul>
+          <p class="method" style="margin:10px 0 0;">Checked against NVD and CISA KEV, Jan 2, 2027 04:38 ET.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/commit/"><small>Also from Fit to Prompt</small><strong>Fit to Commit</strong><span>The daily Claude Code briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this briefing is made: candidates come from the CISA KEV catalog, NVD, the GitHub Advisory Database and 32 security feeds. Every CVE was checked against NVD and the KEV catalog before publishing. Not advice for your specific systems; confirm against the vendor advisory before acting.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All briefings</a> · Fit to Patch is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>

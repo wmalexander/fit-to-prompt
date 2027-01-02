@@ -7,9 +7,18 @@ const PATCH_DATA = {
         title: "Fit to Patch",
         subtitle: "The daily web security briefing",
         buttondownUsername: "fittopatch",
-        lastUpdated: "2027-01-01"
+        lastUpdated: "2027-01-02"
     },
     issues: [
+        {
+            date: "2027-01-02",
+            issueNumber: 60,
+            title: "A TranslatePress flaw can hand attackers a WordPress admin account",
+            summary: "A TranslatePress account takeover flaw, a Contest Gallery code execution bug and fake MCP packages that steal secrets lead today.",
+            url: "https://fittoprompt.com/security/issues/2027-01-02.html",
+            pressure: "high",
+            itemCount: 14
+        },
         {
             date: "2027-01-01",
             issueNumber: 59,
