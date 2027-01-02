@@ -7,11 +7,21 @@ const NEWSLETTER_DATA = {
     meta: {
         title: "AI the News That's Fit to Prompt",
         subtitle: "A daily AI news digest",
-        lastUpdated: "2027-01-01",
-        lastPuzzleType: "cryptogram",
-        puzzleHistory: ["acronym", "scramble", "crossword", "wordsearch", "cryptogram"]
+        lastUpdated: "2027-01-02",
+        lastPuzzleType: "acronym",
+        puzzleHistory: ["acronym"]
     },
     issues: [
+        {
+            date: "2027-01-02",
+            volume: 1,
+            issueNumber: 193,
+            title: "Anthropic Apologizes for Sharing Claude Chat Data",
+            description: "Daily AI news roundup - January 2, 2027. Anthropic apologizes for sharing Claude chat data, Plaud discloses a breach, Jeffries calls for an AI pause, China drafts an AI law, and more.",
+            url: "https://fittoprompt.com/issues/2027-01-02.html",
+            storyCount: 12,
+            puzzleType: "acronym"
+        },
         {
             date: "2027-01-01",
             volume: 1,
