@@ -6,9 +6,18 @@ const COMMIT_DATA = {
     meta: {
         title: "Fit to Commit",
         subtitle: "How developers are working with Claude Code right now",
-        lastUpdated: "2027-01-01"
+        lastUpdated: "2027-01-02"
     },
     issues: [
+        {
+            date: "2027-01-02",
+            issueNumber: 12,
+            title: "Agents can learn a tool they have never seen, if they can test it",
+            summary: "An agent reverse engineers a new language, a prompt that saves your internal tool as a skill, and two notes on what agents make possible.",
+            url: "https://fittoprompt.com/commit/issues/2027-01-02.html",
+            version: "2.1.358",
+            itemCount: 4
+        },
         {
             date: "2027-01-01",
             issueNumber: 11,

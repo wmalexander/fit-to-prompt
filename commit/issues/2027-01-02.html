@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agents can learn a tool they have never seen, if they can test it | Fit to Commit No. 12, January 2, 2027</title>
+  <meta name="description" content="An agent reverse engineers a new language, a prompt that saves your internal tool as a skill, and two notes on what agents make possible.">
+  <meta property="og:title" content="Fit to Commit No. 12: Agents can learn a tool they have never seen, if they can test it">
+  <meta property="og:description" content="An agent reverse engineers a new language, a prompt that saves your internal tool as a skill, and two notes on what agents make possible.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fittoprompt.com/commit/issues/2027-01-02.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/commit.css">
+  <script src="../assets/commit.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span><a href="../">fittoprompt.com/commit</a></span>
+      <span><a href="/">AI the News That's Fit to Prompt &rarr;</a> &nbsp; <button class="theme-toggle" type="button">theme</button></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">$_</div>
+        <h1>Fit to <span>Commit</span></h1>
+      </div>
+      <div class="issue-meta">
+        <span>Saturday, January 2, 2027</span>
+        <span>No. 12</span>
+        <span class="pressure normal">Claude Code 2.1.358</span>
+      </div>
+    </header>
+
+    <div class="issue-grid">
+      <main class="col-main">
+        <aside class="tldr">
+          <h2>60-second read</h2>
+          <ul>
+<li>Armin Ronacher shows an agent learning a language it had never seen by probing the compiler.</li>
+<li>One prompt turns what Claude learns about your internal tool into a reusable skill.</li>
+<li>Geoffrey Huntley argues that exact feedback, not language syntax, now decides what agents can build.</li>
+          </ul>
+        </aside>
+
+        <section class="block" id="try-this">
+          <div class="block-head"><span class="num">01</span><h2>Try this today</h2><p>One technique you can use in the next ten minutes</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag high">Skills</span><span class="tag mono">SKILL.md</span></div>
+<h3><a href="https://code.claude.com/docs/en/skills">Have Claude learn your odd internal tool once and save it as a skill</a></h3>
+<p>Most projects have a homegrown script or CLI that no model was trained on. Claude can work it out from help text, source and error messages, but you do not want it to start over every session. A project skill keeps what it learned, and its body loads only when the skill is used. Paste this, replacing <code>./bin/mytool</code> with your tool:</p>
+<pre class="snippet"><code>Learn how ./bin/mytool works from its help text and source. Only run
+commands that cannot change or send anything. Then write
+.claude/skills/mytool/SKILL.md with a description saying when to use it,
+the commands you confirmed by running them, the mistakes you made on the
+way, and a separate list of anything you inferred but did not test.</code></pre>
+<p>Read the file before you commit it, because a wrong line will be followed by later sessions too. The "only run safe commands" sentence is a request, not a control, so keep permission prompts on while it explores. Once saved, you can also call it yourself by typing a slash and the folder name.</p>
+<p class="do"><strong>Do</strong>Start a fresh session, ask for a task that needs the tool, and check that Claude gets it right without rediscovering it.</p>
+<div class="sources">Sources: <a href="https://code.claude.com/docs/en/skills">Docs: skills</a> · <a href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/">Armin Ronacher: Agents Don't Hallucinate</a></div>
+</article>
+          </div>
+        </section>
+
+        <section class="block" id="in-the-wild">
+          <div class="block-head"><span class="num">02</span><h2>In the wild</h2><p>How developers are actually working, and what they are arguing about</p></div>
+          <div class="items">
+<article class="card wide">
+<div class="tags"><span class="tag med">Experiment</span><span class="tag mono">In-context learning</span></div>
+<h3><a href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/">An agent reverse engineered a new language from its compiler</a></h3>
+<p>Armin Ronacher gave Claude Opus 5.6, running in the pi coding agent and not in Claude Code, only the compiler binary for a newly invented language. The model read the help output and the strings in the binary, then ran batches of small programs and learned from each error. Ronacher reports that every complete program in the resulting documentation compiled and ran, but that the first draft was somewhat imprecise and left open questions until the model wrote more programs against it. They also report that DeepSeek V4.1 Flash does well on the same task.</p>
+<p class="do"><strong>Do</strong>Give your agent something it can run to check itself, such as the compiler, before you judge what it knows about an unfamiliar tool.</p>
+<div class="sources">Sources: <a href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/">Armin Ronacher: Agents Don't Hallucinate</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag low">Claim</span><span class="tag mono">Feedback loops</span></div>
+<h3><a href="https://ghuntley.com/quine/">Geoffrey Huntley chains 9,502 languages into one self-reproducing loop</a></h3>
+<p>A quine relay is a program that prints a program in another language, and so on until the chain returns the original. Huntley says an agent swarm wrote and debugged working code in 9,502 languages, and that this shows syntax is no longer the limit. Their point is that the loop matters more: an offline sandbox and byte-exact feedback that the agent works against until the output matches. The record and the language count are Huntley's own figures, which we have not checked.</p>
+<p class="do"><strong>Do</strong>Pick one task where "done" can be checked exactly, and give Claude that check before it starts.</p>
+<div class="sources">Sources: <a href="https://ghuntley.com/quine/">Geoffrey Huntley: 9,502 programming languages in one self-reproducing loop</a></div>
+</article>
+<article class="card wide">
+<div class="tags"><span class="tag low">Note</span><span class="tag mono">Estimating</span></div>
+<h3><a href="https://simonwillison.net/2027/Jan/2/trivial/">Simon Willison retires an old joke about "trivial" problems</a></h3>
+<p>Willison used to joke that a programmer called something trivial when they knew how to build it. They say the joke no longer works, because the strongest current models make almost everything trivial by that definition.</p>
+<p class="do"><strong>Do</strong>Take one item you shelved as too hard and spend a short session finding out whether it still is.</p>
+<div class="sources">Sources: <a href="https://simonwillison.net/2027/Jan/2/trivial/">Simon Willison: No more trivial problems</a></div>
+</article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="col-side">
+        <section class="subscribe" id="subscribe">
+          <h2>Get it every morning</h2>
+          <p>One short email a day with what shipped and one thing to try.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/fittocommit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/fittocommit', 'popupwindow')">
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="fine">Separate from the AI newsletter. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="side-box" id="todo">
+          <h2>Today's checklist</h2>
+          <ul class="todo">
+<li>Turn one internal tool into a project skill.</li>
+<li>Test that skill in a fresh session.</li>
+<li>Write down an exact check for your next agent task.</li>
+          </ul>
+        </section>
+
+        <section class="side-box" id="versions">
+          <h2>Current versions</h2>
+          <ul class="ledger">
+<li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code 2.1.358</a><span class="meta">Dec 23 · Windows <code>rm</code> checks in auto mode</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.358">Agent SDK (TypeScript) 0.3.358</a><span class="meta">Dec 23 · matches Claude Code 2.1.358</span></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205">Agent SDK (Python) 0.2.205</a><span class="meta">Dec 23</span></li>
+          </ul>
+          <p class="fine">No new Claude Code releases since Dec 23, and nothing new in the Codex CLI, Gemini CLI or Cursor feeds.</p>
+        </section>
+
+        <a class="sister" href="/"><small>Also from Fit to Prompt</small><strong>AI the News That's Fit to Prompt</strong><span>The daily AI news digest.</span></a>
+        <a class="sister" href="/security/"><small>Also from Fit to Prompt</small><strong>Fit to Patch</strong><span>The daily web security briefing.</span></a>
+      </aside>
+    </div>
+
+    <p class="method">How this issue is made: candidates come from the Claude Code changelog and docs, Anthropic, the Agent SDK repos, practitioner blogs, Hacker News, YouTube and the release feeds of other coding agents. Every command, flag, setting and version named here was checked against the release notes, the Claude Code docs or the installed CLI on Jan 2, 2027 05:17 ET. Benchmark figures are the vendor's own.</p>
+  </div>
+  <footer>
+    <div class="wrap"><a href="../">All issues</a> · Fit to Commit is a companion to <a href="/">AI the News That's Fit to Prompt</a>.</div>
+  </footer>
+</body>
+</html>
